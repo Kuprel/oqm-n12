@@ -1,0 +1,452 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1in,right=1in,top=1in,bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,booktabs,dsfont,hyperref}
+\definecolor{ink}{HTML}{152938}
+\definecolor{accent}{HTML}{006A68}
+\definecolor{shade}{HTML}{E5F3F0}
+\definecolor{slate}{HTML}{405A68}
+\definecolor{rulegrey}{HTML}{A5BFBC}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+  pdfauthor={Brett Kuprel},pdftitle={Many-copy Bell nonlocality from the realignment criterion}}
+\linespread{1.05}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1em}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-14pt plus -3pt}{5pt}{\large\sffamily\bfseries\color{accent}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-9pt plus -2pt}{3pt}{\normalsize\sffamily\bfseries\color{accent}}}
+\makeatother
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\slab}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-20pt}{#1}}\endgroup\par}
+\newtheoremstyle{main}{7pt}{7pt}{\itshape}{}{\sffamily\bfseries\color{accent}}{.}{0.5em}{}
+\newtheoremstyle{note}{7pt}{7pt}{}{}{\sffamily\bfseries\color{accent}}{.}{0.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{note}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathds 1}
+\newcommand{\rl}{\mathcal R}
+\newcommand{\dec}{\mathcal D}
+\newcommand{\Set}{\mathcal S}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+% Set \leanrepo to the pinned tree, e.g. https://github.com/<owner>/<repo>/blob/<commit>,
+% to turn every Lean name below into a link to its line.
+\newcommand{\leanrepo}{}
+\newcommand{\src}[3]{\ifx\leanrepo\empty\lean{#3}\else\href{\leanrepo/math/#1.lean\#L#2}{\lean{#3}}\fi}
+\newcommand{\at}[2]{{\footnotesize\color{slate}\texttt{#1.lean:#2}}}
+
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+
+\titleline{Many-copy Bell nonlocality from the realignment criterion}
+\vspace{2pt}
+{\sffamily\bfseries\fontsize{13}{17}\selectfont Open sets of PPT entangled states, and PPT superactivation\par}
+\vspace{3pt}
+{\sffamily\color{accent}\textbf{Brett Kuprel}\quad$\cdot$\quad
+\href{https://openquantumproblems.com/p/N12}{Open Quantum Problems N12}\quad$\cdot$\quad 21 December 2026\par}
+\vspace{8pt}
+
+Two parties share $k$ copies of a bipartite state $\rho$ on $\C^m\otimes\C^n$. Each party groups the $k$ subsystems in its laboratory, performs one collective measurement chosen from a finite list, and records the outcome. The state is \emph{many-copy Bell nonlocal} if, for some $k$ and some finite lists of measurements, the table of joint outcome probabilities cannot be produced by shared randomness and local responses. Open Quantum Problems N12 asks whether every entangled state has this property. Some entangled states admit a local model for every POVM on one copy \cite{Barrett}, so the copies are essential. Palazuelos showed that nonlocality can be superactivated: some tensor power of a state that is local for all measurements on one copy can violate a Bell inequality \cite{Palazuelos12}. Cavalcanti, Ac\'in, Brunner and V\'ertesi extended many-copy nonlocality to every state whose fully entangled fraction exceeds $1/d$ \cite{CABV}.
+
+In December 2026 two independent proofs showed that every distillable state is many-copy Bell nonlocal \cite{ZWC,BBDS}, so a counterexample to N12 must be bound entangled. Bound entanglement does not exclude nonlocality. V\'ertesi and Brunner found a bound entangled state that violates a Bell inequality on one copy \cite{VertesiBrunner}, and Huff showed that 964 copies of the bound entangled Tiles state win a nonlocal game with probability one \cite{Huff}. Huff's construction needs product vectors in the kernel of a tensor power \cite[Corollary~16]{Huff}, and perfect play is impossible for states of full rank \cite[Section~9]{Huff}.
+
+We prove that every state detected by the realignment criterion, also called the computable cross norm criterion \cite{Rudolph,ChenWu}, after a local filtering of a finite block of copies, is many-copy Bell nonlocal (Theorem~A). The criterion is a family of tests indexed by a contraction $T$. With $T$ the identity the test measures the fully entangled fraction, and Theorem~A becomes Lemma~3 of Barizien et al.\ \cite{BBDS}, applied to blocks of copies. No PPT state passes that test, but other contractions detect open sets of PPT entangled states, including states of full rank \cite[Example~2]{ChenWu}. Combined with a local model for erased states, Theorem~A gives superactivation of Bell nonlocality with bound entanglement (Theorem~B).
+
+\slab{\lead{Theorem A} (filtered realignment). \itshape Let $\rho$ be a state on $\C^m\otimes\C^n$. Suppose that for some $b\ge1$ there are linear maps $A:(\C^m)^{\otimes b}\to\C^{d_A}$ and $B:(\C^n)^{\otimes b}\to\C^{d_B}$ such that the filtered operator $\sigma=(A\otimes B)\,\rho^{\otimes b}\,(A\otimes B)^\dagger$ violates the realignment criterion, $\norm{\rl(\sigma)}_1>\tr\sigma$. Then $\rho$ is many-copy Bell nonlocal, with two outcomes per measurement and no discarded rounds.
+
+\medskip
+\lead{Theorem B} (superactivation with PPT states). \itshape For every $N$ there is a state $\rho$ on $\C^4\otimes\C^3$, positive definite with positive definite partial transpose, such that every finite Bell experiment on $\rho^{\otimes k}$ with $k\le N$ has a local model, while $\rho$ is many-copy Bell nonlocal.}
+
+The proof of Theorem~B gives a single local model for all POVMs on each $\rho^{\otimes k}$ with $k\le N$ (Remark~\ref{onemodel}), which is the notion of locality in the superactivation results of Palazuelos and of Cavalcanti et al.
+
+\lead{What changes for N12.} The entry records many-copy nonlocality for pure states, for states with fully entangled fraction above $1/d$, for all distillable states and for the Tiles state, and, on paper, Huff's extension to states whose tensor powers have suitable product vectors in their kernels. Theorem~A adds every state that the realignment criterion detects after local filtering of a finite block. This class is open. Among PPT states it contains, for example, the Tiles state mixed with white noise of any weight $e<0.11031$, and the states $\rho_t$ of Section~\ref{sec:qutrit} for $t>(1+\sqrt7)/2$, whose many-copy nonlocality is proved in Lean for $t>2$. Theorem~B is, to our knowledge, the first superactivation of Bell nonlocality with a bipartite bound entangled state; Cavalcanti et al.\ raised this case as an open question \cite{CABV}. It also shows that no function of the local dimensions bounds the number of copies needed, even among strictly PPT states in $\C^4\otimes\C^3$. Zhang, Wang and Chen proved this for an NPT qubit--qutrit erasure family, with the rate $\Theta(\log\log(1/\eta))$ \cite[Theorem~2]{ZWC}; our bound is not explicit. Finally, a counterexample to N12 can be taken positive definite and undetected by Theorem~A (Proposition~\ref{fullrank}).
+
+\lead{What is not new.} For distillable states Theorem~A reproves the results of Zhang, Wang and Chen and of Barizien et al.\ \cite{ZWC,BBDS}. Like Barizien et al.\ we use two-outcome measurements; Zhang, Wang and Chen use projective ones. Completing each filter with a failure outcome, so that no round is discarded, is the device of Barizien et al., and Zhang, Wang and Chen observed that the frequency with which the filters succeed limits the local correlations; both ideas recur in Section~\ref{sec:probes}. Full-rank PPT states that are Bell nonlocal already follow from V\'ertesi and Brunner: their PPT state has rank~4, but, as they note, the violation survives the admixture of a small amount of any separable state \cite{VertesiBrunner}. By continuity, Huff's game also certifies Tiles states with a sufficiently small admixture of noise. Bell locality of few copies of erased states was shown by Zhang, Wang and Chen for their family \cite{ZWC} and by Zhang and Chen for erased full-rank states in general \cite[Section~V\,A]{ZhangChen}; Lemmas~\ref{padded} and~\ref{early} give a different proof. Proposition~\ref{fullrank} is elementary. The numbers of copies and of settings in Theorem~A are astronomically large (Section~\ref{sec:resources}), and only existence is claimed.
+
+\lead{Proof idea.} Each party measures a random \emph{sign state}: for random signs $s,t\in\{\pm1\}^d$ and a random phase $c\in\{1,i\}$, the unnormalized vector $s+c\,t$. Averaged against products of the signs, the probability that both parties answer \emph{yes} reproduces the realigned matrix $\rl(\rho)$ exactly, and its plain average is $4\tr\rho$. On $k$ copies these become $\rl(\rho)^{\otimes k}$ and $4(\tr\rho)^k$, so for a state, a contraction $T$ with $\abs{\ip{T}{\rl(\rho)}}=u>1$ makes the quantum value grow like $u^k$. A local model is a mixture of products of $[0,1]$-valued responses. A Khintchine-type moment inequality, whose constant does not depend on the dimension, shows that a response that says \emph{yes} rarely carries correspondingly little Fourier weight. The local value is therefore at most $\beta^k$ times the mean plus a small error, for any fixed $\beta>1$, and the quantum value wins once $\beta<u$. Local filters multiply the quantum value and the mean by the same factor, so the strict gap survives, and the filters can be built into the measurements with a failure outcome.
+
+\lead{Lean.} The results are proved in Lean~4 with Mathlib (Section~\ref{sec:lean}), with two cited ingredients that are not formalized. Theorem~A is formalized in the contraction form of Definition~\ref{gain}, without the trace-norm duality that turns it into $\norm{\rl(\sigma)}_1>\tr\sigma$. Distillability is formalized in its Schmidt-rank-two form, without its equivalence with distillation by local operations and classical communication. Theorem~B and Propositions~\ref{qutrit} and~\ref{fullrank} are formalized as stated.
+
+\section{Setting}
+
+All index sets are finite. For an operator $M$ on $\C^I\otimes\C^J$ we write its entries as $M_{(i,j),(i',j')}$. The $k$-fold tensor power with each party's copies grouped is the operator $M^{\otimes k}$ on $\C^{I^k}\otimes\C^{J^k}$ with entries
+\[
+ (M^{\otimes k})_{(x,y),(x',y')}=\prod_{r=1}^{k}M_{(x_r,y_r),(x'_r,y'_r)},\qquad x,x'\in I^k,\ y,y'\in J^k .
+\]
+A \emph{finite Bell experiment} on an operator $\Sigma$ on $\C^I\otimes\C^J$ consists of finitely many POVMs $(E^x_a)_a$ on $\C^I$ and $(F^y_b)_b$ on $\C^J$, with finitely many outcomes, and its behaviour is $P(a,b|x,y)=\tr\bigl(\Sigma\,(E^x_a\otimes F^y_b)\bigr)$. The behaviour is \emph{local} if there are finitely many hidden values $\lambda$ with weights $w_\lambda\ge0$, $\sum_\lambda w_\lambda=1$, that do not depend on $x$ or $y$, and deterministic responses $f_\lambda,g_\lambda$ with
+\[
+ P(a,b|x,y)=\sum_\lambda w_\lambda\,[f_\lambda(x)=a]\,[g_\lambda(y)=b].
+\]
+Stochastic local responses give the same set, because each product of response distributions is itself a mixture of deterministic tables. A state $\rho$ on $\C^m\otimes\C^n$ is \emph{many-copy Bell nonlocal} if some finite Bell experiment on $\rho^{\otimes k}$, for some $k\ge1$, has a behaviour that is not local. N12 asks whether every entangled state is many-copy Bell nonlocal. The catalogue states it for $\C^d\otimes\C^d$; the form with $m\ne n$ is equivalent by embedding. In Lean the question is the proposition \src{ManyCopyTarget}{37}{manyCopyNonlocality}, and its conclusion for one state is \src{BellManyCopies}{20}{Conclusion}.
+
+\lead{Realignment.} The realigned matrix of $M$ is the $(I\times I)\times(J\times J)$ matrix
+\[
+ \rl(M)_{(i,i'),(j,j')}=M_{(i,j),(i',j')} .
+\]
+Thus $\rl(\alpha\otimes\beta)=\mathrm{vec}(\alpha)\,\mathrm{vec}(\beta)^{T}$, and $\rl(M^{\otimes k})=\rl(M)^{\otimes k}$ once the rows and columns are grouped in the same way (\src{BellCompression}{45}{pile_align}). For matrices $T,M$ of the same shape put $\ip{T}{M}=\sum_{\mu,\nu}T_{\mu\nu}M_{\mu\nu}$, a bilinear pairing without complex conjugation. A matrix $T$ is a \emph{contraction} if $\norm{Tv}_2\le\norm{v}_2$ for every vector $v$. The realignment criterion \cite[Proposition~19]{Rudolph}, \cite{ChenWu} says that $\norm{\rl(\sigma)}_1\le\tr\sigma$ for every separable $\sigma\ge0$. Since $\sup\{\abs{\ip{T}{M}}:T\text{ a contraction}\}=\norm{M}_1$, with the supremum attained, a positive operator $\sigma$ violates the criterion exactly when some contraction $T$ has
+\begin{equation}\label{gap}
+ \abs{\ip{T}{\rl(\sigma)}}>\tr\sigma .
+\end{equation}
+The Lean statements use this form, with $T$ given explicitly. A violation forces $\sigma\neq0$ and hence $\tr\sigma>0$.
+
+\begin{lemma}[soundness, \src{BellDistillation}{324}{separable_bound}]\label{sound}
+If $\sigma=\sum_\kappa\alpha_\kappa\otimes\beta_\kappa$ with $\alpha_\kappa,\beta_\kappa\ge0$ and $T$ is a contraction, then $\abs{\ip{T}{\rl(\sigma)}}\le\tr\sigma$.
+\end{lemma}
+
+\begin{proof}
+For vectors $u,v$, $\abs{\ip{T}{uv^T}}=\abs{\sum_\mu u_\mu(Tv)_\mu}\le\norm{u}\,\norm{v}$. Hence $\abs{\ip{T}{\rl(\alpha\otimes\beta)}}\le\norm{\alpha}_2\norm{\beta}_2\le\tr\alpha\,\tr\beta$, because $\abs{\alpha_{ii'}}^2\le\alpha_{ii}\alpha_{i'i'}$ for $\alpha\ge0$. Sum over $\kappa$.
+\end{proof}
+
+\begin{definition}[\src{BellCompression}{329}{Gain}]\label{gain}
+A state $\rho$ is \emph{detected by filtered realignment} if there are $b\ge1$, finite sets $I,J$, linear maps $A:(\C^m)^{\otimes b}\to\C^I$ and $B:(\C^n)^{\otimes b}\to\C^J$, and a contraction $T$ such that $\sigma=(A\otimes B)\rho^{\otimes b}(A\otimes B)^\dagger$ satisfies \eqref{gap}. The maps need not be injective, surjective or normalized.
+\end{definition}
+
+By Lemma~\ref{sound}, and because local maps send separable operators to separable operators, only entangled states are detected. For fixed $b,A,B,T$ the condition \eqref{gap} is a strict inequality between continuous functions of $\rho$, so the set of detected states is open.
+
+A state is \emph{distillable} if local operations and classical communication on many copies produce maximally entangled two-qubit states with fidelity approaching one. Horodecki, Horodecki and Horodecki showed that this holds exactly when, for some $b\ge1$, local projections of Alice's and Bob's $b$ copies onto two-dimensional subspaces leave an entangled, equivalently \cite[Theorem~3]{HHH96} NPT, two-qubit operator \cite{HHH98}. As DiVincenzo et al.\ \cite[Lemmas~1--2]{DSSTT} and D\"ur et al.\ \cite[Section~II\,B]{DCLB} observed, this is equivalent to the existence of some $b\ge1$ and some vector $z$ of Schmidt rank at most two between Alice's and Bob's $b$ copies with $\ip{z}{(\rho^{\otimes b})^{\Gamma}z}<0$, where $\Gamma$ is the partial transpose on Bob's side. The Lean definition \src{BellManyCopies}{72}{Distillable} is this condition, and PPT states never satisfy it (\src{BellActivation}{136}{ppt_not_distillable}).
+
+\section{Sign probes read off the realigned matrix}
+
+For a finite set $I$ let $\Set(I)=\{0,1\}\times\{\pm1\}^I\times\{\pm1\}^I$, a set of $2\cdot4^{\abs I}$ \emph{settings}. For $x=(\beta,s,t)$ put $c_x=1$ if $\beta=0$ and $c_x=i$ if $\beta=1$, and define
+\[
+ w_x=s+c_x\,t\in\C^I,\qquad P_x=w_xw_x^\dagger,\qquad \chi_x(i,j)=c_x\,s_i\,t_j .
+\]
+Each $P_x$ is positive of rank at most one ($w_x=0$ when $\beta=0$ and $t=-s$), and $\norm{w_x}^2\le4\abs I$. Averages $\E_x$ are uniform over $\Set(I)$.
+
+\begin{lemma}[\src{BellRealignment}{151}{raw_avg}, \src{BellRealignment}{165}{raw_entry}]\label{probe}
+For all $i,j,u,v\in I$, $\E_x (P_x)_{uv}=2\delta_{uv}$ and $\E_x\chi_x(i,j)(P_x)_{uv}=\delta_{iu}\delta_{jv}$.
+\end{lemma}
+
+\begin{proof}
+Since $\abs{c_x}=1$, $(P_x)_{uv}=s_us_v+t_ut_v+\bar c_x s_ut_v+c_x t_us_v$. The signs are independent and uniform, so $\E s_u=0$ and $\E s_us_v=\delta_{uv}$, and the first identity follows. For the second, multiply by $c_xs_it_j$. Terms with an unpaired sign average to zero. What remains is $\E[s_is_u]\,\E[t_jt_v]=\delta_{iu}\delta_{jv}$ and $\E[c_x^2]\,\E[s_is_v]\,\E[t_jt_u]$, and the latter vanishes because $\E c_x^2=\tfrac12(1+i^2)=0$. The phase bit exists to remove this transposed term.
+\end{proof}
+
+For an operator $\sigma$ on $\C^I\otimes\C^J$ define the table $p_\sigma(x,y)=\tr\bigl(\sigma\,(P_x\otimes P_y)\bigr)$ on $\Set(I)\times\Set(J)$. For any function $p:\Set(I)\times\Set(J)\to\C$ put
+\[
+ \avg(p)=\E_{x,y}\,p(x,y),\qquad \dec(p)_{(a,a'),(b,b')}=\E_{x,y}\,\chi_x(a',a)\,\chi_y(b',b)\,p(x,y).
+\]
+
+\begin{lemma}[\src{BellRealignment}{194}{born_avg}, \src{BellRealignment}{204}{born_entry}]\label{tomo}
+For every operator $\sigma$ on $\C^I\otimes\C^J$, $\avg(p_\sigma)=4\tr\sigma$ and $\dec(p_\sigma)=\rl(\sigma)$.
+\end{lemma}
+
+\begin{proof}
+$p_\sigma(x,y)=\sum\sigma_{(i_1,i_2),(j_1,j_2)}(P_x)_{j_1i_1}(P_y)_{j_2i_2}$. The settings $x$ and $y$ are averaged independently, so Lemma~\ref{probe} applies on each side: the plain average gives $\tr(\sigma\,(2\one\otimes2\one))$, and the weighted average keeps only the term $\sigma_{(a,b),(a',b')}=\rl(\sigma)_{(a,a'),(b,b')}$.
+\end{proof}
+
+So the \emph{yes--yes} table of a fixed, state-independent family of rank-one tests determines the realigned matrix linearly.
+
+\section{Rare answers carry little Fourier weight}
+
+\begin{lemma}[dimension-free moments, \src{BellSignBounds}{122}{moment}]\label{moment}
+Let $a_1,\dots,a_N$ be vectors in a real inner product space and $W(s)=\sum_is_ia_i$ for uniform $s\in\{\pm1\}^N$. For every $r\ge0$,
+\[
+ \E_s\norm{W(s)}^{2r}\le L_r\Bigl(\sum_i\norm{a_i}^2\Bigr)^r,\qquad L_0=1,\quad L_{r+1}=2(2r+1)L_r,\quad\text{so }L_r=\frac{(2r)!}{r!}.
+\]
+\end{lemma}
+
+\begin{proof}
+By induction on $r$; the case $r=0$ is an equality. Here $\ip{\cdot}{\cdot}$ is the real inner product. Put $F(z)=\norm{z}^{2r}z$. An induction on $n$ using $\norm{x}^{n+1}x-\norm{y}^{n+1}y=\norm{x}(\norm{x}^nx-\norm{y}^ny)+(\norm{x}-\norm{y})\norm{y}^ny$ gives $\norm{\norm{x}^nx-\norm{y}^ny}\le(n+1)\norm{x-y}\max(\norm{x},\norm{y})^n$, hence $\norm{\norm{x}^nx-\norm{y}^ny}\le(n+1)\norm{x-y}(\norm{x}^n+\norm{y}^n)$ (\src{BellSignBounds}{73}{radial_lip}). Let $s^{(i)}$ be $s$ with the $i$-th sign flipped, so $W(s)-W(s^{(i)})=2s_ia_i$. Flipping preserves the uniform measure, so
+\begin{align*}
+ \E\ip{s_ia_i}{F(W(s))}&=\tfrac12\E\ip{s_ia_i}{F(W(s))-F(W(s^{(i)}))}\\
+ &\le(2r+1)\norm{a_i}^2\,\E\bigl(\norm{W(s)}^{2r}+\norm{W(s^{(i)})}^{2r}\bigr)=2(2r+1)\norm{a_i}^2\,\E\norm{W}^{2r}.
+\end{align*}
+Summing over $i$ gives $\E\norm{W}^{2r+2}=\sum_i\E\ip{s_ia_i}{F(W)}\le2(2r+1)\bigl(\sum_i\norm{a_i}^2\bigr)\E\norm{W}^{2r}$, and the induction hypothesis finishes the step.
+\end{proof}
+
+The constant is not optimal. What matters is that it depends neither on the number of signs nor on the dimension of the space.
+
+\begin{lemma}[\src{BellSignBounds}{201}{two_moment}]\label{twomoment}
+For $a\in\C^{I\times I}$ and $r\ge0$, $\E_x\bigl\lvert\sum_{i,j}a_{ij}\chi_x(i,j)\bigr\rvert^{2r}\le L_r^2\norm{a}_2^{2r}$.
+\end{lemma}
+
+\begin{proof}
+For $x=(\beta,s,t)$ the sum is $c_x\sum_is_iu_i(t)$ with $u_i(t)=\sum_jt_ja_{ij}$, and $\abs{c_x}=1$. For fixed $t$, Lemma~\ref{moment} in $\C\cong\mathbb R^2$ gives $\E_s\abs{\sum_is_iu_i(t)}^{2r}\le L_r\norm{u(t)}^{2r}$. Lemma~\ref{moment} again, in $\C^I$ viewed as a real space with the vectors $a_{\cdot j}$, gives $\E_t\norm{u(t)}^{2r}\le L_r\norm{a}_2^{2r}$.
+\end{proof}
+
+For $f:\Set(I)\to[0,1]$ let $\hat f(i,j)=\E_xf(x)\chi_x(i,j)$.
+
+\begin{lemma}[\src{BellSignBounds}{268}{bound}]\label{levelone}
+For $f:\Set(I)\to[0,1]$, $r\ge1$ and $\tau>0$,
+\[
+ \norm{\hat f}_2\le\tau\Bigl(\E_xf(x)+\frac{L_r^2}{\tau^{2r}}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+If $\hat f\ne0$ let $a=\overline{\hat f}/\norm{\hat f}_2$. Then $\norm{\hat f}_2=\sum_{i,j}a_{ij}\hat f(i,j)=\E_xf(x)z_x$ with $z_x=\sum a_{ij}\chi_x(i,j)$, so $\norm{\hat f}_2\le\E_xf(x)\abs{z_x}$. For $0\le f\le1$ and $z\ge0$ one has $fz\le\tau(f+z^{2r}/\tau^{2r})$: if $z\le\tau$ this is $fz\le f\tau$, and otherwise $fz\le z\le\tau(z/\tau)^{2r}$. Lemma~\ref{twomoment} bounds $\E_x\abs{z_x}^{2r}$ by $L_r^2$.
+\end{proof}
+
+Lemma~\ref{levelone} is a level-one inequality: a response that says \emph{yes} with small frequency $\E f$ has Fourier weight at most about $\tau\,\E f$. Parseval's identity would give only $\norm{\hat f}_2\le(\E f)^{1/2}$, which in the amplification below would lose a factor exponential in the number of copies.
+
+\begin{proposition}[local bound, \src{BellRealignment}{85}{Mixture.estimate}]\label{local}
+Let $T\in\C^{(I\times I)\times(J\times J)}$ be a contraction, and let $p(x,y)=\sum_\lambda w_\lambda f_\lambda(x)g_\lambda(y)$ with probability weights $w_\lambda$ and functions $f_\lambda:\Set(I)\to[0,1]$, $g_\lambda:\Set(J)\to[0,1]$. If $r\ge1$, $t>0$ and $\varepsilon=L_r^2/t^{2r}\le1$, then
+\[
+ \abs{\ip{T}{\dec(p)}}\le t^2\bigl(\avg(p)+3\varepsilon\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+$\dec(p)=\sum_\lambda w_\lambda\,u_\lambda v_\lambda^T$ with $u_\lambda(a,a')=\hat f_\lambda(a',a)$ and $v_\lambda(b,b')=\hat g_\lambda(b',b)$, and $\avg(p)=\sum_\lambda w_\lambda\E f_\lambda\,\E g_\lambda$. As in Lemma~\ref{sound}, $\abs{\ip{T}{u_\lambda v_\lambda^T}}\le\norm{\hat f_\lambda}_2\norm{\hat g_\lambda}_2$. By Lemma~\ref{levelone} with $\tau=t$ this is at most $t^2(\E f_\lambda+\varepsilon)(\E g_\lambda+\varepsilon)\le t^2(\E f_\lambda\,\E g_\lambda+3\varepsilon)$, since both means and $\varepsilon$ are at most one.
+\end{proof}
+
+If a behaviour with two outcomes per setting is local, its \emph{yes--yes} entries $P(\text{yes},\text{yes}|x,y)=\sum_\lambda w_\lambda[f_\lambda(x)=\text{yes}][g_\lambda(y)=\text{yes}]$ have the form required in Proposition~\ref{local} (\src{BellManyCopies}{38}{Detected.conclusion}). For any phase $\theta$ the proposition therefore gives a linear Bell inequality in these entries,
+\begin{equation}\label{bell}
+ \operatorname{Re}\bigl(e^{i\theta}\ip{T}{\dec(p)}\bigr)-t^2\avg(p)\le3t^2\varepsilon .
+\end{equation}
+
+\section{Proof of Theorem A}
+
+\subsection{Amplification}
+
+\begin{lemma}[\src{BellRealignment}{234}{parameters}]\label{params}
+For real $0<v<u$ there are integers $k,r\ge1$ and $t>0$ with $\varepsilon=L_r^2/t^{2r}\le1$ and $t^2(4v^k+3\varepsilon)<u^k$.
+\end{lemma}
+
+\begin{proof}
+Choose $\beta$ with $1<\beta<u/v$, then $r$ with $\beta^r>\max(2,2/v)$, then $k$ with $\mu^k>\max(L_r^2,7)$, where $\mu=\min(2,u/(\beta v))>1$, and put $t=\beta^{k/2}$. Then $\varepsilon=L_r^2/(\beta^r)^k<(2/\beta^r)^k$, which is less than $1$ and less than $v^k$. Hence $t^2(4v^k+3\varepsilon)<7(\beta v)^k<(u/(\beta v))^k(\beta v)^k=u^k$.
+\end{proof}
+
+\begin{theorem}[\src{BellRealignment}{285}{obstruction}]\label{obstruction}
+Let $\sigma$ be a Hermitian operator on $\C^I\otimes\C^J$ with $\tr\sigma=v>0$, and let $T$ be a contraction with $u=\abs{\ip{T}{\rl(\sigma)}}>v$. For the $k$ of Lemma~\ref{params}, the table $p(x,y)=\tr\bigl(\sigma^{\otimes k}(P_x\otimes P_y)\bigr)$ on $\Set(I^k)\times\Set(J^k)$ is not of the form $\sum_\lambda w_\lambda f_\lambda(x)g_\lambda(y)$ with probability weights and $[0,1]$-valued $f_\lambda,g_\lambda$.
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{tomo} with the index sets $I^k$ and $J^k$: $\avg(p)=4\tr\sigma^{\otimes k}=4v^k$ and $\dec(p)=\rl(\sigma^{\otimes k})=\rl(\sigma)^{\otimes k}$. The tensor power $T^{\otimes k}$ is a contraction, and $\ip{T^{\otimes k}}{\rl(\sigma)^{\otimes k}}=\ip{T}{\rl(\sigma)}^k$ by distributivity (\src{BellSignBounds}{397}{Contractive.grouped}, \src{BellSignBounds}{401}{pairing_grouped}). If $p$ had the stated form, Proposition~\ref{local} would give $u^k\le t^2(4v^k+3\varepsilon)<u^k$.
+\end{proof}
+
+No dimension enters the comparison. Rescaling $\sigma$ by $c>0$ multiplies $u$ and $v$ by $c$, so the strict gap $u>v$ is unaffected. The scale does affect the size of $k$, because the error term $3t^2\varepsilon$ of Proposition~\ref{local} does not scale with $\sigma$; Lemma~\ref{params} absorbs it through the choice of $r$, which depends on $v$.
+
+\subsection{From probes to measurements}\label{sec:probes}
+
+Let $\rho$, $b$, $A$, $B$ and $T$ be as in Definition~\ref{gain}, with $\sigma=(A\otimes B)\rho^{\otimes b}(A\otimes B)^\dagger$, $v=\tr\sigma$ and $u=\abs{\ip{T}{\rl(\sigma)}}>v$. Put $a=(1+4\abs I\norm{A}_2^2)^{-1/2}$ and $a'=(1+4\abs J\norm{B}_2^2)^{-1/2}$, where $\norm{\cdot}_2$ is the Frobenius norm. For $k\ge1$ and $x\in\Set(I^k)$ let
+\[
+ \psi_x=a^k\,(A^{\otimes k})^\dagger w_x,\qquad E_x=\psi_x\psi_x^\dagger ,
+\]
+an operator on $((\C^m)^{\otimes b})^{\otimes k}=(\C^m)^{\otimes kb}$, and define $F_y$ from $B$ in the same way. By Cauchy--Schwarz, $\norm{\psi_x}^2\le a^{2k}\norm{A}_2^{2k}\,4\abs I^k\le4^{1-k}\le1$, so $0\le E_x\le\one$ (\src{BellCompression}{89}{small_rep}, \src{BellCompression}{180}{probe_effect}). Alice's measurement $x$ is the two-outcome POVM $\{E_x,\one-E_x\}$ on her $kb$ systems, and Bob's measurement $y$ is $\{F_y,\one-F_y\}$. Regrouping $(\rho^{\otimes b})^{\otimes k}$ as $\rho^{\otimes kb}$,
+\[
+ P(\text{yes},\text{yes}|x,y)=\tr\bigl(\rho^{\otimes kb}(E_x\otimes F_y)\bigr)=(aa')^{2k}\,\tr\bigl(\sigma^{\otimes k}(P_x\otimes P_y)\bigr).
+\]
+This is the table of Theorem~\ref{obstruction} for $\sigma'=(aa')^2\sigma$, which has $\tr\sigma'=(aa')^2v$ and $\abs{\ip{T}{\rl(\sigma')}}=(aa')^2u$, so the strict gap survives. For the $k$ of Theorem~\ref{obstruction} the \emph{yes--yes} table is not a mixture, and the behaviour is not local. This proves Theorem~A (\src{BellCompression}{242}{compressed_test}, \src{BellCompression}{336}{Gain.detected}, \src{BellManyCopies}{62}{manyCopyNonlocality_of_gain}).
+
+The filters are never applied as a postselection. A failed filter and a \emph{no} from the probe are merged into the outcome $\one-E_x$, and every round counts. Barizien et al.\ complete their filters with a failure outcome in the same way \cite[proof of Lemma~3]{BBDS}, and Zhang, Wang and Chen build the frequency of filter success into their Bell inequality \cite{ZWC}. It works because the local bound \eqref{bell} is relative to the observed mean $\avg(p)$, which carries the same factor $(aa')^{2k}$ as the quantum value. This is the difference from hidden nonlocality, where the Bell test is run only after a successful local filtering; with that postselection, Masanes, Liang and Doherty showed that every bipartite entangled state reveals nonlocality when it is filtered together with a suitable auxiliary state \cite{MLD}.
+
+\subsection{The criterion without filters}
+
+\begin{corollary}[\src{BellManyCopies}{66}{manyCopyNonlocality_of_score}, \src{BellManyCopies}{92}{entangled_of_score}]\label{ccnr}
+Every state $\rho$ with $\norm{\rl(\rho)}_1>1$, equivalently with $\abs{\ip{T}{\rl(\rho)}}>1$ for some contraction $T$, is entangled and many-copy Bell nonlocal.
+\end{corollary}
+
+Take $b=1$ and $A$, $B$ the identities. When $m=n=d$ and $T$ is the identity of $\C^{d\times d}$, $\ip{T}{\rl(\rho)}=\sum_{i,j}\rho_{(i,i),(j,j)}=d\,\langle\Phi_d|\rho|\Phi_d\rangle$ with $\Phi_d=d^{-1/2}\sum_i|ii\rangle$. Every maximally entangled state is $(U\otimes\one)|\Phi_d\rangle$ for a unitary $U$, which can be absorbed into the filter, so the corollary contains every state with fully entangled fraction above $1/d$, the class of Cavalcanti et al.\ \cite{CABV}. With filters on blocks, the same choice of $T$ gives Lemma~3 of Barizien et al.\ \cite{BBDS}: their filters are completely positive maps, but by convexity a single Kraus operator on each side already gives a fully entangled fraction above $1/d$. No PPT operator $\sigma$ passes this test, because $(|\Phi_d\rangle\langle\Phi_d|)^\Gamma=\mathbb F/d$ with $\mathbb F$ the swap, so that $d\,\langle\Phi_d|\sigma|\Phi_d\rangle=\tr(\sigma^\Gamma\mathbb F)\le\tr\sigma^\Gamma=\tr\sigma$; and filters preserve PPT. A general contraction reaches all states that violate the realignment criterion, including PPT states.
+
+\subsection{Resources}\label{sec:resources}
+
+On $k$ blocks Alice has $2\cdot4^{\abs I^k}$ settings and Bob $2\cdot4^{\abs J^k}$. Each setting is a two-outcome measurement whose \emph{yes} effect is a positive operator of rank at most one acting jointly on all of that party's $kb$ systems. The proof does not optimize the copy number. For the state $\rho_3$ of Section~\ref{sec:qutrit} with the witness $W$ given there, the gap is $u/v=25/24$. The choices in the proof of Lemma~\ref{params} reach a violation at about $2.4\times10^5$ copies; the exact number depends on how finely $\beta$ is chosen. Proposition~\ref{local} with $r$ and $t$ chosen optimally already certifies one at $k=466$. For a two-qubit maximally entangled pair, where $u/v=2$, the two numbers are $345$ and $18$. Both pairs use the normalization $a^2=1/(1+4d^2)$ of the Lean proof and are computed by \texttt{check\_numbers.py}. The number of settings is doubly exponential in $k$.
+
+\section{Distillable states}\label{sec:distill}
+
+Let $\mathbb F$ be the swap of two qubits and let $T_{\mathrm{sw}}$ be the matrix on $\{0,1\}^2\times\{0,1\}^2$ with nonzero entries $T_{(0,0),(1,1)}=T_{(1,1),(0,0)}=1$ and $T_{(0,1),(1,0)}=T_{(1,0),(0,1)}=-1$. It is a signed permutation, hence unitary; the Lean proof uses only that it is a contraction (\src{BellDistillation}{31}{swap_contract}). A direct computation gives $\ip{T_{\mathrm{sw}}}{\rl(\sigma)}=\tr\sigma-\tr(\sigma\mathbb F)=2\langle\psi^-|\sigma|\psi^-\rangle$ for every two-qubit $\sigma$ (\src{BellDistillation}{36}{swap_eval}). Hence a positive two-qubit $\sigma$ with $\operatorname{Re}\tr(\sigma\mathbb F)<0$ satisfies \eqref{gap} (\src{BellDistillation}{43}{negative_swap}).
+
+\begin{proposition}[\src{DistillationGain}{20}{gain_of_distillable}, \src{BellManyCopies}{78}{manyCopyNonlocality_of_distillable}]\label{distill}
+Every distillable state is detected by filtered realignment, and so is many-copy Bell nonlocal.
+\end{proposition}
+
+\begin{proof}
+Let $z=\alpha\otimes\gamma+\alpha'\otimes\gamma'$ with $\operatorname{Re}\ip{z}{(\rho^{\otimes b})^\Gamma z}<0$. Let $A$ have rows $\bar\alpha,\bar\alpha'$ and $B$ rows $\gamma,\gamma'$. An index computation (\src{BellDistillation}{65}{swap_quadratic}) gives $\tr\bigl((A\otimes B)\rho^{\otimes b}(A\otimes B)^\dagger\,\mathbb F\bigr)=\ip{z}{(\rho^{\otimes b})^\Gamma z}$, so the filtered two-qubit operator satisfies \eqref{gap} with $T_{\mathrm{sw}}$.
+\end{proof}
+
+This reproves the distillable case \cite{ZWC,BBDS} within Theorem~A. Every NPT state with a qubit on Alice's side is detected with $b=1$, since every vector in $\C^2\otimes\C^n$ has Schmidt rank at most two \cite[Section~II\,C]{DCLB} (\src{BellManyCopies}{88}{manyCopyNonlocality_qubit_npt}); a qubit on Bob's side follows by exchanging the parties, which is not formalized. Together with a Lean proof of the Peres--Horodecki criterion for two qubits \cite{Peres}, \cite[Theorem~3]{HHH96}, this gives every entangled two-qubit state (\src{BellManyCopies}{84}{manyCopyNonlocality_two_qubit}). These cases are also covered by Barizien et al., who note that all entangled states of $2\times2$ and $2\times3$ systems are multi-copy nonlocal \cite[Corollary~2]{BBDS}, and every NPT state on $\C^2\otimes\C^n$ is distillable \cite{DCLB}; only the Lean proofs are new.
+
+\section{An explicit family of PPT states}\label{sec:qutrit}
+
+Let $|\delta\rangle=\sum_{i\in\mathbb Z_3}|ii\rangle$ and
+\begin{equation}\label{omega}
+ \Omega=2|\delta\rangle\langle\delta|+\sum_{i\in\mathbb Z_3}\Bigl(4\,|i,i{+}1\rangle\langle i,i{+}1|+|i{+}1,i\rangle\langle i{+}1,i|\Bigr)
+\end{equation}
+(\src{BellDistillation}{190}{base}). Then $\tr\Omega=21$, and $\Omega/21=\sigma_4$ is the $\alpha=4$ member of the bound entangled family $\sigma_\alpha=\frac27|\Phi_3\rangle\langle\Phi_3|+\frac\alpha7\sigma_++\frac{5-\alpha}7\sigma_-$ of Horodecki, Horodecki and Horodecki \cite{HHH99}, where $\sigma_\pm=\frac13\sum_i|i,i{\pm}1\rangle\langle i,i{\pm}1|$. The partial transpose is
+\[
+ \Omega^\Gamma=\sum_{i\in\mathbb Z_3}\Bigl(2|ii\rangle\langle ii|+|u_i\rangle\langle u_i|\Bigr),\qquad u_i=2|i,i{+}1\rangle+|i{+}1,i\rangle
+\]
+(\src{BellDistillation}{209}{base_pt}), so $\Omega\ge0$ and $\Omega^\Gamma\ge0$. For $t\ge0$ let
+\[
+ \rho_t=\frac{\one+t\,\Omega}{9+21t}=(1-p)\frac{\one}{9}+p\,\sigma_4,\qquad p=\frac{21t}{9+21t}
+\]
+(\src{BellDistillation}{236}{state}). Both $\rho_t$ and $\rho_t^\Gamma=(\one+t\,\Omega^\Gamma)/(9+21t)$ are at least $\one/(9+21t)$, so both are positive definite (\src{BellDistillation}{244}{positive}). In particular $\rho_t$ is PPT and not distillable.
+
+Index the rows of the witness by Alice's pairs $(i,i')$ and its columns by Bob's pairs $(j,j')$, and let $\pi(i,i)=(i{+}1,i{+}1)$ and $\pi(i,j)=(i,j)$ for $i\ne j$. The witness $W$ has $W_{\mu,\nu}=1$ if $\nu=\pi(\mu)$ and $W_{\mu,\nu}=0$ otherwise (\src{BellDistillation}{170}{W}). It is a permutation matrix, hence a contraction, and
+\[
+ \ip{W}{\rl(M)}=\sum_\mu\rl(M)_{\mu,\pi(\mu)}=\sum_{i\ne j}M_{(i,i),(j,j)}+\sum_iM_{(i,i+1),(i,i+1)} .
+\]
+Hence $\ip{W}{\rl(\Omega)}=24$, $\ip{W}{\rl(\one)}=3$ and
+\[
+ \ip{W}{\rl(\rho_t)}=\frac{3+24t}{9+21t}
+\]
+(\src{BellDistillation}{260}{score}), which exceeds $1$ exactly when $t>2$, that is, when $p>14/17$.
+
+\begin{proposition}[\src{BellManyCopies}{101}{manyCopyNonlocality_ppt_qutrit}]\label{qutrit}
+For every $t>2$ the two-qutrit state $\rho_t$ is positive definite, has positive definite partial transpose, and is entangled and many-copy Bell nonlocal.
+\end{proposition}
+
+\begin{proof}
+Corollary~\ref{ccnr} with $T=W$. Lemma~\ref{sound} with the same witness proves entanglement without PPT theory.
+\end{proof}
+
+\begin{remark}\label{closed}
+The witness $W$ is not optimal, and the trace norm has a closed form. By \eqref{omega}, $\rl(\one)$ is the all-ones matrix on the span of the three pairs $(i,i)$ and vanishes elsewhere, while $\rl(\Omega)$ is $2\one$ on the six pairs $(i,j)$ with $i\ne j$ and $2\one+4C+C^{T}$ on the pairs $(i,i)$, where $C$ is the cyclic shift with entries $C_{(i,i),(i+1,i+1)}=1$. On the pairs $(i,i)$ these matrices are circulant, and $\rl(\one+t\,\Omega)$ has eigenvalues $3+7t$ and $(2+4\omega+\bar\omega)\,t$, $(2+4\bar\omega+\omega)\,t$ with $\omega=e^{2\pi i/3}$ and $\abs{2+4\omega+\bar\omega}=\sqrt7$. Hence
+\[
+ \norm{\rl(\rho_t)}_1=\frac{3+(19+2\sqrt7)\,t}{9+21t}=\frac13+\frac{12+2\sqrt7}{21}\,p,
+\]
+which exceeds $1$ exactly when $t>t^*=(1+\sqrt7)/2\approx1.82288$, that is, when $p>p^*=7/(6+\sqrt7)\approx0.80965$. In particular $\norm{\rl(\sigma_4)}_1=(19+2\sqrt7)/21\approx1.15674$ and $\norm{\rl(\rho_3)}_1\approx1.05381$. By Corollary~\ref{ccnr} every $t>t^*$ is many-copy nonlocal; only $t>2$ is formalized. The Tiles state $\rho_{\mathrm{Tiles}}$ of Bennett et al.\ \cite{UPB} has $\norm{\rl(\rho_{\mathrm{Tiles}})}_1\approx1.08741$; Chen and Wu give $\log_2$ of this value as $0.121$ \cite[Example~1]{ChenWu}. By convexity of the trace norm, $(1-e)\rho_{\mathrm{Tiles}}+e\,\one/9$ is then a PPT state of full rank that is many-copy nonlocal for every $0<e<0.11031$. Huff's perfect-play construction does not apply to these states, which have no kernel \cite[Section~9]{Huff}, and continuity of his strict gap covers only sufficiently small $e$. These values are checked by \texttt{check\_numbers.py} and are not part of the Lean development.
+\end{remark}
+
+\section{Superactivation with PPT states}\label{sec:erasure}
+
+Let $R$ be a state on $\C^m\otimes\C^n$ with $R>0$, $R^\Gamma>0$, and a contraction $T$ with $\abs{\ip{T}{\rl(R)}}>1$. Give Alice an extra level $|0\rangle$, the \emph{flag}, so that her space is $\C|0\rangle\oplus\C^m$, and write $\tilde R$ for $R$ on the span of her other levels. For $r>0$ let
+\[
+ \rho_r=\frac{|0\rangle\langle0|\otimes\one_n+r^2\tilde R}{n+r^2}=q\,|0\rangle\langle0|\otimes\frac{\one_n}{n}+(1-q)\,\tilde R,\qquad q=\frac{n}{n+r^2}
+\]
+(\src{BellErasurePowers}{296}{state}). If Bob's marginal of $R$ is $\one_n/n$, this is $R$ after Alice's half passes through an erasure channel with erasure probability $q$.
+
+Erasure has been used before to delay nonlocality. Zhang, Wang and Chen erase Bob's half of the NPT two-qubit state $\tfrac12|\Phi_2\rangle\langle\Phi_2|+\one/8$ with survival probability $\eta$. The least number of copies giving a violation then grows as $\Theta(\log\log(1/\eta))$ \cite[Theorem~2]{ZWC}, and every measurement on up to $\log_2[\log(1/\eta)/C]$ copies, for a constant $C$, admits a local model \cite{ZWC}. Zhang and Chen show that erasing one side of any full-rank state, with erasure probability close enough to one, gives a state that is Bell local for all POVMs on any prescribed number of copies \cite[Section~V\,A]{ZhangChen}. Lemmas~\ref{padded} and~\ref{early} prove this locality for $\rho_r$ by a different argument, which is formalized. The new point is that for a PPT input detected by realignment, the erased state is many-copy nonlocal for every erasure probability.
+
+The operator $\rho_r$ is block diagonal for Alice's splitting, so it and its partial transpose are positive definite. It is therefore PPT and not distillable. The local map $\Pi$ that deletes the flag gives $(\Pi\otimes\one)\rho_r(\Pi\otimes\one)^\dagger=(1-q)R$ (\src{BellErasurePowers}{324}{recover}), which is entangled, so $\rho_r$ is entangled (\src{BellActivation}{123}{erasure_entangled}). The same filter, with $b=1$, gives $\abs{\ip{T}{\rl((1-q)R)}}>1-q=\tr\bigl((1-q)R\bigr)$. Theorem~A therefore shows that $\rho_r$ is many-copy Bell nonlocal for every $r>0$ (\src{BellErasurePowers}{339}{late_nonlocal}). Few copies are local when $r$ is small:
+
+\begin{lemma}[padded operators are local, \src{BellErasure}{272}{small_padded}]\label{padded}
+Let $S$ be a positive definite operator on $\C^I\otimes\C^J$. There is $C>0$ with the following property. Let $P$ be a density matrix on $\C^I$, let $V$ be an operator on $\C^I$, and let $c\ge1/(2\abs J)$ satisfy $c\tr(V^\dagger V)\le C$ and $\tr\Sigma=1$, where $\Sigma=c\bigl(P\otimes\one+(V\otimes\one)S(V\otimes\one)^\dagger\bigr)$. Then every finite Bell experiment on $\Sigma$ has a local behaviour.
+\end{lemma}
+
+\begin{proof}
+\emph{A finite dictionary} (\src{BellStateGeometry}{124}{finite_enclosure}). The function $(Q,B)\mapsto\operatorname{Re}\tr(S(Q\otimes B))$ is continuous and positive on pairs of density matrices, because $S>0$. By compactness it stays positive for $Q$ in an open neighbourhood, in the real vector space of all matrices on $\C^I$, of the compact convex set of density matrices. That set lies in the convex hull of finitely many matrices $Q_1,\dots,Q_M$ from the neighbourhood, which need not be states. Hence every positive $X$ on $\C^I$ is $X=\sum_jw_jQ_j$ with $w_j\ge0$ and $\sum_jw_j=\tr X$, and $h_j(B)=\operatorname{Re}\tr(S(Q_j\otimes B))>0$ for every nonzero $B\ge0$.
+
+\emph{A budget} (\src{BellErasure}{172}{finite_budget}). The sum $\sum_jh_j$ is bounded on density matrices, so some $C>0$ satisfies $C\sum_jh_j(B)\le\tr B/(2\abs J)$ for all $B\ge0$, and in particular $C\sum_jh_j(\one)\le1/2$.
+
+\emph{The model.} Fix POVMs $(E^x_a)$ and $(F^y_b)$. Write $cV^\dagger E^x_aV=\sum_jw_j(x,a)Q_j$ as above. Then $\sum_a\sum_jw_j(x,a)=c\tr(V^\dagger V)\le C$, so $\sum_aw_j(x,a)\le C$ for each $j$. With $f(x,a)=\tr(PE^x_a)$,
+\[
+ P(a,b|x,y)=c\,f(x,a)\tr F^y_b+\sum_jw_j(x,a)\,h_j(F^y_b).
+\]
+Bob's marginal $m(y,b)=c\tr F^y_b+c\operatorname{Re}\tr\bigl(S(V^\dagger V\otimes F^y_b)\bigr)$ is at least $c\tr F^y_b\ge\tr F^y_b/(2\abs J)\ge C\sum_jh_j(F^y_b)$. Let $t_j=h_j(\one)$. Take a hidden variable $\lambda\in\{\star,1,\dots,M\}$ with $\Pr(\lambda=j)=Ct_j$ and $\Pr(\lambda=\star)=1-C\sum_jt_j\ge1/2$. Given $\lambda=j$, Alice answers $a$ with probability $\bigl(w_j(x,a)+(C-\sum_{a'}w_j(x,a'))f(x,a)\bigr)/C$ and Bob answers $b$ with probability $h_j(F^y_b)/t_j$. Given $\lambda=\star$, Alice answers with $f(x,\cdot)$ and Bob with $\bigl(m(y,b)-C\sum_jh_j(F^y_b)\bigr)/\Pr(\star)$. All of these are probability distributions. Expanding, and using $m(y,b)=\sum_j\bigl(\sum_{a'}w_j(x,a')\bigr)h_j(F^y_b)+c\tr F^y_b$, the model reproduces $P$ (\src{BellErasure}{47}{shared_padded}).
+\end{proof}
+
+\begin{remark}\label{onemodel}
+The hidden values $\star,1,\dots,M$ and their weights in this proof do not depend on the measurements, and each response depends only on that party's POVM. The construction is therefore a single local model for all POVMs on $\Sigma$ at once. The Lean statement records the finite form.
+\end{remark}
+
+\begin{lemma}[\src{BellErasurePowers}{113}{flagged_powers}, \src{BellErasurePowers}{331}{early_local}]\label{early}
+For every $N$ there is $r_N>0$ such that for $0<r<r_N$ and $1\le k\le N$ every finite Bell experiment on $\rho_r^{\otimes k}$ has a local behaviour.
+\end{lemma}
+
+\begin{proof}
+Let $G=\mathrm{diag}(1,r,\dots,r)$ on Alice's space and $S_1=|0\rangle\langle0|\otimes\one_n\oplus R>0$. Then $\rho_r=c\,(G\otimes\one)S_1(G\otimes\one)$ with $c=1/(n+r^2)$, so $\rho_r^{\otimes k}=c^k(G^{\otimes k}\otimes\one)S_k(G^{\otimes k}\otimes\one)$ with $S_k=S_1^{\otimes k}>0$. Write $G^{\otimes k}=|0^k\rangle\langle0^k|+D_r$, where $D_r$ is diagonal with entry $r^{h(x)}$ at every string $x\ne0^k$, and $h(x)$ counts the copies on which Alice's index is not the flag. Since $S_k$ is block diagonal for the splitting of Alice's strings into $0^k$ and the rest, with block $|0^k\rangle\langle0^k|\otimes\one$ at $0^k$,
+\[
+ \rho_r^{\otimes k}=c^k\Bigl(|0^k\rangle\langle0^k|\otimes\one+(D_r\otimes\one)S_k(D_r\otimes\one)\Bigr).
+\]
+Apply Lemma~\ref{padded} to $S_k$ with $P=|0^k\rangle\langle0^k|$, $V=D_r$ and $c^k$ in place of $c$. The condition $c^k\ge1/(2n^k)$ reads $(n/(n+r^2))^k\ge1/2$, and $c^k\tr D_r^2=c^k\bigl((1+mr^2)^k-1\bigr)$ tends to $0$ with $r$. Both hold for small $r$, and finitely many $k$ are involved.
+\end{proof}
+
+\begin{theorem}[\src{BellActivation}{145}{delayed_nonlocality}]\label{delayed}
+For every $N$ and all sufficiently small $r>0$, the state $\rho_r$ is positive definite with positive definite partial transpose, entangled, not distillable, local in every finite Bell experiment on $k\le N$ copies, and many-copy Bell nonlocal.
+\end{theorem}
+
+\emph{Proof of Theorem B} (\src{BellActivation}{165}{ppt_no_uniform_copy_bound}). Take $R=\rho_3=(\one+3\Omega)/72=\frac18\cdot\frac{\one}{9}+\frac78\sigma_4$ from Section~\ref{sec:qutrit}, with $m=n=3$ and $T=W$, where $\ip{W}{\rl(\rho_3)}=25/24$. The resulting state on $\C^4\otimes\C^3$ is $q\,|0\rangle\langle0|\otimes\one/3+(1-q)\rho_3$ with $q=3/(3+r^2)$. Both marginals of $\rho_3$ are maximally mixed, so it is $\rho_3$ with Alice's qutrit erased with probability $q$. By Remark~\ref{onemodel}, each $\rho_r^{\otimes k}$ with $k\le N$ even has a single local model for all POVMs. \qed
+
+The thresholds $r_N$ come from compactness and are not explicit. As $N$ grows, $r_N\to0$ and the erasure probability tends to one. The first violating number of copies exceeds $N$; it is finite for each $r$, but since $r_N$ is not explicit, the proof gives no explicit value.
+
+\section{Reduction to full rank}
+
+\begin{lemma}[\src{BellLocalTables}{282}{twirl}, \src{BellLocalTables}{359}{Local.whitened}]\label{whiten}
+Let $0<s<1$ and $\rho_s=(1-s)\rho+s\,\one/(mn)$. If every finite Bell experiment on $\rho^{\otimes k}$ is local, so is every finite Bell experiment on $\rho_s^{\otimes k}$.
+\end{lemma}
+
+\begin{proof}
+Index Alice's basis by $\mathbb Z_m$ and Bob's by $\mathbb Z_n$. For a shift $\alpha$ and signs $\epsilon\in\{\pm1\}^m$ let $U_{\alpha,\epsilon}$ be the signed shift with entries $\epsilon_i[i+\alpha=j]$, and define $V_{\beta,\eta}$ on Bob's side in the same way. Averaging $(U\otimes V)M(U\otimes V)^\dagger$ over uniform $\alpha,\beta,\epsilon,\eta$ kills the off-diagonal entries, because $\E\epsilon_i\epsilon_{i'}=\delta_{ii'}$, and makes the diagonal uniform, so it gives $\tr(M)\,\one/(mn)$. Hence $\rho_s$ is the average of $(U_\omega\otimes V_\omega)\rho(U_\omega\otimes V_\omega)^\dagger$, where $\omega$ is the identity pair with probability $1-s$ and a uniformly random pair otherwise. The $k$-th power averages over independent choices on the $k$ copies. Each term is a local unitary image of $\rho^{\otimes k}$, which can be absorbed into the POVMs, and the mixing weights do not depend on the settings (\src{BellLocalTables}{221}{Local.random_or_skip}). This is the principle that local operations with shared randomness cannot create nonlocality, which Barizien et al.\ use for a global twirl \cite{BBDS}.
+\end{proof}
+
+\begin{proposition}[\src{DistillationGain}{38}{manyCopyNonlocality_iff_full_rank_gain}]\label{fullrank}
+N12 has a positive answer if and only if every entangled state that is positive definite and not detected by filtered realignment is many-copy Bell nonlocal.
+\end{proposition}
+
+\begin{proof}
+Suppose $\rho$ is entangled and not many-copy Bell nonlocal. The separable states form a closed set (\src{BellLocalTables}{331}{whiten_entangled}), so $\rho_s$ is still entangled for small $s>0$. It is positive definite in the same dimensions and, by Lemma~\ref{whiten}, still not many-copy Bell nonlocal (\src{BellActivation}{70}{counterexample_full_rank}). By Theorem~A it is not detected by filtered realignment, and by Proposition~\ref{distill} it is not distillable either (\src{BellActivation}{89}{manyCopyNonlocality_iff_full_rank}).
+\end{proof}
+
+\section{Lean formalization}\label{sec:lean}
+
+The Lean files are a standalone package of 25 modules, about 7,400 lines, with Lean~4.33.0 and Mathlib at tag v4.33.0 (commit \texttt{db584cd6}). Twenty-four come from the physics-lean library; \texttt{DistillationGain.lean}, which proves that \lean{Distillable} implies \lean{Gain} (Proposition~\ref{distill}) and Proposition~\ref{fullrank}, was written for this package. The file \texttt{ManyCopyTarget.lean} contains, verbatim, the definitions of that library's statement of N12: local behaviours (\src{ManyCopyTarget}{22}{localTable}), POVMs (\src{ManyCopyTarget}{32}{povm}), grouped tensor powers (\src{ManyCopyTarget}{29}{copies}) and the question itself (\src{ManyCopyTarget}{37}{manyCopyNonlocality}). Separability (\texttt{Locc.Separable}) is a finite sum of tensor products of positive matrices.
+
+The main theorems conclude \src{BellManyCopies}{20}{Conclusion}, the body of that question for one state, or are equivalent to the question itself. The table also lists intermediate results with other conclusions. The predicate \src{BellCompression}{318}{Detected} used by several of them says that for some $k$ the sign-probe table of $R^{\otimes k}$ is not a mixture of products. It is the conclusion of Theorem~\ref{obstruction}, it implies \lean{Conclusion} (\src{BellManyCopies}{38}{Detected.conclusion}), and it should not be confused with Definition~\ref{gain}. The audit in \texttt{Audit.lean} checks all 1,001 declarations of the 26 compiled modules, including declarations that Lean generates automatically; 773 of them are theorems, of which 533 are written in the source. Each depends on no axioms beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and no module contains \texttt{sorry}.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Lean declaration (namespace \texttt{Theory.BellSigns}) & File and line\\
+\midrule
+Theorem A & \src{BellManyCopies}{62}{manyCopyNonlocality_of_gain} & \at{BellManyCopies}{62}\\
+Theorem B & \src{BellActivation}{165}{ppt_no_uniform_copy_bound} & \at{BellActivation}{165}\\
+Definition \ref{gain} & \src{BellCompression}{329}{Gain} & \at{BellCompression}{329}\\
+Proposition \ref{local} & \src{BellRealignment}{85}{Mixture.estimate} & \at{BellRealignment}{85}\\
+Theorem \ref{obstruction} & \src{BellRealignment}{285}{obstruction} & \at{BellRealignment}{285}\\
+Corollary \ref{ccnr} & \src{BellManyCopies}{66}{manyCopyNonlocality_of_score} & \at{BellManyCopies}{66}\\
+Proposition \ref{distill} & \src{DistillationGain}{20}{gain_of_distillable} & \at{DistillationGain}{20}\\
+ & \src{BellManyCopies}{78}{manyCopyNonlocality_of_distillable} & \at{BellManyCopies}{78}\\
+Two qubits & \src{BellManyCopies}{84}{manyCopyNonlocality_two_qubit} & \at{BellManyCopies}{84}\\
+Proposition \ref{qutrit} & \src{BellManyCopies}{101}{manyCopyNonlocality_ppt_qutrit} & \at{BellManyCopies}{101}\\
+Lemma \ref{padded} & \src{BellErasure}{272}{small_padded} & \at{BellErasure}{272}\\
+Theorem \ref{delayed} & \src{BellActivation}{145}{delayed_nonlocality} & \at{BellActivation}{145}\\
+Proposition \ref{fullrank} & \src{DistillationGain}{38}{manyCopyNonlocality_iff_full_rank_gain} & \at{DistillationGain}{38}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The theorem \lean{Theory.GisinTheorem.manyCopyNonlocality_pure} proves the pure-state case with one copy and the CHSH inequality, following Gisin \cite{Gisin}, and \src{BellManyCopies}{111}{manyCopyNonlocality_iff} reduces N12 to mixed states outside the two criteria. The following are not formalized: the trace-norm duality that turns the contraction form \eqref{gap} into $\norm{\rl(\sigma)}_1>\tr\sigma$; the equivalence of the Schmidt-rank-two condition with distillability by local operations and classical communication \cite{HHH98,DSSTT,DCLB}; the rewriting \eqref{bell} of Proposition~\ref{local} as a linear inequality, which the Lean proof does not need; Remark~\ref{onemodel}; the qubit on Bob's side in Section~\ref{sec:distill}; and the closed form and numerical values of Sections~\ref{sec:resources} and~\ref{sec:qutrit}. The script \texttt{check\_numbers.py} recomputes these values. It also checks Lemma~\ref{tomo} and the moment bound in small dimensions with the index conventions of the Lean files.
+
+\section{What remains}
+
+Theorem~A settles N12 only if every entangled state is detected after filtering some finite block, and we do not know whether this holds. By Proposition~\ref{fullrank} a counterexample to N12 can be taken positive definite and undetected by every such test. Settling the question would need either a sharper Bell test or a local model valid for all tensor powers. The test used here needs a doubly exponential number of settings. Masanes showed that a bipartite state violates the CHSH inequality asymptotically, that is, after some local filtering of some finite number of copies, if and only if it is distillable \cite{Masanes06}. For bound entangled states the CHSH test, with two binary settings per party, therefore cannot replace the test used here, even with filtering and many copies. His result does not cover tests with more settings or outcomes, and V\'ertesi and Brunner found a single-copy violation by a bound entangled state with three and two settings \cite{VertesiBrunner}.
+
+Tavakoli et al.\ considered two senders who share a state and send quantum messages of bounded dimension to a receiver. For Bloch-diagonal two-ququart states their score is a quarter of the realignment trace norm, and $N$ copies of a PPT state with $\norm{\rl(\rho)}_1=3/2$ beat every model without entanglement by a factor $(3/2)^N$ \cite{TRTV}. They asked whether such states give Bell violations of significant strength. Theorem~A shows that copies of every realignment-violating state are Bell nonlocal without communication, although the violation it certifies is extremely small. Palazuelos showed that the largest Bell violation of $\rho$ is at most $K\norm{\rho}_{S_1\otimes_\pi S_1}$, with a universal constant $K\le4$, where $\norm{\cdot}_{S_1\otimes_\pi S_1}$ is the projective tensor norm of Rudolph's cross-norm characterization of entanglement \cite{Palazuelos14}. Since this norm is at least $\norm{\rl(\rho)}_1$ and is submultiplicative under tensor products, the bound is consistent with the growth $\norm{\rl(\rho)}_1^k$ used here.
+
+\section*{AI use}
+
+Brett Kuprel directed the project. OpenAI Codex developed the arguments and wrote the Lean proofs, except \texttt{DistillationGain.lean}. Claude (Anthropic) wrote that module, checked and compiled the Lean development, checked the literature, and wrote this manuscript and the numerical checks.
+
+\begin{thebibliography}{99}\small
+\bibitem{Barrett} J.~Barrett, Nonsequential positive-operator-valued measurements on entangled mixed states do not always violate a Bell inequality, Phys.\ Rev.\ A \textbf{65}, 042302 (2002), \href{https://arxiv.org/abs/quant-ph/0107045v2}{arXiv:quant-ph/0107045v2}.
+\bibitem{Palazuelos12} C.~Palazuelos, Superactivation of quantum nonlocality, Phys.\ Rev.\ Lett.\ \textbf{109}, 190401 (2012), \href{https://arxiv.org/abs/1205.3118v3}{arXiv:1205.3118v3}.
+\bibitem{CABV} D.~Cavalcanti, A.~Ac\'in, N.~Brunner and T.~V\'ertesi, All quantum states useful for teleportation are nonlocal resources, Phys.\ Rev.\ A \textbf{87}, 042104 (2013), \href{https://arxiv.org/abs/1207.5485v2}{arXiv:1207.5485v2}.
+\bibitem{ZWC} Y.-X.~Zhang, P.~Wang and J.-L.~Chen, Distillability implies many-copy Bell nonlocality, \href{https://arxiv.org/abs/2612.26335v2}{arXiv:2612.26335v2} (2026). An earlier version is Y.-X.~Zhang, Bell nonlocality of many copies of distillable states, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25008994}{doi:10.5281/zenodo.25008994}.
+\bibitem{BBDS} V.~Barizien, N.~Brunner, E.~Donnadieu and P.~Sekatski, All distillable states are multi-copy Bell nonlocal, \href{https://arxiv.org/abs/2612.24527v1}{arXiv:2612.24527v1} (2026).
+\bibitem{Huff} L.~Huff, Quantum pseudo-telepathy with bound entanglement, Hexagon preprint \href{https://hexagonmath.org/abs/2612.02235v1}{hexagon:2612.02235v1} (2026).
+\bibitem{VertesiBrunner} T.~V\'ertesi and N.~Brunner, Disproving the Peres conjecture by showing Bell nonlocality from bound entanglement, Nat.\ Commun.\ \textbf{5}, 5297 (2014), \href{https://arxiv.org/abs/1405.4502v2}{arXiv:1405.4502v2}.
+\bibitem{Rudolph} O.~Rudolph, Further results on the cross norm criterion for separability, Quantum Inf.\ Process.\ \textbf{4}, 219 (2005), \href{https://arxiv.org/abs/quant-ph/0202121v1}{arXiv:quant-ph/0202121v1}.
+\bibitem{ChenWu} K.~Chen and L.-A.~Wu, A matrix realignment method for recognizing entanglement, Quantum Inf.\ Comput.\ \textbf{3}, 193 (2003), \href{https://arxiv.org/abs/quant-ph/0205017v5}{arXiv:quant-ph/0205017v5}.
+\bibitem{ZhangChen} Y.-X.~Zhang and J.-L.~Chen, Critical properties of EPR steering, \href{https://arxiv.org/abs/2611.09321v1}{arXiv:2611.09321v1} (2026).
+\bibitem{HHH98} M.~Horodecki, P.~Horodecki and R.~Horodecki, Mixed-state entanglement and distillation: is there a ``bound'' entanglement in nature?, Phys.\ Rev.\ Lett.\ \textbf{80}, 5239 (1998), \href{https://arxiv.org/abs/quant-ph/9801069v1}{arXiv:quant-ph/9801069v1}.
+\bibitem{DSSTT} D.~P.~DiVincenzo, P.~W.~Shor, J.~A.~Smolin, B.~M.~Terhal and A.~V.~Thapliyal, Evidence for bound entangled states with negative partial transpose, Phys.\ Rev.\ A \textbf{61}, 062312 (2000), \href{https://arxiv.org/abs/quant-ph/9910026v3}{arXiv:quant-ph/9910026v3}.
+\bibitem{DCLB} W.~D\"ur, J.~I.~Cirac, M.~Lewenstein and D.~Bru\ss, Distillability and partial transposition in bipartite systems, Phys.\ Rev.\ A \textbf{61}, 062313 (2000), \href{https://arxiv.org/abs/quant-ph/9910022v1}{arXiv:quant-ph/9910022v1}.
+\bibitem{HHH96} M.~Horodecki, P.~Horodecki and R.~Horodecki, Separability of mixed states: necessary and sufficient conditions, Phys.\ Lett.\ A \textbf{223}, 1 (1996), \href{https://arxiv.org/abs/quant-ph/9605038v2}{arXiv:quant-ph/9605038v2}.
+\bibitem{Peres} A.~Peres, Separability criterion for density matrices, Phys.\ Rev.\ Lett.\ \textbf{77}, 1413 (1996), \href{https://arxiv.org/abs/quant-ph/9604005v2}{arXiv:quant-ph/9604005v2}.
+\bibitem{HHH99} P.~Horodecki, M.~Horodecki and R.~Horodecki, Bound entanglement can be activated, Phys.\ Rev.\ Lett.\ \textbf{82}, 1056 (1999), \href{https://arxiv.org/abs/quant-ph/9806058v1}{arXiv:quant-ph/9806058v1}.
+\bibitem{UPB} C.~H.~Bennett, D.~P.~DiVincenzo, T.~Mor, P.~W.~Shor, J.~A.~Smolin and B.~M.~Terhal, Unextendible product bases and bound entanglement, Phys.\ Rev.\ Lett.\ \textbf{82}, 5385 (1999), \href{https://arxiv.org/abs/quant-ph/9808030v2}{arXiv:quant-ph/9808030v2}.
+\bibitem{MLD} Ll.~Masanes, Y.-C.~Liang and A.~C.~Doherty, All bipartite entangled states display some hidden nonlocality, Phys.\ Rev.\ Lett.\ \textbf{100}, 090403 (2008), \href{https://arxiv.org/abs/quant-ph/0703268v1}{arXiv:quant-ph/0703268v1}.
+\bibitem{Gisin} N.~Gisin, Bell's inequality holds for all non-product states, Phys.\ Lett.\ A \textbf{154}, 201 (1991).
+\bibitem{Masanes06} Ll.~Masanes, Asymptotic violation of Bell inequalities and distillability, Phys.\ Rev.\ Lett.\ \textbf{97}, 050503 (2006), \href{https://arxiv.org/abs/quant-ph/0512153v3}{arXiv:quant-ph/0512153v3}.
+\bibitem{TRTV} A.~Tavakoli, C.~Roch i Carceller, L.~Tendick and T.~V\'ertesi, Unlimited quantum correlation advantage from bound entanglement, New J.\ Phys.\ \textbf{28}, 034503 (2026), \href{https://arxiv.org/abs/2504.06395v1}{arXiv:2504.06395v1}.
+\bibitem{Palazuelos14} C.~Palazuelos, On the largest Bell violation attainable by a quantum state, J.\ Funct.\ Anal.\ \textbf{267}, 1959 (2014), \href{https://arxiv.org/abs/1206.3695v3}{arXiv:1206.3695v3}.
+\end{thebibliography}
+\end{document}

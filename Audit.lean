@@ -1,0 +1,45 @@
+import N12
+
+/-! Audit every declaration of the package modules, private declarations and generated
+helpers included. Only `propext`, `Classical.choice` and `Quot.sound` are allowed. -/
+
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let mut nDecls := 0
+  let mut nTheorems := 0
+  for mod in env.header.modules, data in env.header.moduleData do
+    unless (`math).isPrefixOf mod.module || mod.module == `N12 do continue
+    for n in data.constNames, ci in data.constants do
+      nDecls := nDecls + 1
+      if ci.isTheorem then nTheorems := nTheorems + 1
+      if let .axiomInfo _ := ci then throwError "New axiom {n}"
+      for ax in ← collectAxioms n do
+        unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+          throwError "{n} depends on {ax}"
+  if nTheorems == 0 then throwError "No project theorems found"
+  IO.println s!"Checked {nDecls} declarations, including {nTheorems} theorems."
+
+/-! The statements cited in the manuscript. -/
+
+#print axioms Theory.BellSigns.manyCopyNonlocality_of_gain
+#print axioms Theory.BellSigns.manyCopyNonlocality_of_score
+#print axioms Theory.BellSigns.manyCopyNonlocality_ppt_qutrit
+#print axioms Theory.BellSigns.delayed_nonlocality
+#print axioms Theory.BellSigns.ppt_no_uniform_copy_bound
+#print axioms Theory.BellSigns.manyCopyNonlocality_iff_full_rank
+#print axioms Theory.BellSigns.manyCopyNonlocality_iff_full_rank_gain
+#print axioms Theory.BellSigns.gain_of_distillable
+#print axioms Theory.BellSigns.manyCopyNonlocality_iff
+#print axioms Theory.BellSigns.manyCopyNonlocality_of_distillable
+#print axioms Theory.BellSigns.manyCopyNonlocality_two_qubit
+#print axioms Theory.BellSigns.manyCopyNonlocality_qubit_npt
+#print axioms Theory.BellSigns.entangled_of_score
+#print axioms Theory.BellSigns.Detected.conclusion
+#print axioms Theory.BellSigns.Gain.detected
+#print axioms Theory.BellSigns.compressed_test
+#print axioms Theory.BellSigns.obstruction
+#print axioms Theory.BellSigns.Mixture.estimate
+#print axioms Theory.BellSigns.parameters
+#print axioms Theory.BellSigns.counterexample_full_rank
+#print axioms Theory.GisinTheorem.manyCopyNonlocality_pure
