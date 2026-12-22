@@ -129,16 +129,6 @@ theorem Local.mix {R : D → Matrix (I × J) (I × J) ℂ} (h : ∀ i, Local (R 
     simp only [expectPair,Matrix.sum_mul,Matrix.smul_mul,trace_sum,trace_smul,Complex.re_sum,
       Complex.real_smul,Complex.re_ofReal_mul])
 
-omit [Fintype I] [DecidableEq I] in
-theorem rep_star (k : ℕ) (V : Matrix I I ℂ) : rep k Vᴴ = (rep k V)ᴴ := by
-  ext i j
-  simp [rep,power,star_prod]
-
-omit [DecidableEq I] in
-theorem rep_mul (k : ℕ) (V W : Matrix I I ℂ) : rep k (V * W) = rep k V * rep k W := by
-  ext i j
-  simp only [rep,power,of_apply,Matrix.mul_apply,Fintype.prod_sum,prod_mul_distrib]
-
 omit [Fintype I] in
 theorem rep_one (k : ℕ) : rep k (1 : Matrix I I ℂ) = 1 := by
   ext x y
@@ -147,10 +137,6 @@ theorem rep_one (k : ℕ) : rep k (1 : Matrix I I ℂ) = 1 := by
   · obtain ⟨i,hi⟩ := Function.ne_iff.mp h
     rw [Matrix.one_apply_ne h]
     exact prod_eq_zero (mem_univ i) (by exact Matrix.one_apply_ne hi)
-
-theorem rep_frame (k : ℕ) {V : Matrix I I ℂ} (h : Vᴴ * V = 1) :
-    (rep k V)ᴴ * rep k V = 1 := by
-  rw [← rep_star,← rep_mul,h,rep_one]
 
 omit [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] in
 theorem pile_mix (R : D → Matrix (I × J) (I × J) ℂ) (v : D → ℝ) (k : ℕ) :

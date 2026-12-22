@@ -29,21 +29,19 @@ All declarations are in the namespace `Theory.BellSigns` unless stated otherwise
 | Note | Declaration | File |
 |---|---|---|
 | The question N12 | `UnsolvedTargets.manyCopyNonlocality` | [math/ManyCopyTarget.lean](math/ManyCopyTarget.lean#L37) |
-| Many-copy nonlocality of one state | `Conclusion` | [math/BellManyCopies.lean](math/BellManyCopies.lean#L20) |
+| Many-copy nonlocality of one state | `Conclusion` | [math/BellManyCopies.lean](math/BellManyCopies.lean#L19) |
 | Filtered realignment, Definition 1.2 | `Gain` | [math/BellCompression.lean](math/BellCompression.lean#L329) |
-| Theorem A | `manyCopyNonlocality_of_gain` | [math/BellManyCopies.lean](math/BellManyCopies.lean#L62) |
+| Theorem A | `manyCopyNonlocality_of_gain` | [math/BellManyCopies.lean](math/BellManyCopies.lean#L61) |
 | Theorem B | `ppt_no_uniform_copy_bound` | [math/BellActivation.lean](math/BellActivation.lean#L165) |
 | Proposition 3.4 | `Mixture.estimate` | [math/BellRealignment.lean](math/BellRealignment.lean#L85) |
 | Theorem 4.2 | `obstruction` | [math/BellRealignment.lean](math/BellRealignment.lean#L285) |
-| Corollary 4.3 | `manyCopyNonlocality_of_score` | [math/BellManyCopies.lean](math/BellManyCopies.lean#L66) |
+| Corollary 4.3 | `manyCopyNonlocality_of_score` | [math/BellManyCopies.lean](math/BellManyCopies.lean#L65) |
 | Proposition 5.1 | `gain_of_distillable` | [math/DistillationGain.lean](math/DistillationGain.lean#L20) |
-| Proposition 5.1 | `manyCopyNonlocality_of_distillable` | [math/BellManyCopies.lean](math/BellManyCopies.lean#L78) |
-| Two qubits | `manyCopyNonlocality_two_qubit` | [math/BellManyCopies.lean](math/BellManyCopies.lean#L84) |
-| Proposition 6.1 | `manyCopyNonlocality_ppt_qutrit` | [math/BellManyCopies.lean](math/BellManyCopies.lean#L101) |
+| Proposition 5.1 | `manyCopyNonlocality_of_distillable` | [math/BellManyCopies.lean](math/BellManyCopies.lean#L77) |
+| Proposition 6.1 | `manyCopyNonlocality_ppt_qutrit` | [math/BellManyCopies.lean](math/BellManyCopies.lean#L91) |
 | Lemma 7.1 | `small_padded` | [math/BellErasure.lean](math/BellErasure.lean#L272) |
 | Theorem 7.4 | `delayed_nonlocality` | [math/BellActivation.lean](math/BellActivation.lean#L145) |
 | Proposition 8.2 | `manyCopyNonlocality_iff_full_rank_gain` | [math/DistillationGain.lean](math/DistillationGain.lean#L38) |
-| Pure states (Gisin) | `Theory.GisinTheorem.manyCopyNonlocality_pure` | [math/GisinTheorem.lean](math/GisinTheorem.lean#L653) |
 
 In the Lean files, `Detected R` means that for some $k$ the sign-probe table of $R^{\otimes k}$ has no local model; it is the conclusion of Theorem 4.2 and implies `Conclusion`, and it is not the hypothesis `Gain`.
 
@@ -52,9 +50,10 @@ These parts of the note are not formalized:
 - the equivalence of the Schmidt-rank-two condition `Distillable` with distillability by local operations and classical communication;
 - the linear form (2) of the local bound;
 - Remark 7.2, that the local model of Lemma 7.1 serves all POVMs at once;
-- the case of a qubit on Bob's side in Section 5;
 - the closed form of Remark 6.2 and the numbers in Sections 4.4 and 6, which `check_numbers.py` checks.
 
 ## Provenance
 
-Twenty-four of the 25 modules in `math/` come from the [physics-lean](https://github.com/Kuprel/physics-lean) library; `DistillationGain.lean` was written for this package. `ManyCopyTarget.lean` holds the library's statement of N12, copied verbatim from [lines 36–37, 39–43 and 65–81 of `UnsolvedTargets.lean`](https://github.com/Kuprel/physics-lean/blob/ff8df458233ffb72dec33da116b09931d6970bda/lean/math/UnsolvedTargets.lean#L36-L81). The rest of that file is left out, and so are the modules it imports. In `GisinTheorem.lean` the only change is its first line, which imports `math.ManyCopyTarget` in place of `math.UnsolvedTargets`. All other modules taken from the library are unchanged copies.
+The ten modules whose names begin with `Bell` were written for the [physics-lean](https://github.com/Kuprel/physics-lean) library but are not yet in its public repository, so this package is their first publication. Seven are unchanged copies. `BellDistillation.lean`, `BellLocalTables.lean` and `BellManyCopies.lean` have declarations removed that no result here uses, and `BellManyCopies.lean` imports `math.ManyCopyTarget` in place of the two modules those declarations needed. `DistillationGain.lean` was written for this package. The other two files copy parts of the public library verbatim:
+- `ManyCopyTarget.lean` holds the library's statement of N12, from [lines 36–37, 39–43 and 65–81 of `UnsolvedTargets.lean`](https://github.com/Kuprel/physics-lean/blob/ff8df458233ffb72dec33da116b09931d6970bda/lean/math/UnsolvedTargets.lean#L36-L81);
+- `Separable.lean` holds the definition of separability and the four lemmas about it that the proofs use, from lines [70–97](https://github.com/Kuprel/physics-lean/blob/ff8df458233ffb72dec33da116b09931d6970bda/lean/math/Locc.lean#L70-L97) and [104–111](https://github.com/Kuprel/physics-lean/blob/ff8df458233ffb72dec33da116b09931d6970bda/lean/math/Locc.lean#L104-L111) of `Locc.lean`.

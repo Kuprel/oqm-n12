@@ -1,4 +1,4 @@
-import math.Locc
+import math.Separable
 
 /-!
 # The N12 question as a Lean proposition

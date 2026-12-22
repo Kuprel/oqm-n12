@@ -30,10 +30,7 @@ run_cmd do
 #print axioms Theory.BellSigns.manyCopyNonlocality_iff_full_rank
 #print axioms Theory.BellSigns.manyCopyNonlocality_iff_full_rank_gain
 #print axioms Theory.BellSigns.gain_of_distillable
-#print axioms Theory.BellSigns.manyCopyNonlocality_iff
 #print axioms Theory.BellSigns.manyCopyNonlocality_of_distillable
-#print axioms Theory.BellSigns.manyCopyNonlocality_two_qubit
-#print axioms Theory.BellSigns.manyCopyNonlocality_qubit_npt
 #print axioms Theory.BellSigns.entangled_of_score
 #print axioms Theory.BellSigns.Detected.conclusion
 #print axioms Theory.BellSigns.Gain.detected
@@ -42,4 +39,3 @@ run_cmd do
 #print axioms Theory.BellSigns.Mixture.estimate
 #print axioms Theory.BellSigns.parameters
 #print axioms Theory.BellSigns.counterexample_full_rank
-#print axioms Theory.GisinTheorem.manyCopyNonlocality_pure

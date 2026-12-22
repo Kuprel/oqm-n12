@@ -129,21 +129,6 @@ theorem distillation_test {R : Matrix (I × J) (I × J) ℂ} (h : R.PosSemidef)
     (hn : (star z ⬝ᵥ (partialB (pile b R) *ᵥ z)).re < 0) : Detected R :=
   (rank_two_test (pile_psd h b) z hr hn).blocks hb
 
-/-- All negative-partial-transpose states with a qubit on Alice's side. -/
-theorem qubit_test {R : Matrix (Fin 2 × J) (Fin 2 × J) ℂ}
-    (h : R.PosSemidef) (hn : ¬(partialB R).PosSemidef) : Detected R := by
-  have hh : (partialB R).IsHermitian :=
-    IsHermitian.ext fun i j => h.isHermitian.apply (i.1,j.2) (j.1,i.2)
-  by_contra hd
-  apply hn
-  apply posSemidef_iff_dotProduct_mulVec.mpr
-  refine ⟨hh,fun z => Complex.nonneg_iff.mpr ⟨?_,(hh.im_star_dotProduct_mulVec_self z).symm⟩⟩
-  by_contra! hz
-  apply hd
-  refine rank_two_test h z ⟨![1,0],![0,1],fun j => z (0,j),fun j => z (1,j),?_⟩ hz
-  intro i j
-  fin_cases i <;> simp
-
 end
 end Theory.BellSigns
 

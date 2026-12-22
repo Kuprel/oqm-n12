@@ -1,12 +1,12 @@
 N12 package: build and axiom audit
 Date: 21 December 2026
 Lean 4.33.0 (lean-4.33.0-linux), Mathlib db584cd6d46c92f209a44c0f1c829460d327499d (tag v4.33.0)
-Each module below was compiled with 'lean -o' in import order on Linux x86-64.
-All 26 modules (25 in math/ and the root N12) compiled with no errors and no warnings.
+Each module below was compiled with 'lean -o' in import order on Linux x86-64, in a clean build directory.
+All 14 modules (13 in math/ and the root N12) compiled with no errors and no warnings.
 Audit.lean was then run. Its count includes declarations that Lean generates automatically
 (equation lemmas, instances, auxiliary definitions), not only those written in the source.
 
-Checked 1001 declarations, including 773 theorems.
+Checked 450 declarations, including 352 theorems.
 'Theory.BellSigns.manyCopyNonlocality_of_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.manyCopyNonlocality_of_score' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.manyCopyNonlocality_ppt_qutrit' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -15,10 +15,7 @@ Checked 1001 declarations, including 773 theorems.
 'Theory.BellSigns.manyCopyNonlocality_iff_full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.manyCopyNonlocality_iff_full_rank_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.gain_of_distillable' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.BellSigns.manyCopyNonlocality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.manyCopyNonlocality_of_distillable' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.BellSigns.manyCopyNonlocality_two_qubit' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.BellSigns.manyCopyNonlocality_qubit_npt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.entangled_of_score' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.Detected.conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.Gain.detected' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -27,7 +24,6 @@ Checked 1001 declarations, including 773 theorems.
 'Theory.BellSigns.Mixture.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.counterexample_full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Theory.GisinTheorem.manyCopyNonlocality_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 Compiled modules:
   math.BellActivation
@@ -40,53 +36,30 @@ Compiled modules:
   math.BellRealignment
   math.BellSignBounds
   math.BellStateGeometry
-  math.Capacity
-  math.CHSHMoments
-  math.Composite
   math.DistillationGain
-  math.GisinTheorem
-  math.Locc
   math.ManyCopyTarget
-  math.NoisyBell
-  math.PPTFaces
-  math.PPTPerturbation
-  math.PPTProduct
-  math.PPTSplit
-  math.Qubit
-  math.TwoQubitPPT
-  math.WernerPair
+  math.Separable
   N12
 
 SHA-256 of the Lean sources:
   8a9e1313e955f9a4215f7346c427f1347afe3339bf489b3681a6a46e24b72e61  N12.lean
-  293088eaa26b8f3696dda85240c563d198af8b4863d078a6120d3dd0280e326a  Audit.lean
+  cc28c70d63f4d91edb8f6f5eedf4a1f203d8a14d8e495fd4a6c6d91ffab66f45  Audit.lean
   9273345c1325ca100504e77f60da903350ae7c78bea45e5dceafe24d05ad0b14  math/BellActivation.lean
   87a18d4cd350f08b551080f683d3b73753f0c7c659968054f2ecb57e10e5d34c  math/BellCompression.lean
-  4872c0b7364f4a826e36bbe3f99eff56a64dec766cfa59a6d3db72b180193403  math/BellDistillation.lean
+  9a266fd902180792fbdb2fc08060d94e30e36598c5d2dc141139bc3dfb6e9a2b  math/BellDistillation.lean
   39e1790bcddc5e1e87d4be8031ef7a677dcb62f3e7681f9aa502dd4df4e571b1  math/BellErasure.lean
   48e25b7b177f29a3b5ff5444ca529115aa9b5fe55905651d145a2e2031dd85c2  math/BellErasurePowers.lean
-  5e6a9c1efeecc06830333f6959d92a3b2d3ddebc2239bc14a734912995a4cff4  math/BellLocalTables.lean
-  ed950cc9bed4d4ba7b048b9d9cee59fae5ed9c89c444962b9b35bf12668b0ae8  math/BellManyCopies.lean
+  0c977c16d83fe04a2d2077fc573b1886728b66e2a7419b2eb43f4605c50a72a9  math/BellLocalTables.lean
+  fd9b1a614c905e499e9d3d0049049c10ce87aeb0d4997f6671bcf0b2f4efe6f5  math/BellManyCopies.lean
   8fa3946ea6fc254a102622f2b0358c3e06330e9f83f4966e11d63ba58ae89be5  math/BellRealignment.lean
   52e4fdfbc9325ac77caed1aaab57efd771a3b9ffb79862343ed57ac0552ebfa5  math/BellSignBounds.lean
   37e56d083013483c25a12f886c0b2cfc832f98d4c0f44dea103ed2104b368527  math/BellStateGeometry.lean
-  07e3b274447b40e38a1ad5f89f7fd6476f646f1914540019fa3347096cccad2a  math/CHSHMoments.lean
-  6222aca5d9b59cc768bcad6af41186077d848f630006adeeb19df24c635b9100  math/Capacity.lean
-  38696bbf98dfea8ef0fa1fa38e26a22f931e1d8b12ca7d2a98d58286fde3a8e0  math/Composite.lean
   421df2b1ce193fec9daecf2674f94d5be725a3d20cff6f92b0983c3b85428788  math/DistillationGain.lean
-  588d6387ef0d09a449921d2132b9d1cd0cd7a16f31b097b596130a335095c5c1  math/GisinTheorem.lean
-  2cfafbba188bad0310fef15b02b4bb7c48598bf9bf50b7d147120cb65a811b45  math/Locc.lean
-  3c86ee14a020c4235ad37e16e6035ff04bff1295ceea47cf9d38f0adeb560cd9  math/ManyCopyTarget.lean
-  3003ea2f390225955786c579e7ffbebba12426b4892f3f23f49d14f9b02100c3  math/NoisyBell.lean
-  9ebadcd8baffcd11b94a2761daaf1034097c2e1ad9314174dcb50c26ad3be0e2  math/PPTFaces.lean
-  207fb03476c1e71400a0fbcf655092315f622849bd33e69f7503e9b37b835181  math/PPTPerturbation.lean
-  171254edf714c09048f348a18a1f701dc63743b3c5351c22ad999b32b2937e5a  math/PPTProduct.lean
-  4f78084c43110ed130afdee6a3274c8bae05f0bb936085deffabbd02602a2c4e  math/PPTSplit.lean
-  15abbad287267fe715d876b4e668c225b6feed76ca2e63d4bb6907d518e38213  math/Qubit.lean
-  42fcb19d118e8e084abe9674a0e4e9cdd22599ce3e0f89c339120603caf62a60  math/TwoQubitPPT.lean
-  1ebdefd2203ff52790ec09a71c6148709ed0da9f2dc5e33d77577ac05bde852b  math/WernerPair.lean
+  4ec388183b7a5a7c871158f23ead3d90d1793df970c767f1aeec2a6c1f91c7c6  math/ManyCopyTarget.lean
+  ae7709f785a3cd8f14b187fa14566a056fb2ee5b351d838e4c3b653a63fa5754  math/Separable.lean
 
-Lake check, 21 December 2026 (Lake 5.0.0, Lean 4.33.0): in a fresh copy of this package, lake read
+Lake check, 21 December 2026 (Lake 5.0.0, Lean 4.33.0), run on the first version of this package;
+lakefile.toml, lake-manifest.json and lean-toolchain have not changed since. In a fresh copy of the package, lake read
 lakefile.toml and lake-manifest.json and cloned all nine dependencies at their pinned revisions
 (mathlib db584cd6, plausible b7eb3304, LeanSearchClient 5f4d51b8, importGraph 16f02aa7,
 proofwidgets 4be2e3d5, aesop 3448c0bc, Qq 92c15be1, batteries 4488d40d, Cli 6130a478).

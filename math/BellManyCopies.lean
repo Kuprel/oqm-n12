@@ -1,6 +1,5 @@
 import math.BellDistillation
-import math.TwoQubitPPT
-import math.GisinTheorem
+import math.ManyCopyTarget
 
 /-!
 # Many-copy Bell nonlocality in the notation of U9
@@ -80,15 +79,6 @@ theorem manyCopyNonlocality_of_distillable {ρ : Mat (Fin m × Fin n)} (hρ : de
   obtain ⟨b,hb,z,hr,hn⟩ := h
   exact (distillation_test hρ.1 hb z hr hn).conclusion
 
-/-- All entangled two-qubit mixed states, using the repository's PPT theorem. -/
-theorem manyCopyNonlocality_two_qubit {ρ : Mat (Fin 2 × Fin 2)} (hρ : density ρ)
-    (he : ¬Locc.Separable ρ) : Conclusion ρ :=
-  (qubit_test hρ.1 (fun h => he ((PPT.iff_separable hρ.1).mp h))).conclusion
-
-theorem manyCopyNonlocality_qubit_npt {ρ : Mat (Fin 2 × Fin n)} (hρ : density ρ)
-    (hn : ¬(partialB ρ).PosSemidef) : Conclusion ρ :=
-  (qubit_test hρ.1 hn).conclusion
-
 theorem entangled_of_score {ρ : Mat (Fin m × Fin n)} (hρ : density ρ)
     {T : Fin m × Fin m → Fin n × Fin n → ℂ} (ht : Contractive T)
     (h : 1 < ‖pairing T (align ρ)‖) : ¬Locc.Separable ρ := by
@@ -106,23 +96,6 @@ theorem manyCopyNonlocality_ppt_qutrit {t : ℝ} (ht : 2 < t) :
   have hρ : density (Qutrit.state t) := ⟨hp.posSemidef,Qutrit.normalized ht'⟩
   exact ⟨hρ,hp,hpt,entangled_of_score hρ Qutrit.certificate (Qutrit.strict ht),
     (Qutrit.detected ht).conclusion⟩
-
-/-- Precise residual problem after the sufficient criteria. -/
-theorem manyCopyNonlocality_iff :
-    manyCopyNonlocality ↔
-      ∀ m n : ℕ, ∀ ρ : Mat (Fin m × Fin n), density ρ → ¬Locc.Separable ρ →
-      (¬∃ ψ : Fin m × Fin n → ℂ, ρ = vecMulVec ψ (star ψ)) →
-      ¬Distillable ρ → ¬Gain ρ → Conclusion ρ := by
-  constructor
-  · exact fun h m n ρ hd he _ _ _ => h m n ρ hd he
-  · intro h
-    apply GisinTheorem.manyCopyNonlocality_of_mixed
-    intro m n ρ hd he hm
-    by_cases hu : Distillable ρ
-    · exact manyCopyNonlocality_of_distillable hd hu
-    by_cases hg : Gain ρ
-    · exact manyCopyNonlocality_of_gain hd hg
-    exact h m n ρ hd he hm hu hg
 
 end
 end Theory.BellSigns
