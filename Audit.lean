@@ -43,6 +43,10 @@ run_cmd do
 #print axioms Theory.BellSigns.Composition.not_gain_comp
 #print axioms Theory.BellSigns.Composition.undetected_state
 #print axioms Theory.BellSigns.Composition.undetected_full_rank
+#print axioms Theory.BellSigns.Entangled.core
+#print axioms Theory.BellSigns.Entangled.link_not_separable
+#print axioms Theory.BellSigns.Entangled.entangled_composition
+#print axioms Theory.BellSigns.Entangled.undetected_entangled
 #print axioms Theory.BellSigns.TwoCopy.singlet_bound
 #print axioms Theory.BellSigns.TwoCopy.two_copy_gap
 #print axioms Theory.BellSigns.TwoCopy.two_copy_sharp

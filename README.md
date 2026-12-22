@@ -8,8 +8,9 @@ The note was revised on 22 December 2026. The revision adds Section 9, *What The
 - **Theorem B.** For every $N$ there is a positive definite state on $\mathbb C^4\otimes\mathbb C^3$ with positive definite partial transpose that is local in every finite Bell experiment on up to $N$ copies and nonlocal on more: superactivation of Bell nonlocality with a bound entangled state.
 - **Proposition 6.1.** The two-qutrit states $\rho_t=(\mathbb 1+t\,\Omega)/(9+21t)$, $t>2$, where $\Omega/21=\sigma_4$ is the $\alpha=4$ member of the bound entangled family of Horodecki, Horodecki and Horodecki, are positive definite and PPT, and they are many-copy Bell nonlocal. Remark 6.2 extends this to $t>(1+\sqrt7)/2$ by a closed form for $\lVert\mathcal R(\rho_t)\rVert_1$ (not formalized).
 - **Proposition 8.2.** N12 holds if and only if it holds for entangled states that are positive definite and not covered by Theorem A.
-- **Theorem 9.1 (added 22 December 2026).** The Choi matrix of a composition of two PPT maps never satisfies the hypothesis of Theorem A, on any number of copies and after any local filter. By recent preprints that disprove the PPT-squared conjecture, which the note cites and does not check, some of these states are entangled. If so, Theorem A alone cannot settle N12.
+- **Theorem 9.1 (added 22 December 2026).** The Choi matrix of a composition of two PPT maps never satisfies the hypothesis of Theorem A, on any number of copies and after any local filter. Some of these states are entangled, by Theorem 9.7, so Theorem A alone cannot settle N12.
 - **Theorem 9.4 (added 22 December 2026).** A sharp bound for two copies of a Werner state. For $1/d<\alpha\le\tfrac12$ the entangled state proportional to $\mathbb 1-\alpha F$ is missed by the hypothesis of Theorem A on one and on two copies.
+- **Theorem 9.7 (added 22 December 2026).** An explicit pair of PPT maps whose composition has an entangled Choi matrix on $\mathbb C^6\otimes\mathbb C^{10}$. This is a further counterexample to the PPT-squared conjecture, which recent preprints by OpenAI and by Correia and Faisal disproved, and the proof here does not depend on theirs. With Theorem 9.1 it gives an entangled state of full rank, with positive definite partial transpose, that Theorem A does not reach.
 
 For distillable states Theorem A only reproves the results of Zhang, Wang and Chen ([arXiv:2612.26335v2](https://arxiv.org/abs/2612.26335v2)) and of Barizien, Brunner, Donnadieu and Sekatski ([arXiv:2612.24527v1](https://arxiv.org/abs/2612.24527v1)); with the contraction equal to the identity it is Lemma 3 of the latter. The note's introduction says what is new and what remains open.
 
@@ -23,10 +24,11 @@ lake build
 lake env lean Audit.lean
 python3 -B check_numbers.py
 python3 -B check_composition.py
+python3 -B check_entangled.py
 python3 -B check_two_copies.py
 ```
 
-or `./verify.sh`, which runs the same steps. `Audit.lean` walks every declaration of the package, private ones and generated helpers included. It fails if any of them depends on an axiom other than `propext`, `Classical.choice` and `Quot.sound`, then prints the axioms of the cited theorems. The expected output is in [output/verification.txt](output/verification.txt). The three scripts need Python 3.9 or later with numpy, and `check_two_copies.py` also needs scipy. `check_numbers.py` recomputes every number quoted in the note. The other two test the proofs of Section 9 numerically, and `check_composition.py` also rebuilds the entangled example in dimension ten; each takes less than a minute.
+or `./verify.sh`, which runs the same steps. `Audit.lean` walks every declaration of the package, private ones and generated helpers included. It fails if any of them depends on an axiom other than `propext`, `Classical.choice` and `Quot.sound`, then prints the axioms of the cited theorems. The expected output is in [output/verification.txt](output/verification.txt). The four scripts need Python 3.9 or later with numpy, and `check_two_copies.py` also needs scipy. `check_numbers.py` recomputes every number quoted in the note. The other three test the proofs of Section 9. `check_composition.py` also rebuilds OpenAI's entangled example in dimension ten, and `check_entangled.py` repeats the computations behind Theorem 9.7 from the definitions; its finite check and minors are exact. Each takes less than a minute.
 
 ## Where the theorems are
 
@@ -59,13 +61,15 @@ All declarations are in the namespace `Theory.BellSigns` unless stated otherwise
 | Corollary 9.5 (2), entangled | `TwoCopy.entangled_without_gain` | [math/WernerTwoCopies.lean](math/WernerTwoCopies.lean#L1338) |
 | Corollary 9.5 (3) | `TwoCopy.werner_not_distillableAt` | [math/WernerTwoCopies.lean](math/WernerTwoCopies.lean#L1332) |
 | Lemma 9.6 | `TwoCopy.singlet_bound` | [math/WernerTwoCopies.lean](math/WernerTwoCopies.lean#L393) |
+| Theorem 9.7 | `Entangled.entangled_composition` | [math/EntangledComposition.lean](math/EntangledComposition.lean#L135) |
+| Theorem 9.7, undetected state | `Entangled.undetected_entangled` | [math/EntangledComposition.lean](math/EntangledComposition.lean#L145) |
+| Lemma 9.8 | `Entangled.core` | [math/EntangledCore.lean](math/EntangledCore.lean#L64) |
 
 In the Lean files, `Detected R` means that for some $k$ the sign-probe table of $R^{\otimes k}$ has no local model; it is the conclusion of Theorem 4.2 and implies `Conclusion`, and it is not the hypothesis `Gain`.
 
 These parts of the note are not formalized:
 - the trace-norm duality that turns the Lean form of the criterion, a contraction $T$ with $\lvert\langle T,\mathcal R(\sigma)\rangle\rvert>\operatorname{tr}\sigma$, into $\lVert\mathcal R(\sigma)\rVert_1>\operatorname{tr}\sigma$, and likewise the bounds of Section 9, which Lean states for every contraction $T$;
-- the existence of two PPT maps whose composition is not separable, which is a hypothesis of Corollary 9.2 and is taken from the cited papers;
-- Remark 9.3;
+- Remark 9.3, and the last paragraph of Section 9.3 on where the numbers of the example come from;
 - the equivalence of the Schmidt-rank-two condition `Distillable` with distillability by local operations and classical communication;
 - the linear form (2) of the local bound;
 - Remark 7.2, that the local model of Lemma 7.1 serves all POVMs at once;
@@ -73,6 +77,6 @@ These parts of the note are not formalized:
 
 ## Provenance
 
-The ten modules whose names begin with `Bell` were written for the [physics-lean](https://github.com/Kuprel/physics-lean) library but are not yet in its public repository, so this package is their first publication. Seven are unchanged copies. `BellDistillation.lean`, `BellLocalTables.lean` and `BellManyCopies.lean` have declarations removed that no result here uses, and `BellManyCopies.lean` imports `math.ManyCopyTarget` in place of the two modules those declarations needed. `DistillationGain.lean`, `Composition.lean` and `WernerTwoCopies.lean` were written for this package. The other two files copy parts of the public library verbatim:
+The ten modules whose names begin with `Bell` were written for the [physics-lean](https://github.com/Kuprel/physics-lean) library but are not yet in its public repository, so this package is their first publication. Seven are unchanged copies. `BellDistillation.lean`, `BellLocalTables.lean` and `BellManyCopies.lean` have declarations removed that no result here uses, and `BellManyCopies.lean` imports `math.ManyCopyTarget` in place of the two modules those declarations needed. `DistillationGain.lean`, `Composition.lean`, `WernerTwoCopies.lean` and the five modules whose names begin with `Entangled` were written for this package. The other two files copy parts of the public library verbatim:
 - `ManyCopyTarget.lean` holds the library's statement of N12, from [lines 36–37, 39–43 and 65–81 of `UnsolvedTargets.lean`](https://github.com/Kuprel/physics-lean/blob/ff8df458233ffb72dec33da116b09931d6970bda/lean/math/UnsolvedTargets.lean#L36-L81);
 - `Separable.lean` holds the definition of separability and the four lemmas about it that the proofs use, from lines [70–97](https://github.com/Kuprel/physics-lean/blob/ff8df458233ffb72dec33da116b09931d6970bda/lean/math/Locc.lean#L70-L97) and [104–111](https://github.com/Kuprel/physics-lean/blob/ff8df458233ffb72dec33da116b09931d6970bda/lean/math/Locc.lean#L104-L111) of `Locc.lean`.

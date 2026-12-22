@@ -10,4 +10,5 @@ printf '%s\n' "$audit"
 printf '%s\n' "$audit" | grep -q '^Checked [0-9]* declarations' || { echo "Audit did not run" >&2; exit 1; }
 python3 -B check_numbers.py
 python3 -B check_composition.py
+python3 -B check_entangled.py
 python3 -B check_two_copies.py
