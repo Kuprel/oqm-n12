@@ -58,12 +58,12 @@
 {\sffamily\bfseries\fontsize{13}{17}\selectfont Open sets of PPT entangled states, and PPT superactivation\par}
 \vspace{3pt}
 {\sffamily\color{accent}\textbf{Brett Kuprel}\quad$\cdot$\quad
-\href{https://openquantumproblems.com/p/N12}{Open Quantum Problems N12}\quad$\cdot$\quad 21 December 2026\par}
+\href{https://openquantumproblems.com/p/N12}{Open Quantum Problems N12}\quad$\cdot$\quad 21 December 2026, revised 22 December 2026\par}
 \vspace{8pt}
 
 Two parties share $k$ copies of a bipartite state $\rho$ on $\C^m\otimes\C^n$. Each party groups the $k$ subsystems in its laboratory, performs one collective measurement chosen from a finite list, and records the outcome. The state is \emph{many-copy Bell nonlocal} if, for some $k$ and some finite lists of measurements, the table of joint outcome probabilities cannot be produced by shared randomness and local responses. Open Quantum Problems N12 asks whether every entangled state has this property. Some entangled states admit a local model for every POVM on one copy \cite{Barrett}, so the copies are essential. Palazuelos showed that nonlocality can be superactivated: some tensor power of a state that is local for all measurements on one copy can violate a Bell inequality \cite{Palazuelos12}. Cavalcanti, Ac\'in, Brunner and V\'ertesi extended many-copy nonlocality to every state whose fully entangled fraction exceeds $1/d$ \cite{CABV}.
 
-In December 2026 two independent proofs showed that every distillable state is many-copy Bell nonlocal \cite{ZWC,BBDS}, so a counterexample to N12 must be bound entangled. Bound entanglement does not exclude nonlocality. V\'ertesi and Brunner found a bound entangled state that violates a Bell inequality on one copy \cite{VertesiBrunner}, and Huff showed that 964 copies of the bound entangled Tiles state win a nonlocal game with probability one \cite{Huff}. Huff's construction needs product vectors in the kernel of a tensor power \cite[Corollary~16]{Huff}, and perfect play is impossible for states of full rank \cite[Section~9]{Huff}.
+In December 2026 two independent proofs showed that every distillable state is many-copy Bell nonlocal \cite{ZWC,BBDS}, so a counterexample to N12 must be bound entangled. Bound entanglement does not exclude nonlocality. V\'ertesi and Brunner found a bound entangled state that violates a Bell inequality on one copy \cite{VertesiBrunner}, and Huff showed that 964 copies of the bound entangled Tiles state win a nonlocal game with probability one \cite{Huff}. Huff's construction needs product vectors in the kernel of a tensor power \cite[Corollary~16]{Huff}, and perfect play is impossible for states of full rank \cite[Section~9]{Huff}. In a preprint dated the same day as the first version of this note, Petkov obtained perfect play with 68 copies of another bound entangled two-qutrit state, also with a Lean proof \cite{Petkov}.
 
 We prove that every state detected by the realignment criterion, also called the computable cross norm criterion \cite{Rudolph,ChenWu}, after a local filtering of a finite block of copies, is many-copy Bell nonlocal (Theorem~A). The criterion is a family of tests indexed by a contraction $T$. With $T$ the identity the test measures the fully entangled fraction, and Theorem~A becomes Lemma~3 of Barizien et al.\ \cite{BBDS}, applied to blocks of copies. No PPT state passes that test, but other contractions detect open sets of PPT entangled states, including states of full rank \cite[Example~2]{ChenWu}. Combined with a local model for erased states, Theorem~A gives superactivation of Bell nonlocality with bound entanglement (Theorem~B).
 
@@ -76,11 +76,13 @@ The proof of Theorem~B gives a single local model for all POVMs on each $\rho^{\
 
 \lead{What changes for N12.} The entry records many-copy nonlocality for pure states, for states with fully entangled fraction above $1/d$, for all distillable states and for the Tiles state, and, on paper, Huff's extension to states whose tensor powers have suitable product vectors in their kernels. Theorem~A adds every state that the realignment criterion detects after local filtering of a finite block. This class is open. Among PPT states it contains, for example, the Tiles state mixed with white noise of any weight $e<0.11031$, and the states $\rho_t$ of Section~\ref{sec:qutrit} for $t>(1+\sqrt7)/2$, whose many-copy nonlocality is proved in Lean for $t>2$. Theorem~B is, to our knowledge, the first superactivation of Bell nonlocality with a bipartite bound entangled state; Cavalcanti et al.\ raised this case as an open question \cite{CABV}. It also shows that no function of the local dimensions bounds the number of copies needed, even among strictly PPT states in $\C^4\otimes\C^3$. Zhang, Wang and Chen proved this for an NPT qubit--qutrit erasure family, with the rate $\Theta(\log\log(1/\eta))$ \cite[Theorem~2]{ZWC}; our bound is not explicit. Finally, a counterexample to N12 can be taken positive definite and undetected by Theorem~A (Proposition~\ref{fullrank}).
 
+\lead{What Theorem~A cannot do.} It does not settle N12. We prove that the Choi matrix of a composition of two PPT maps is never detected, on any number of copies and after any local filter (Theorem~\ref{composition}). By recent counterexamples to the PPT-squared conjecture \cite{OpenAITen,CorreiaFaisal}, which we cite and have not checked, some of these states are entangled, and then there are also such states of full rank (Corollary~\ref{undetected}). Whether they are many-copy Bell nonlocal is open. We also prove a sharp bound for two copies of a Werner state (Theorem~\ref{twocopy}): for $1/d<\alpha\le\frac12$ the entangled state proportional to $\one-\alpha F$ is missed on one and on two copies.
+
 \lead{What is not new.} For distillable states Theorem~A reproves the results of Zhang, Wang and Chen and of Barizien et al.\ \cite{ZWC,BBDS}. Like Barizien et al.\ we use two-outcome measurements; Zhang, Wang and Chen use projective ones. Completing each filter with a failure outcome, so that no round is discarded, is the device of Barizien et al., and Zhang, Wang and Chen observed that the frequency with which the filters succeed limits the local correlations; both ideas recur in Section~\ref{sec:probes}. Full-rank PPT states that are Bell nonlocal already follow from V\'ertesi and Brunner: their PPT state has rank~4, but, as they note, the violation survives the admixture of a small amount of any separable state \cite{VertesiBrunner}. By continuity, Huff's game also certifies Tiles states with a sufficiently small admixture of noise. Bell locality of few copies of erased states was shown by Zhang, Wang and Chen for their family \cite{ZWC} and by Zhang and Chen for erased full-rank states in general \cite[Section~V\,A]{ZhangChen}; Lemmas~\ref{padded} and~\ref{early} give a different proof. Proposition~\ref{fullrank} is elementary. The numbers of copies and of settings in Theorem~A are astronomically large (Section~\ref{sec:resources}), and only existence is claimed.
 
 \lead{Proof idea.} Each party measures a random \emph{sign state}: for random signs $s,t\in\{\pm1\}^d$ and a random phase $c\in\{1,i\}$, the unnormalized vector $s+c\,t$. Averaged against products of the signs, the probability that both parties answer \emph{yes} reproduces the realigned matrix $\rl(\rho)$ exactly, and its plain average is $4\tr\rho$. On $k$ copies these become $\rl(\rho)^{\otimes k}$ and $4(\tr\rho)^k$, so for a state, a contraction $T$ with $\abs{\ip{T}{\rl(\rho)}}=u>1$ makes the quantum value grow like $u^k$. A local model is a mixture of products of $[0,1]$-valued responses. A Khintchine-type moment inequality, whose constant does not depend on the dimension, shows that a response that says \emph{yes} rarely carries correspondingly little Fourier weight. The local value is therefore at most $\beta^k$ times the mean plus a small error, for any fixed $\beta>1$, and the quantum value wins once $\beta<u$. Local filters multiply the quantum value and the mean by the same factor, so the strict gap survives, and the filters can be built into the measurements with a failure outcome.
 
-\lead{Lean.} The results are proved in Lean~4 with Mathlib (Section~\ref{sec:lean}), with two cited ingredients that are not formalized. Theorem~A is formalized in the contraction form of Definition~\ref{gain}, without the trace-norm duality that turns it into $\norm{\rl(\sigma)}_1>\tr\sigma$. Distillability is formalized in its Schmidt-rank-two form, without its equivalence with distillation by local operations and classical communication. Theorem~B and Propositions~\ref{qutrit} and~\ref{fullrank} are formalized as stated.
+\lead{Lean.} The results are proved in Lean~4 with Mathlib (Section~\ref{sec:lean}), with two cited ingredients that are not formalized. Theorem~A is formalized in the contraction form of Definition~\ref{gain}, without the trace-norm duality that turns it into $\norm{\rl(\sigma)}_1>\tr\sigma$. Distillability is formalized in its Schmidt-rank-two form, without its equivalence with distillation by local operations and classical communication. Theorem~B, Propositions~\ref{qutrit} and~\ref{fullrank} and Corollaries~\ref{undetected} and~\ref{wernercor} are formalized as stated, and Theorems~\ref{composition} and~\ref{twocopy} in the same contraction form as Theorem~A. That compositions of PPT maps can be entangled is cited, not formalized here.
 
 \section{Setting}
 
@@ -381,14 +383,158 @@ N12 has a positive answer if and only if every entangled state that is positive 
 \end{proposition}
 
 \begin{proof}
-Suppose $\rho$ is entangled and not many-copy Bell nonlocal. The separable states form a closed set (\src{BellLocalTables}{317}{whiten_entangled}), so $\rho_s$ is still entangled for small $s>0$. It is positive definite in the same dimensions and, by Lemma~\ref{whiten}, still not many-copy Bell nonlocal (\src{BellActivation}{70}{counterexample_full_rank}). By Theorem~A it is not detected by filtered realignment, and by Proposition~\ref{distill} it is not distillable either (\src{BellActivation}{89}{manyCopyNonlocality_iff_full_rank}).
+Suppose $\rho$ is entangled and not many-copy Bell nonlocal. The separable states form a closed set, so $\rho_s$ is still entangled for small $s>0$ (\src{BellLocalTables}{317}{whiten_entangled}). It is positive definite in the same dimensions and, by Lemma~\ref{whiten}, still not many-copy Bell nonlocal (\src{BellActivation}{70}{counterexample_full_rank}). By Theorem~A it is not detected by filtered realignment, and by Proposition~\ref{distill} it is not distillable either (\src{BellActivation}{89}{manyCopyNonlocality_iff_full_rank}).
 \end{proof}
+
+\section{What Theorem~A cannot reach}\label{sec:limits}
+
+Theorem~A would settle N12 if filtered realignment detected every entangled state. Theorem~\ref{composition} gives a class of PPT states that are never detected. By recent preprints, which we cite and have not checked, the class contains entangled states, so Theorem~A cannot settle N12. Theorem~\ref{twocopy} is a sharp bound for Werner states, including states with negative partial transpose, that rules out detection on one and two copies for $\alpha\le\frac12$.
+
+\subsection{Compositions of PPT maps}
+
+Let $X\ge0$ act on $\C^K\otimes\C^E$ and $Y\ge0$ on $\C^L\otimes\C^E$. Write $X_{ef}$ for the operator on $\C^K$ with entries $(X_{ef})_{k,k'}=X_{(k,e),(k',f)}$, and $Y_{ef}$ likewise. Joining $X$ and $Y$ through their second systems gives the operator (\src{Composition}{43}{link})
+\[
+ X\ast Y=\sum_{e,f\in E}X_{ef}\otimes Y_{ef}\qquad\text{on }\C^K\otimes\C^L .
+\]
+The Choi matrix of a map $\mathcal F$ has the entries $\mathcal F(e_ke_{k'}^{T})_{e,f}$ in the row $(k,e)$ and the column $(k',f)$, input system first. If $X$ is the Choi matrix of $\mathcal F$ and $Y$ is the Choi matrix of a map $\mathcal G$ with its two systems exchanged, then $X\ast Y$ is the Choi matrix of $\mathcal G\circ\mathcal F$ (\src{Composition}{427}{choi_comp}). We call an operator \emph{PPT} if it is positive with positive partial transpose, and a map PPT if its Choi matrix is.
+
+\begin{theorem}[\src{Composition}{402}{not_gain}]\label{composition}
+Let $X$ and $Y$ be PPT. For every $b\ge1$ and all linear maps $A:(\C^K)^{\otimes b}\to\C^I$ and $B:(\C^L)^{\otimes b}\to\C^J$, the operator $\sigma=(A\otimes B)(X\ast Y)^{\otimes b}(A\otimes B)^\dagger$ satisfies $\norm{\rl(\sigma)}_1\le\tr\sigma$. In particular, filtered realignment does not detect the Choi matrix of any composition of two PPT maps \textup{(\src{Composition}{442}{not_gain_comp})}.
+\end{theorem}
+
+\begin{proof}
+\emph{Reduction to one copy without filters.} We have $\sigma=X'\ast Y'$ with $X'=(A\otimes\one)X^{\otimes b}(A\otimes\one)^\dagger$ and $Y'=(B\otimes\one)Y^{\otimes b}(B\otimes\one)^\dagger$, where the $b$ copies of $E$ are grouped (\src{Composition}{377}{pile_link}, \src{Composition}{386}{compress_link}). Both are again PPT (\src{Composition}{373}{pile_ppt}, \src{Composition}{370}{sift_ppt}). So it is enough to prove $\norm{\rl(X\ast Y)}_1\le\tr(X\ast Y)$ for PPT operators $X$ and $Y$ (\src{Composition}{318}{link_bound}).
+
+\emph{Step 1.} Since $\rl(X\ast Y)=\sum_{e,f}\mathrm{vec}(X_{ef})\,\mathrm{vec}(Y_{ef})^{T}$, the Cauchy--Schwarz inequality gives $\norm{\rl(X\ast Y)}_1\le\norm{X}_2\norm{Y}_2$. Lean states this with $\frac12(\norm{X}_2^2+\norm{Y}_2^2)$ on the right, which is enough in Step~3 (\src{Composition}{144}{pairing_le_energy}).
+
+\emph{Step 2.} Let $S=\tr_KX$. Then $\norm{X}_2\le\norm{S}_2$ (\src{Composition}{57}{energy_le_marg}). Indeed, let $X^{\Gamma}\ge0$ be the partial transpose of $X$ on the first system and $J_{ij}=e_ie_j^{T}-e_je_i^{T}$. As $\sum_{i<j}J_{ij}M^{T}J_{ij}^\dagger=\tr(M)\one-M$ for every matrix $M$,
+\[
+ \one\otimes S-X=\sum_{i<j}(J_{ij}\otimes\one)\,X^{\Gamma}\,(J_{ij}\otimes\one)^\dagger\ge0 ,
+\]
+and therefore $\norm{X}_2^2=\tr X^2\le\tr X(\one\otimes S)=\tr S^2$. In the same way $\norm{Y}_2\le\norm{Q}_2$ with $Q=(\tr_LY)^{T}$. The Lean proof writes $2(\norm{S}_2^2-\norm{X}_2^2)$ as an explicit sum of squares, obtained from factorizations of $X$ and $X^{\Gamma}$.
+
+\emph{Step 3.} For invertible $g$, replacing $X$ by $(\one\otimes g)X(\one\otimes g)^\dagger$ and $Y$ by $(\one\otimes g^{-T})Y(\one\otimes g^{-T})^\dagger$ does not change $X\ast Y$ (\src{Composition}{205}{link_act}) and keeps both operators PPT. It changes $S$ to $gSg^\dagger$ and $Q$ to $g^{-\dagger}Qg^{-1}$. If $S$ and $Q$ are invertible, these are equal for $g^\dagger g=S^{-1/2}(S^{1/2}QS^{1/2})^{1/2}S^{-1/2}$ (\src{Composition}{225}{balance}). By Steps~1 and~2 (\src{Composition}{268}{link_bound_pd}, \src{Composition}{156}{trace_link}),
+\[
+ \norm{\rl(X\ast Y)}_1\le\norm{gSg^\dagger}_2\,\norm{g^{-\dagger}Qg^{-1}}_2=\tr\bigl(gSg^\dagger\,g^{-\dagger}Qg^{-1}\bigr)=\tr SQ=\tr(X\ast Y).
+\]
+In general, add $\varepsilon\one$ to $X$ and to $Y$, which keeps them PPT, and let $\varepsilon\to0$.
+\end{proof}
+
+\begin{corollary}[\src{Composition}{544}{undetected_state}, \src{Composition}{568}{undetected_full_rank}]\label{undetected}
+Let $\mathcal F$ and $\mathcal G$ be PPT maps such that the Choi matrix $Z$ of $\mathcal G\circ\mathcal F$ on $\C^m\otimes\C^n$ is not separable. Then $Z/\tr Z$ is an entangled PPT state that is not detected by filtered realignment. Moreover, some entangled state on $\C^m\otimes\C^n$ that is positive definite with positive definite partial transpose is not detected either.
+\end{corollary}
+
+\begin{proof}
+Write $Z=X\ast Y$ with $X$ and $Y$ PPT. Then $Z=V^\dagger(X\otimes Y)V\ge0$ for $V|k,l\rangle=\sum_e|k,e\rangle\otimes|l,e\rangle$ (\src{Composition}{468}{link_psd}). With $\Gamma$ on the first system, as in Step~2, the partial transpose of $Z$ on Bob's side is $X\ast Y^{\Gamma}$ (\src{Composition}{483}{partialB_link}), which is positive for the same reason. With Theorem~\ref{composition} this proves the first claim. For the second, enlarge $E$ by one dimension and take the direct sums $aX\oplus c\one$ and $Y\oplus\one$ with $a,c\ge0$. They are PPT, and $(aX\oplus c\one)\ast(Y\oplus\one)=a\,X\ast Y+c\,\one$. So mixing white noise into $Z/\tr Z$ never makes it detected (\src{Composition}{529}{not_gain_noise}). The separable states form a closed set, so a small amount of noise keeps the state entangled (\src{BellLocalTables}{317}{whiten_entangled}), while the state and its partial transpose become positive definite.
+\end{proof}
+
+\lead{Such maps exist.} The PPT-squared conjecture said that $Z$ is always separable. Two recent preprints disprove it. OpenAI gives two explicit PPT maps on $10\times10$ matrices whose composition has an entangled Choi matrix, with a Lean proof \cite{OpenAITen}. Correia and Faisal construct, for every $k$, a PPT channel whose $k$-fold composition still preserves entanglement \cite{CorreiaFaisal}; the case $k=2$ is again of this kind. So entangled states that Theorem~A never reaches exist, and the class left open by Proposition~\ref{fullrank} is not empty. \emph{This conclusion relies on those papers.} We have not rebuilt the Lean proof of \cite{OpenAITen} or checked the proof of \cite{CorreiaFaisal}, and our Lean files have non-separability of $Z$ as a hypothesis in Corollary~\ref{undetected}. As a numerical check, \texttt{check\_composition.py} rebuilds the $\C^{10}\otimes\C^{10}$ example from its integer data and tests the argument of \cite{OpenAITen}: twenty product vectors $v_k\otimes v_k$ lie in the kernel of $Z$ up to rounding, and any ten of the $v_k$ are linearly independent. A product vector $a\otimes b$ in the range of $Z$ would be orthogonal to all twenty, but $a$ and $b$ can each be orthogonal to at most nine of the $v_k$, so the range contains no product vector and $Z$ is entangled.
+
+Theorem~\ref{composition} does not say that these states are Bell local. Whether they are many-copy Bell nonlocal is open.
+
+\begin{remark}[not formalized]\label{limitremarks}
+(a) On $\C^{10}\otimes\C^{10}$ the undetected entangled states even contain an open set. We have $\rl(X\ast Y)=M_XM_Y^{T}$, where $M_X$ has the columns $\mathrm{vec}(X_{ef})$. Let $X$ and $Y$ be the operators of the example, and choose a Hermitian $Y'$ with $M_{Y'}$ invertible, so close to $Y+\varepsilon\one$ that it is PPT. Then $X'\mapsto X'\ast Y'$ is a linear bijection, and it maps a small neighbourhood of $X+\varepsilon\one$, which consists of PPT operators, onto an open set of Hermitian operators. None of them is detected, by Theorem~\ref{composition}. If $\varepsilon$ is small and $Y'$ is close enough to $Y+\varepsilon\one$, they are all close to $X\ast Y$ and hence entangled.
+
+(b) Step~2 needs only that $X^{\Gamma}$ is nonnegative on vectors of Schmidt rank at most two, because each $J_{ij}$ has rank two. The conclusion of Theorem~\ref{composition} for blocks of $b$ copies therefore holds whenever $(X^{\otimes b})^{\Gamma}$ and $(Y^{\otimes b})^{\Gamma}$ are nonnegative on vectors of Schmidt rank at most two, that is, whenever $X$ and $Y$ are not distillable from $b$ copies.
+\end{remark}
+
+\subsection{Two copies of a Werner state}
+
+Let $F$ be the swap on $\C^d\otimes\C^d$ with $d\ge2$, and for $0\le\alpha\le1$ let $\rho_\alpha=(\one-\alpha F)/(d^2-\alpha d)$ be the Werner state (\src{WernerTwoCopies}{1067}{werner}). It is entangled for $\alpha>1/d$ (\src{WernerTwoCopies}{1125}{werner_entangled}), where its partial transpose is not positive. Faisal's preprint claims that for every $d\ge3$ the states with $\alpha$ slightly above $1/d$ are not distillable \cite{Faisal}, so Proposition~\ref{distill} does not apply to them. We do not know whether filtered realignment detects them on a large block. It does not on one or two copies, for any $\alpha\le\frac12$.
+
+\begin{theorem}[\src{WernerTwoCopies}{854}{two_copy_gap}, \src{WernerTwoCopies}{1370}{two_copy_sharp}]\label{twocopy}
+Let $F_1$, $F_2$ be the swaps on two copies with local dimensions $d_1$, $d_2$, let $0\le\alpha,\beta\le\frac12$, and let $A$, $B$ be linear maps on $\C^{d_1}\otimes\C^{d_2}$. Put $P=A^\dagger A$, $Q=B^\dagger B$ and
+\[
+ \sigma=(A\otimes B)(\one-\alpha F_1)(\one-\beta F_2)(A\otimes B)^\dagger,\qquad D=\tr P\,\tr Q-\norm{P}_2\norm{Q}_2\ge0 .
+\]
+Then
+\[
+ \tr\sigma-\norm{\rl(\sigma)}_1\ \ge\ \bigl(1-\min(\alpha,\beta)\bigr)\bigl(1-2\max(\alpha,\beta)\bigr)\,D .
+\]
+For $\alpha\le\beta$ equality holds if $d_2\ge2$ and $A=B=\langle0|\otimes\Pi$, where $\Pi$ maps $\C^{d_2}$ onto the span of two of its basis vectors; then $D=2$.
+\end{theorem}
+
+\begin{corollary}\label{wernercor}
+Let $d\ge2$ and $0\le\alpha\le1$.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item On one copy, filtered realignment detects $\rho_\alpha$ if and only if $\alpha>\frac12$ \textup{(\src{WernerTwoCopies}{1326}{werner_gainAt_one_iff})}.
+\item If $\alpha\le\frac12$, it does not detect $\rho_\alpha$ on two copies either \textup{(\src{WernerTwoCopies}{1279}{werner_not_gainAt})}. For $d\ge3$ and $1/d<\alpha\le\frac12$ the state is entangled and is missed on one and on two copies \textup{(\src{WernerTwoCopies}{1338}{entangled_without_gain})}.
+\item If $\alpha\le\frac12$, then $\rho_\alpha$ is not distillable from two copies \textup{(\src{WernerTwoCopies}{1332}{werner_not_distillableAt})}.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For $\alpha\le\frac12$ apply Theorem~\ref{twocopy} with $\beta=\alpha$, or with $d_2=1$ and $\beta=0$ for one copy. For $\alpha>\frac12$ filter both sides onto a qubit: the operator $\one-\alpha F$ on $\C^2\otimes\C^2$ has trace $4-2\alpha$ and realignment norm $2+2\alpha$. The third part follows from the second, because the proof of Proposition~\ref{distill} turns a distillable block of $b$ copies into a filtered violation on the same $b$ copies.
+\end{proof}
+
+The third part is not new. Four preprints of July 2026 prove that Werner states with $\alpha\le\frac12$ are not two-copy distillable \cite{FuGaoPark,SongChen,FHPV,BGH}, and a computer-assisted proof for three copies has been announced \cite{Tomar}. Theorem~\ref{twocopy} allows filters with outputs of any dimension, so it does not follow from these results. For three copies the corresponding bound is open.
+
+\lead{Set-up for the proof.} Let $H=\C^{d_1}\otimes\C^{d_2}$. Regard a matrix $M$ on $H$ as a vector $|M\rangle\in H\otimes H$, so that $(A\otimes B)|M\rangle=|X_M\rangle$ with $X_M=AMB^{T}$. For $N=\sum_M|M\rangle\langle M|$ define the \emph{excess}
+\[
+ e(N)=\norm{\rl((A\otimes B)N(A\otimes B)^\dagger)}_1-\tr(A\otimes B)N(A\otimes B)^\dagger=\Bigl\lVert\sum_MX_M\otimes\overline{X_M}\Bigr\rVert_1-\sum_M\norm{X_M}_2^2 .
+\]
+It satisfies $e(N+N')\le e(N)+e(N')$ and $e(cN)=c\,e(N)$ for $c\ge0$, and for a single vector $e(|M\rangle\langle M|)=\norm{X_M}_1^2-\norm{X_M}_2^2=2\norm{\Lambda^2X_M}_1$. With $J_{ij}$ as above, $\one-F=\sum_{i<j}|J_{ij}\rangle\langle J_{ij}|$. As $\one-\alpha F=(1-\alpha)\one+\alpha(\one-F)$,
+\begin{equation}\label{fourpieces}
+\begin{aligned}
+ (\one-\alpha F_1)(\one-\beta F_2)={}&(1-\alpha)(1-\beta)\,\one+\alpha(1-\beta)(\one-F_1)\\
+ &+\beta(1-\alpha)(\one-F_2)+\alpha\beta\,(\one-F_1)(\one-F_2).
+\end{aligned}
+\end{equation}
+The antisymmetric square of $H$ is $\Lambda^2H=S_1\oplus S_2$ with $S_1=\Lambda^2\C^{d_1}\otimes S^2\C^{d_2}$ and $S_2=S^2\C^{d_1}\otimes\Lambda^2\C^{d_2}$. Let $u,v$ be the squared Hilbert--Schmidt norms of $\Lambda^2A$ on $S_1,S_2$, and $u',v'$ those of $\Lambda^2B$. Then $u+v=\tr\Lambda^2P=\frac12\bigl((\tr P)^2-\norm{P}_2^2\bigr)$. As $xx'-yy'\ge\sqrt{x^2-y^2}\sqrt{x'^2-y'^2}$ for $x\ge y\ge0$ and $x'\ge y'\ge0$,
+\begin{equation}\label{piece1}
+ e(\one)=-D\le-2\sqrt{(u+v)(u'+v')} .
+\end{equation}
+For $k<l$ let $w_{kl}=(e_k\otimes e_l-e_l\otimes e_k)/\sqrt2$.
+
+\begin{lemma}[\src{WernerTwoCopies}{393}{singlet_bound}]\label{singlet}
+Let $d_1=2$, $d_2=n$ and $J=J_{01}$, and write $U,U'$ for $u,u'$. Put $r_{kl}=\norm{\Lambda^2A\,(S^2J\otimes|w_{kl}\rangle\langle w_{kl}|)\,\Lambda^2B^{T}}_1$. Then $e(|J\rangle\langle J|\otimes\one)\le2\sqrt{UU'}-2\sum_{k<l}r_{kl}$.
+\end{lemma}
+
+\begin{proof}
+Enlarging the output spaces of $A$ and $B$ by zeros changes neither side, and both sides are continuous in $(A,B)$. So we may assume that $P_1=\tr_2P$ and $Q_1=\tr_2Q$ are invertible. For $g\in SL_2(\C)$ let $g'$ satisfy $gJg'^{T}=J$. Replacing $A,B$ by $A(g\otimes\one),B(g'\otimes\one)$ preserves $J$, hence $S^2J$, and $\Lambda^2g=\Lambda^2g'=1$, so neither side changes. It maps $P_1\mapsto g^\dagger P_1g$ and $R=JQ_1^{T}J^{T}\mapsto g^{-1}Rg^{-\dagger}$. Up to a scalar take $g=P_1^{-1/2}(P_1^{1/2}RP_1^{1/2})^{1/4}W$ with $W$ unitary. Both operators then become multiples of $W^\dagger(P_1^{1/2}RP_1^{1/2})^{1/2}W$, which is diagonal for a suitable $W$. Scaling $A\to tA$, $B\to t^{-1}B$ changes neither side. So we may assume $P_1=\operatorname{diag}(z_0,z_1)$ and $Q_1=\operatorname{diag}(z_1,z_0)$.
+
+Write $a_{ik}=A(e_i\otimes e_k)$ and $b_{ik}=B(e_i\otimes e_k)$, let $P_{ij}$ be the $n\times n$ block of $P$ with entries $\langle a_{ik},a_{jl}\rangle$, and let $P^{ij}=\sum_ka_{ik}a_{jk}^\dagger$. Use the same notation for $Q$. Let $\kappa_d$ be the weight, that is, the squared Hilbert--Schmidt norm, of $\Lambda^2A$ on $\{e_0e_0,e_1e_1\}\otimes\Lambda^2\C^n$, and $\kappa_0$ its weight on $t\otimes\Lambda^2\C^n$ with $t=(e_0e_1+e_1e_0)/\sqrt2$; let $\kappa_d',\kappa_0'$ be those of $\Lambda^2B$. Summing $X\otimes\overline X$ over $X=a_{0k}b_{1l}^{T}-a_{1k}b_{0l}^{T}$ gives four rank-one terms, which pair $P^{00},P^{11},P^{01},P^{10}$ with $Q^{11},Q^{00},Q^{10},Q^{01}$. By the triangle inequality, and Cauchy--Schwarz on the first two and on the last two terms, the trace norm of the sum is at most
+\[
+ \sqrt{\norm{P^{00}}_2^2+\norm{P^{11}}_2^2}\sqrt{\norm{Q^{00}}_2^2+\norm{Q^{11}}_2^2}+\sqrt{\norm{P^{01}}_2^2+\norm{P^{10}}_2^2}\sqrt{\norm{Q^{01}}_2^2+\norm{Q^{10}}_2^2} .
+\]
+Here $\norm{P^{ij}}_2^2=\tr P_{ii}P_{jj}$. Since $(\tr P_{ii})^2-\tr P_{ii}^2$ is twice the weight of $\Lambda^2A$ on $e_ie_i\otimes\Lambda^2\C^n$, the first radicand is $L-2\kappa_d$ with $L=z_0^2+z_1^2$. As $\tr P_{01}=0$, evaluating the two projections on $P\otimes P$ gives $U=\frac12(z_0z_1+\tr P_{00}P_{11}-\norm{P_{01}}_2^2)$ and $\kappa_0=\frac12(z_0z_1-\tr P_{00}P_{11}-\norm{P_{01}}_2^2)$, so the third radicand is $2\tr P_{00}P_{11}=2(U-\kappa_0)$. The same holds for $Q$ with the same $L$, and the trace of the filtered operator is $z_0\cdot z_0+z_1\cdot z_1=L$. Hence
+\[
+\begin{aligned}
+ e&\le\sqrt{(L-2\kappa_d)(L-2\kappa_d')}+2\sqrt{(U-\kappa_0)(U'-\kappa_0')}-L\\
+ &\le-(\kappa_d+\kappa_d')+2\sqrt{UU'}-2\sqrt{\kappa_0\kappa_0'}\ \le\ 2\sqrt{UU'}-2\sqrt{\kappa_d\kappa_d'}-2\sqrt{\kappa_0\kappa_0'} .
+\end{aligned}
+\]
+Finally, $S^2J$ exchanges $e_0e_0$ and $e_1e_1$ and sends $t$ to $-t$. So $r_{kl}$ is the trace norm of a sum of three rank-one terms, and $r_{kl}\le\sqrt{\kappa_d^{kl}\kappa_d'^{kl}}+\sqrt{\kappa_0^{kl}\kappa_0'^{kl}}$, where $\kappa^{kl}$ is the part of $\kappa$ on $w_{kl}$. Summing over $k<l$ with Cauchy--Schwarz gives $\sum r_{kl}\le\sqrt{\kappa_d\kappa_d'}+\sqrt{\kappa_0\kappa_0'}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{twocopy}]
+Apply Lemma~\ref{singlet} to $\operatorname{span}(e_i,e_j)\otimes\C^{d_2}$ for each $i<j$ and add, using Cauchy--Schwarz and that the weights $U$ of these pieces add up to $u$. Do the same with the copies exchanged. This gives
+\begin{equation}\label{pieces23}
+ e(\one-F_1)\le2\sqrt{uu'}-2\sum r^{(2)}_{ij,kl},\qquad e(\one-F_2)\le2\sqrt{vv'}-2\sum r^{(1)}_{ij,kl},
+\end{equation}
+where $r^{(2)}_{ij,kl}=\norm{\Lambda^2A\,(S^2J_{ij}\otimes|w_{kl}\rangle\langle w_{kl}|)\,\Lambda^2B^{T}}_1$, $r^{(1)}_{ij,kl}=\norm{\Lambda^2A\,(|w_{ij}\rangle\langle w_{ij}|\otimes S^2J_{kl})\,\Lambda^2B^{T}}_1$, and the sums run over $i<j$ and $k<l$. The last operator in \eqref{fourpieces} is $(\one-F_1)(\one-F_2)=\sum|J_{ij}\otimes J_{kl}\rangle\langle J_{ij}\otimes J_{kl}|$. The operator $\Lambda^2(J_{ij}\otimes J_{kl})$ is $|w_{ij}\rangle\langle w_{ij}|\otimes S^2J_{kl}$ on $S_1$ and $S^2J_{ij}\otimes|w_{kl}\rangle\langle w_{kl}|$ on $S_2$, so
+\begin{equation}\label{piece4}
+ e\bigl((\one-F_1)(\one-F_2)\bigr)\le2\sum r^{(1)}_{ij,kl}+2\sum r^{(2)}_{ij,kl} .
+\end{equation}
+The coefficients in \eqref{fourpieces} are nonnegative, so the bounds \eqref{piece1}, \eqref{pieces23} and \eqref{piece4} can be added with these weights. In the sum, $\sum r^{(2)}_{ij,kl}$ has the coefficient $-2\alpha(1-\beta)+2\alpha\beta=-2\alpha(1-2\beta)\le0$ and $\sum r^{(1)}_{ij,kl}$ the coefficient $-2\beta(1-2\alpha)\le0$. With $\mu=\max\bigl(\alpha(1-\beta),\beta(1-\alpha)\bigr)$ this gives
+\[
+\begin{aligned}
+ e\bigl((\one-\alpha F_1)(\one-\beta F_2)\bigr)&\le-(1-\alpha)(1-\beta)D+2\mu\bigl(\sqrt{uu'}+\sqrt{vv'}\bigr)\\
+ &\le-\bigl((1-\alpha)(1-\beta)-\mu\bigr)D ,
+\end{aligned}
+\]
+because $2(\sqrt{uu'}+\sqrt{vv'})\le2\sqrt{(u+v)(u'+v')}\le D$ by \eqref{piece1}. If $\alpha\ge\beta$, then $\mu=\alpha(1-\beta)$ and $(1-\alpha)(1-\beta)-\mu=(1-\beta)(1-2\alpha)$; the case $\alpha\le\beta$ is symmetric. This is the stated bound.
+
+For $A=B=\langle0|\otimes\Pi$ the first copy contributes the factor $1-\alpha$ and the second the two-qubit operator $\one-\beta F$, whose trace exceeds its realignment norm by $(4-2\beta)-(2+2\beta)=2(1-2\beta)$, while $D=4-2=2$.
+\end{proof}
+
+In Lean, \src{WernerTwoCopies}{854}{two_copy_gap} is a statement about the explicit entries of $\rl(\sigma)$ (\src{WernerTwoCopies}{682}{twoCopy}), with any $\mu$ that is at least $\alpha(1-\beta)$ and $\beta(1-\alpha)$. The Lean proof differs from this text in two places. In Lemma~\ref{singlet} it replaces the $SL_2$ step by a common basis in which $P_1$ and $Q_1$ are both diagonal, which always exists, so no continuity argument is needed. And no trace norm on $\Lambda^2H$ appears: if $W$ is the polar contraction of $X=A(J_{ij}\otimes J_{kl})B^{T}$, then $\norm{X}_1^2-\norm{X}_2^2$ is the pairing of $W\otimes W$ with $2\Lambda^2X$, and the same $W\otimes W$ tests the terms $r$ in Lemma~\ref{singlet}, so that they cancel as before. The script \texttt{check\_two\_copies.py} tests \eqref{fourpieces} at $\alpha=\beta=\frac12$, Lemma~\ref{singlet}, \eqref{piece1}, \eqref{pieces23} for one of the two copies, \eqref{piece4}, the bound and the equality case from their definitions.
 
 \section{Lean formalization}\label{sec:lean}
 
-The Lean files are a standalone package of 13 modules, about 3,100 lines, with Lean~4.33.0 and Mathlib at tag v4.33.0 (commit \texttt{db584cd6}). The ten modules whose names begin with \texttt{Bell} were written for the physics-lean library but are not yet in its public repository; three of them have unused declarations removed. \texttt{DistillationGain.lean}, which proves that \lean{Distillable} implies \lean{Gain} (Proposition~\ref{distill}) and Proposition~\ref{fullrank}, was written for this package. The other two copy parts of the public library verbatim. \texttt{Separable.lean} holds separability, a finite sum of tensor products of positive matrices, with the four lemmas about it that the proofs use. \texttt{ManyCopyTarget.lean} holds the library's statement of N12: local behaviours (\src{ManyCopyTarget}{22}{localTable}), POVMs (\src{ManyCopyTarget}{32}{povm}), grouped tensor powers (\src{ManyCopyTarget}{29}{copies}) and the question itself (\src{ManyCopyTarget}{37}{manyCopyNonlocality}).
+The Lean files are a standalone package of 15 modules, about 5,100 lines, with Lean~4.33.0 and Mathlib at tag v4.33.0 (commit \texttt{db584cd6}). The ten modules whose names begin with \texttt{Bell} were written for the physics-lean library but are not yet in its public repository; three of them have unused declarations removed. \texttt{DistillationGain.lean}, which proves that \lean{Distillable} implies \lean{Gain} (Proposition~\ref{distill}) and Proposition~\ref{fullrank}, was written for this package, and so were \texttt{Composition.lean} and \texttt{WernerTwoCopies.lean}, which prove the results of Section~\ref{sec:limits}. The other two copy parts of the public library verbatim. \texttt{Separable.lean} holds separability, a finite sum of tensor products of positive matrices, with the four lemmas about it that the proofs use. \texttt{ManyCopyTarget.lean} holds the library's statement of N12: local behaviours (\src{ManyCopyTarget}{22}{localTable}), POVMs (\src{ManyCopyTarget}{32}{povm}), grouped tensor powers (\src{ManyCopyTarget}{29}{copies}) and the question itself (\src{ManyCopyTarget}{37}{manyCopyNonlocality}).
 
-The main theorems conclude \src{BellManyCopies}{19}{Conclusion}, the body of that question for one state, or are equivalent to the question itself. The table also lists intermediate results with other conclusions. The predicate \src{BellCompression}{318}{Detected} used by several of them says that for some $k$ the sign-probe table of $R^{\otimes k}$ is not a mixture of products. It is the conclusion of Theorem~\ref{obstruction}, it implies \lean{Conclusion} (\src{BellManyCopies}{37}{Detected.conclusion}), and it should not be confused with Definition~\ref{gain}. The audit in \texttt{Audit.lean} checks all 450 declarations of the 14 compiled modules, including declarations that Lean generates automatically; 352 of them are theorems, of which 210 are written in the source. Each depends on no axioms beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and no module contains \texttt{sorry}.
+The main theorems conclude \src{BellManyCopies}{19}{Conclusion}, the body of that question for one state, or are equivalent to the question itself. The results of Section~\ref{sec:limits} are of the opposite kind: they conclude that \lean{Gain}, or its version for a fixed number of copies, fails. The table also lists intermediate results with other conclusions. The predicate \src{BellCompression}{318}{Detected} used by several of them says that for some $k$ the sign-probe table of $R^{\otimes k}$ is not a mixture of products. It is the conclusion of Theorem~\ref{obstruction}, it implies \lean{Conclusion} (\src{BellManyCopies}{37}{Detected.conclusion}), and it should not be confused with Definition~\ref{gain}. \lean{Conclusion} allows any number of outcomes per measurement. That two outcomes suffice in Theorem~A is part of \src{BellCompression}{336}{Gain.detected}, because the measurements in \lean{Detected} are the pairs $E_x$, $\one-E_x$ and $F_y$, $\one-F_y$. The audit in \texttt{Audit.lean} checks all 679 declarations of the 16 compiled modules, including declarations that Lean generates automatically; 542 of them are theorems, of which 317 are written in the source. Each depends on no axioms beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and no module contains \texttt{sorry}.
 
 \begin{center}\small
 \begin{tabular}{@{}lll@{}}
@@ -407,21 +553,33 @@ Proposition \ref{qutrit} & \src{BellManyCopies}{91}{manyCopyNonlocality_ppt_qutr
 Lemma \ref{padded} & \src{BellErasure}{272}{small_padded} & \at{BellErasure}{272}\\
 Theorem \ref{delayed} & \src{BellActivation}{145}{delayed_nonlocality} & \at{BellActivation}{145}\\
 Proposition \ref{fullrank} & \src{DistillationGain}{38}{manyCopyNonlocality_iff_full_rank_gain} & \at{DistillationGain}{38}\\
+Theorem \ref{composition} & \src{Composition}{402}{not_gain} & \at{Composition}{402}\\
+ & \src{Composition}{442}{not_gain_comp} & \at{Composition}{442}\\
+Corollary \ref{undetected} & \src{Composition}{544}{undetected_state} & \at{Composition}{544}\\
+ & \src{Composition}{568}{undetected_full_rank} & \at{Composition}{568}\\
+Theorem \ref{twocopy} & \src{WernerTwoCopies}{854}{two_copy_gap} & \at{WernerTwoCopies}{854}\\
+ & \src{WernerTwoCopies}{1370}{two_copy_sharp} & \at{WernerTwoCopies}{1370}\\
+Corollary \ref{wernercor} & \src{WernerTwoCopies}{1326}{werner_gainAt_one_iff} & \at{WernerTwoCopies}{1326}\\
+ & \src{WernerTwoCopies}{1279}{werner_not_gainAt} & \at{WernerTwoCopies}{1279}\\
+ & \src{WernerTwoCopies}{1338}{entangled_without_gain} & \at{WernerTwoCopies}{1338}\\
+ & \src{WernerTwoCopies}{1332}{werner_not_distillableAt} & \at{WernerTwoCopies}{1332}\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The following are not formalized: the trace-norm duality that turns the contraction form \eqref{gap} into $\norm{\rl(\sigma)}_1>\tr\sigma$; the equivalence of the Schmidt-rank-two condition with distillability by local operations and classical communication \cite{HHH98,DSSTT,DCLB}; the rewriting \eqref{bell} of Proposition~\ref{local} as a linear inequality, which the Lean proof does not need; Remark~\ref{onemodel}; and the closed form and numerical values of Sections~\ref{sec:resources} and~\ref{sec:qutrit}. The script \texttt{check\_numbers.py} recomputes these values. It also checks Lemma~\ref{tomo} and the moment bound in small dimensions with the index conventions of the Lean files.
+The declarations of \texttt{Composition.lean} are in the namespace \lean{Theory.BellSigns.Composition}, and those of \texttt{WernerTwoCopies.lean} in \lean{Theory.BellSigns.TwoCopy}. The latter states detection and distillability at a fixed number $b$ of copies (\src{WernerTwoCopies}{1022}{GainAt}, \src{WernerTwoCopies}{1032}{DistillableAt}).
+
+The following are not formalized: the trace-norm duality that turns the contraction form \eqref{gap} into $\norm{\rl(\sigma)}_1>\tr\sigma$, and likewise the bounds of Theorems~\ref{composition} and~\ref{twocopy} and Lemma~\ref{singlet}, which Lean states for every contraction $T$; the existence of two PPT maps whose composition is not separable, which is a hypothesis of Corollary~\ref{undetected}; Remark~\ref{limitremarks}; the equivalence of the Schmidt-rank-two condition with distillability by local operations and classical communication \cite{HHH98,DSSTT,DCLB}; the rewriting \eqref{bell} of Proposition~\ref{local} as a linear inequality, which the Lean proof does not need; Remark~\ref{onemodel}; and the closed form and numerical values of Sections~\ref{sec:resources} and~\ref{sec:qutrit}. The script \texttt{check\_numbers.py} recomputes these values, and \texttt{check\_composition.py} and \texttt{check\_two\_copies.py} test the proofs of Section~\ref{sec:limits} numerically. The first script also checks Lemma~\ref{tomo} and the moment bound in small dimensions with the index conventions of the Lean files.
 
 \section{What remains}
 
-Theorem~A settles N12 only if every entangled state is detected after filtering some finite block, and we do not know whether this holds. By Proposition~\ref{fullrank} a counterexample to N12 can be taken positive definite and undetected by every such test. Settling the question would need either a sharper Bell test or a local model valid for all tensor powers. The test used here needs a doubly exponential number of settings. Masanes showed that a bipartite state violates the CHSH inequality asymptotically, that is, after some local filtering of some finite number of copies, if and only if it is distillable \cite{Masanes06}. For bound entangled states the CHSH test, with two binary settings per party, therefore cannot replace the test used here, even with filtering and many copies. His result does not cover tests with more settings or outcomes, and V\'ertesi and Brunner found a single-copy violation by a bound entangled state with three and two settings \cite{VertesiBrunner}.
+Theorem~A would settle N12 only if every entangled state were detected after filtering some finite block. By Theorem~\ref{composition} and the preprints cited in Section~\ref{sec:limits}, this is false. By Proposition~\ref{fullrank} a counterexample to N12 can be taken positive definite and undetected by every such test, and the full-rank states of Corollary~\ref{undetected} are natural test cases: Theorem~A does not reach them, and perfect play is impossible for states of full rank \cite[Section~9]{Huff}. For Werner states with $1/d<\alpha\le\frac12$ we do not know whether filtered realignment detects three or more copies. Settling N12 would need either a sharper Bell test or a local model valid for all tensor powers. The test used here needs a doubly exponential number of settings. Masanes showed that a bipartite state violates the CHSH inequality asymptotically, that is, after some local filtering of some finite number of copies, if and only if it is distillable \cite{Masanes06}. For bound entangled states the CHSH test, with two binary settings per party, therefore cannot replace the test used here, even with filtering and many copies. His result does not cover tests with more settings or outcomes, and V\'ertesi and Brunner found a single-copy violation by a bound entangled state with three and two settings \cite{VertesiBrunner}.
 
 Tavakoli et al.\ considered two senders who share a state and send quantum messages of bounded dimension to a receiver. For Bloch-diagonal two-ququart states their score is a quarter of the realignment trace norm, and $N$ copies of a PPT state with $\norm{\rl(\rho)}_1=3/2$ beat every model without entanglement by a factor $(3/2)^N$ \cite{TRTV}. They asked whether such states give Bell violations of significant strength. Theorem~A shows that copies of every realignment-violating state are Bell nonlocal without communication, although the violation it certifies is extremely small. Palazuelos showed that the largest Bell violation of $\rho$ is at most $K\norm{\rho}_{S_1\otimes_\pi S_1}$, with a universal constant $K\le4$, where $\norm{\cdot}_{S_1\otimes_\pi S_1}$ is the projective tensor norm of Rudolph's cross-norm characterization of entanglement \cite{Palazuelos14}. Since this norm is at least $\norm{\rl(\rho)}_1$ and is submultiplicative under tensor products, the bound is consistent with the growth $\norm{\rl(\rho)}_1^k$ used here.
 
 \section*{AI use}
 
-Brett Kuprel directed the project. OpenAI Codex developed the arguments and wrote the Lean proofs, except \texttt{DistillationGain.lean}. Claude (Anthropic) wrote that module, assembled and trimmed the package, checked and compiled the Lean development, checked the literature, and wrote this manuscript and the numerical checks.
+Brett Kuprel directed the project. OpenAI Codex developed the arguments and wrote the Lean proofs of Sections~2--8, except \texttt{DistillationGain.lean}. Claude (Anthropic) wrote that module, developed the arguments of Section~\ref{sec:limits} and wrote their Lean proofs, assembled and trimmed the package, checked and compiled the Lean development, checked the literature, and wrote this manuscript and the numerical checks.
 
 \begin{thebibliography}{99}\small
 \bibitem{Barrett} J.~Barrett, Nonsequential positive-operator-valued measurements on entangled mixed states do not always violate a Bell inequality, Phys.\ Rev.\ A \textbf{65}, 042302 (2002), \href{https://arxiv.org/abs/quant-ph/0107045v2}{arXiv:quant-ph/0107045v2}.
@@ -444,5 +602,14 @@ Brett Kuprel directed the project. OpenAI Codex developed the arguments and wrot
 \bibitem{Masanes06} Ll.~Masanes, Asymptotic violation of Bell inequalities and distillability, Phys.\ Rev.\ Lett.\ \textbf{97}, 050503 (2006), \href{https://arxiv.org/abs/quant-ph/0512153v3}{arXiv:quant-ph/0512153v3}.
 \bibitem{TRTV} A.~Tavakoli, C.~Roch i Carceller, L.~Tendick and T.~V\'ertesi, Unlimited quantum correlation advantage from bound entanglement, New J.\ Phys.\ \textbf{28}, 034503 (2026), \href{https://arxiv.org/abs/2504.06395v1}{arXiv:2504.06395v1}.
 \bibitem{Palazuelos14} C.~Palazuelos, On the largest Bell violation attainable by a quantum state, J.\ Funct.\ Anal.\ \textbf{267}, 1959 (2014), \href{https://arxiv.org/abs/1206.3695v3}{arXiv:1206.3695v3}.
+\bibitem{Petkov} S.~Petkov, Perfect play with 68 copies of a bound-entangled two-qutrit state, Hexagon preprint \href{https://hexagonmath.org/abs/2612.05293v1}{hexagon:2612.05293v1} (2026).
+\bibitem{OpenAITen} OpenAI, Entanglement with zero distillable secret key in local dimension ten, preprint, 27 September 2026, \href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Entanglement-with-zero-distillable-secret-key-in-local-dimension-ten-September-27-2026}{github.com/openai/math}. The Lean statement is \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/ComparatorChallenges/DimensionTenPair.lean}{\texttt{DimensionTen.main\_pair}}.
+\bibitem{CorreiaFaisal} T.~Correia and I.~Faisal, Disproving the PPT$^k$ conjecture for every $k$: no fixed power breaks entanglement for all PPT channels, \href{https://arxiv.org/abs/2612.27195v1}{arXiv:2612.27195v1} (2026).
+\bibitem{Faisal} I.~Faisal, Bound entanglement with negative partial transpose exists in every local dimension at least three, \href{https://arxiv.org/abs/2611.34921v2}{arXiv:2611.34921v2} (2026).
+\bibitem{FuGaoPark} J.~Fu, L.~Gao and S.-J.~Park, A solution to 2-copy distillability of Werner states, \href{https://arxiv.org/abs/2607.21367v3}{arXiv:2607.21367v3} (2026).
+\bibitem{SongChen} Z.~Song and L.~Chen, A partial-trace matrix inequality and Werner-state distillability, \href{https://arxiv.org/abs/2607.23416v1}{arXiv:2607.23416v1} (2026).
+\bibitem{FHPV} T.~C.~Fraser, F.~Huber, B.~Pozsgay and I.~Vona, On the two-copy distillability of Werner states and a new partial trace inequality, \href{https://arxiv.org/abs/2607.24309v1}{arXiv:2607.24309v1} (2026).
+\bibitem{BGH} K.~Bharti, R.~Gajjala and T.~Haug, Two-copy nondistillability of Werner states: sharp partial-trace inequalities and finite-copy extensions, \href{https://arxiv.org/abs/2607.24479v1}{arXiv:2607.24479v1} (2026).
+\bibitem{Tomar} T.~S.~Tomar, Undistillability of Werner states from three, four and five copies, Hexagon preprint \href{https://hexagonmath.org/abs/2611.00464v1}{hexagon:2611.00464v1} (2026).
 \end{thebibliography}
 \end{document}

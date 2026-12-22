@@ -39,3 +39,14 @@ run_cmd do
 #print axioms Theory.BellSigns.Mixture.estimate
 #print axioms Theory.BellSigns.parameters
 #print axioms Theory.BellSigns.counterexample_full_rank
+#print axioms Theory.BellSigns.Composition.not_gain
+#print axioms Theory.BellSigns.Composition.not_gain_comp
+#print axioms Theory.BellSigns.Composition.undetected_state
+#print axioms Theory.BellSigns.Composition.undetected_full_rank
+#print axioms Theory.BellSigns.TwoCopy.singlet_bound
+#print axioms Theory.BellSigns.TwoCopy.two_copy_gap
+#print axioms Theory.BellSigns.TwoCopy.two_copy_sharp
+#print axioms Theory.BellSigns.TwoCopy.werner_not_gainAt
+#print axioms Theory.BellSigns.TwoCopy.werner_gainAt_one_iff
+#print axioms Theory.BellSigns.TwoCopy.werner_not_distillableAt
+#print axioms Theory.BellSigns.TwoCopy.entangled_without_gain

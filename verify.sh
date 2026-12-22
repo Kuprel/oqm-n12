@@ -1,5 +1,6 @@
 #!/bin/sh
-# Build the N12 package, audit its axioms and recompute the numbers quoted in the note.
+# Build the N12 package, audit its axioms, recompute the numbers quoted in the note
+# and run the numerical checks of Section 9.
 set -eu
 cd "$(dirname "$0")"
 lake env lean --version
@@ -8,3 +9,5 @@ audit=$(lake env lean Audit.lean 2>&1) || { printf '%s\n' "$audit" >&2; exit 1; 
 printf '%s\n' "$audit"
 printf '%s\n' "$audit" | grep -q '^Checked [0-9]* declarations' || { echo "Audit did not run" >&2; exit 1; }
 python3 -B check_numbers.py
+python3 -B check_composition.py
+python3 -B check_two_copies.py

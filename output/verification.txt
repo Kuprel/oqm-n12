@@ -1,12 +1,12 @@
 N12 package: build and axiom audit
-Date: 21 December 2026
+Date: 22 December 2026
 Lean 4.33.0 (lean-4.33.0-linux), Mathlib db584cd6d46c92f209a44c0f1c829460d327499d (tag v4.33.0)
 Each module below was compiled with 'lean -o' in import order on Linux x86-64, in a clean build directory.
-All 14 modules (13 in math/ and the root N12) compiled with no errors and no warnings.
+All 16 modules (15 in math/ and the root N12) compiled with no errors and no warnings.
 Audit.lean was then run. Its count includes declarations that Lean generates automatically
 (equation lemmas, instances, auxiliary definitions), not only those written in the source.
 
-Checked 450 declarations, including 352 theorems.
+Checked 679 declarations, including 542 theorems.
 'Theory.BellSigns.manyCopyNonlocality_of_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.manyCopyNonlocality_of_score' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.manyCopyNonlocality_ppt_qutrit' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -24,6 +24,17 @@ Checked 450 declarations, including 352 theorems.
 'Theory.BellSigns.Mixture.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.counterexample_full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.BellSigns.Composition.not_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.BellSigns.Composition.not_gain_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.BellSigns.Composition.undetected_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.BellSigns.Composition.undetected_full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.BellSigns.TwoCopy.singlet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.BellSigns.TwoCopy.two_copy_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.BellSigns.TwoCopy.two_copy_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.BellSigns.TwoCopy.werner_not_gainAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.BellSigns.TwoCopy.werner_gainAt_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.BellSigns.TwoCopy.werner_not_distillableAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.BellSigns.TwoCopy.entangled_without_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 Compiled modules:
   math.BellActivation
@@ -36,14 +47,16 @@ Compiled modules:
   math.BellRealignment
   math.BellSignBounds
   math.BellStateGeometry
+  math.Composition
   math.DistillationGain
   math.ManyCopyTarget
   math.Separable
+  math.WernerTwoCopies
   N12
 
 SHA-256 of the Lean sources:
-  8a9e1313e955f9a4215f7346c427f1347afe3339bf489b3681a6a46e24b72e61  N12.lean
-  cc28c70d63f4d91edb8f6f5eedf4a1f203d8a14d8e495fd4a6c6d91ffab66f45  Audit.lean
+  bf28c5278ea8aac21502e336e9de93bc126faa29539161a923d6ec56e6811695  N12.lean
+  6e2ab2c9cac0551a366a313549694d96e71f5ee0a4c112c94d2b9cb9f300c4b9  Audit.lean
   9273345c1325ca100504e77f60da903350ae7c78bea45e5dceafe24d05ad0b14  math/BellActivation.lean
   87a18d4cd350f08b551080f683d3b73753f0c7c659968054f2ecb57e10e5d34c  math/BellCompression.lean
   9a266fd902180792fbdb2fc08060d94e30e36598c5d2dc141139bc3dfb6e9a2b  math/BellDistillation.lean
@@ -54,12 +67,17 @@ SHA-256 of the Lean sources:
   8fa3946ea6fc254a102622f2b0358c3e06330e9f83f4966e11d63ba58ae89be5  math/BellRealignment.lean
   52e4fdfbc9325ac77caed1aaab57efd771a3b9ffb79862343ed57ac0552ebfa5  math/BellSignBounds.lean
   37e56d083013483c25a12f886c0b2cfc832f98d4c0f44dea103ed2104b368527  math/BellStateGeometry.lean
+  582454625e6fdaafd3260714ade442911bc6549eb5553bb233f6e036320319d1  math/Composition.lean
   421df2b1ce193fec9daecf2674f94d5be725a3d20cff6f92b0983c3b85428788  math/DistillationGain.lean
   4ec388183b7a5a7c871158f23ead3d90d1793df970c767f1aeec2a6c1f91c7c6  math/ManyCopyTarget.lean
   ae7709f785a3cd8f14b187fa14566a056fb2ee5b351d838e4c3b653a63fa5754  math/Separable.lean
+  92246082988587f842056f9fb605d95a89590c3535362c1902d57999fc53a048  math/WernerTwoCopies.lean
 
-Lake check, 21 December 2026 (Lake 5.0.0, Lean 4.33.0), run on the first version of this package;
-lakefile.toml, lake-manifest.json and lean-toolchain have not changed since. In a fresh copy of the package, lake read
+Numerical checks, 22 December 2026 (Python 3 with numpy and scipy): check_numbers.py, check_composition.py
+and check_two_copies.py each ended with 'All checks passed.'
+
+Lake check, 21 December 2026 (Lake 5.0.0, Lean 4.33.0), run on the first version of this package,
+before Composition.lean and WernerTwoCopies.lean were added; lakefile.toml, lake-manifest.json and lean-toolchain have not changed since. In a fresh copy of the package, lake read
 lakefile.toml and lake-manifest.json and cloned all nine dependencies at their pinned revisions
 (mathlib db584cd6, plausible b7eb3304, LeanSearchClient 5f4d51b8, importGraph 16f02aa7,
 proofwidgets 4be2e3d5, aesop 3448c0bc, Qq 92c15be1, batteries 4488d40d, Cli 6130a478).
