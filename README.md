@@ -2,7 +2,7 @@
 
 This package accompanies the note [*Many-copy Bell nonlocality from the realignment criterion*](output/pdf/N12.pdf) ([source](N12.tex)) on [Open Quantum Problems N12](https://openquantumproblems.com/p/N12), which asks whether every entangled state becomes Bell nonlocal on finitely many copies.
 
-**The PDF is the first version, of 21 December 2026.** The note was revised on 22 December 2026, and the revision is so far only in the source, `N12.tex`. The revision adds Section 9, *What Theorem A cannot reach*, with its Lean proofs. It also cites Petkov's preprint, corrects one misplaced Lean citation in the proof of Proposition 8.2, and says where the Lean proof of Theorem A shows that two outcomes suffice. In the PDF, Section 9 is the Lean section.
+The note was revised on 22 December 2026. The revision adds Section 9, *What Theorem A cannot reach*, with its Lean proofs. It also cites Petkov's preprint, corrects one misplaced Lean citation in the proof of Proposition 8.2, and says where the Lean proof of Theorem A shows that two outcomes suffice.
 
 - **Theorem A.** If some local filtering of a finite block of copies of $\rho$ gives an operator $\sigma$ with $\lVert\mathcal R(\sigma)\rVert_1>\operatorname{tr}\sigma$ (the realignment, or computable cross norm, criterion), then $\rho$ is many-copy Bell nonlocal. The measurements have two outcomes, and no round is discarded.
 - **Theorem B.** For every $N$ there is a positive definite state on $\mathbb C^4\otimes\mathbb C^3$ with positive definite partial transpose that is local in every finite Bell experiment on up to $N$ copies and nonlocal on more: superactivation of Bell nonlocality with a bound entangled state.
