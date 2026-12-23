@@ -1,4 +1,4 @@
-"""Check Section 9.4, and a theorem cited in Section 9.5, without Lean. Parts 1, 3 and 4 are exact, the others use floating point."""
+"""Check Section 9.4, a theorem cited in Section 9.5, and an example for Section 9.6, without Lean. Parts 1, 3 and 4 are exact, the others use floating point."""
 import itertools
 import numpy as np
 
@@ -158,4 +158,26 @@ for _ in range(4):
     least = min([least] + [abs(np.linalg.det(np.array([P[k][s] for k in t]))) for s in (0, 1) for t in itertools.combinations(range(6), 3)])
 print(f'7. four random rank-four PPT entangled states: six product vectors in each kernel, smallest determinant of three factors {least:.1e}')
 assert least > 1e-9
+
+# 8. noisy Tiles state: a pair of answers (j, j), one per tile, is rare for the state and less rare for product states. On k copies
+# lose if it appears more than t times (Proposition 9.13). For product states the count dominates a binomial with the smallest probability.
+e, h = np.eye(3), 2 ** -.5
+tiles = [(e[0], h * (e[0] - e[1])), (e[2], h * (e[1] - e[2])), (h * (e[0] - e[1]), e[2]), (h * (e[1] - e[2]), e[0]), (e.sum(0) / 3 ** .5, e.sum(0) / 3 ** .5)]
+rho = (np.eye(9) - sum(np.outer(z, z) for z in (np.kron(a, b) for a, b in tiles))) / 4
+def measurement(vs):
+    top = np.linalg.eigvalsh(sum(np.outer(v, v) for v in vs))[-1]
+    return np.array([np.outer(v, v) / top for v in vs])
+E, F = (measurement([t[s] for t in tiles]) for s in (0, 1)); rng = np.random.default_rng(1)
+b = rng.normal(size=(400, 3)) + 1j * rng.normal(size=(400, 3)); b /= np.linalg.norm(b, axis=1)[:, None]
+for _ in range(300):  # alternating minimization over product states
+    a = np.linalg.eigh(np.einsum('sj,jkl->skl', np.einsum('sk,jkl,sl->sj', b.conj(), F, b).real, E))[1][:, :, 0]
+    low, V = np.linalg.eigh(np.einsum('sj,jkl->skl', np.einsum('sk,jkl,sl->sj', a.conj(), E, a).real, F)); b = V[:, :, 0]
+mu = low[:, 0].min()
+def more(k, p, t):  # probability that a binomial variable exceeds t
+    j = np.arange(t + 1, k + 1); g = np.cumsum(np.log(np.arange(1, k + 1))); g = np.r_[0, g]
+    return np.exp(g[k] - g[j] - g[k - j] + j * np.log(p) + (k - j) * np.log1p(-p)).sum()
+for s, k in ((.01, 5000), (.03, 30000)):
+    noisy = (1 - s) * rho + s * np.eye(9) / 9; p = sum(np.trace(noisy @ np.kron(x, y)) for x, y in zip(E, F))
+    t = int(k * np.log((1 - p) / (1 - mu)) / np.log(mu * (1 - p) / p / (1 - mu))); lose, sep = more(k, p, t), more(k, mu, t)
+    print(f'8. noise {s}: {k} copies lose with probability {lose:.1e}, product states with at least {sep:.4f}'); assert lose < .01 and sep > .99
 print('All checks passed.')
