@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Separable states
 
-`Separable` and the lemmas below are copied verbatim from `math/Locc.lean` of physics-lean
+`Separable` and the lemmas below are copied verbatim from `math/Locc.lean` of Kuprel/quantum
 (lines 70–97 and 104–111 at commit ff8df458233ffb72dec33da116b09931d6970bda), under the same
 namespace and `open` lines. The N12 statement uses `Separable`; the proofs use these lemmas.
 -/

@@ -1,4 +1,4 @@
-"""Check Section 9.4 without Lean. Parts 1, 3 and 4 are exact, parts 2, 5 and 6 use floating point."""
+"""Check Section 9.4, and a theorem cited in Section 9.5, without Lean. Parts 1, 3 and 4 are exact, the others use floating point."""
 import itertools
 import numpy as np
 
@@ -122,4 +122,40 @@ err = np.abs(np.einsum('aecf,bedf->abcd', Xp, full) - D0).max()
 low = min(np.linalg.eigvalsh(V.reshape(60, 60)).min() for V in (Xp, Xp.transpose(2, 1, 0, 3)))
 print(f'6. X\' * (1 + Phi) = D within {err:.1e}; smallest eigenvalue of X\' and its partial transpose {low:.1e}, about 1/660 = {1 / 660:.1e}')
 assert err < 1e-15 and low > 1e-3
+# 7. random rank-four PPT entangled two-qutrit states: the kernel contains six product vectors in general position (Proposition 9.12)
+c = lambda *s: rng.normal(size=s)+1j*rng.normal(size=s)
+def upb():
+    # generic orthogonal quintuple: a_i orthogonal to a_{i+1}, b_i orthogonal to b_{i+2} (indices mod 5)
+    def five(step):
+        o=[(step*k)%5 for k in range(5)]; v={}; perp=lambda x,y: np.cross(x,y).conj()
+        v[o[0]]=c(3); t=c(3); v[o[1]]=t-v[o[0]]*np.vdot(v[o[0]],t)/np.vdot(v[o[0]],v[o[0]])
+        t=c(3); v[o[2]]=t-v[o[1]]*np.vdot(v[o[1]],t)/np.vdot(v[o[1]],v[o[1]])
+        t=c(3); w=perp(v[o[0]],v[o[0]]*0+c(3)); v[o[4]]=w; v[o[3]]=perp(v[o[2]],v[o[4]])
+        return [v[k]/np.linalg.norm(v[k]) for k in range(5)]
+    return five(1),five(2)
+def products(K):
+    """product vectors a x b in the span of the five columns of K, from the eigenvalues of a determinant pencil"""
+    H=np.linalg.svd(K.conj().T)[2][5:]                   # rows h with h.z = 0 on the span of K
+    H4=H.reshape(4,3,3); out=[]; n=4000; a=c(n,3); b=c(n,3)      # Newton on the unit spheres, all starts at once
+    for _ in range(80):
+        a/=np.linalg.norm(a,axis=1)[:,None]; b/=np.linalg.norm(b,axis=1)[:,None]
+        f=np.concatenate([np.einsum('kij,ni,nj->nk',H4,a,b),np.zeros((n,2))],1)
+        J=np.zeros((n,6,6),complex); J[:,:4,:3]=np.einsum('kij,nj->nki',H4,b); J[:,:4,3:]=np.einsum('kij,ni->nkj',H4,a)
+        J[:,4,:3]=a.conj(); J[:,5,3:]=b.conj(); d=np.linalg.solve(J+1e-300,f[:,:,None])[:,:,0]
+        s=np.minimum(1,1/np.maximum(np.linalg.norm(d,axis=1),1e-300))[:,None]; a=a-s*d[:,:3]; b=b-s*d[:,3:]
+    for x,y,e in zip(a,b,np.linalg.norm(d,axis=1)):
+        if e<1e-12:
+            z=np.kron(x,y); z/=np.linalg.norm(z)
+            if all(abs(np.vdot(z,q[2]))<1-1e-7 for q in out): out.append((x/np.linalg.norm(x),y/np.linalg.norm(y),z))
+    return out
+least = 1
+for _ in range(4):
+    V = np.array([np.kron(a, b) for a, b in zip(*upb())]).T; assert np.abs(V.conj().T @ V - np.eye(5)).max() < 1e-9
+    filt = np.kron(c(3, 3), c(3, 3)); r = filt @ (np.eye(9) - V @ V.conj().T) @ filt.conj().T; r /= np.trace(r).real
+    val, vec = np.linalg.eigh(r); turned = r.reshape(3, 3, 3, 3).transpose(0, 3, 2, 1).reshape(9, 9)
+    assert (val > 1e-12).sum() == 4 and np.linalg.eigvalsh(turned).min() > -1e-12
+    P = products(vec[:, :5]); assert len(P) == 6 and max(np.linalg.norm(r @ z) for _, _, z in P) < 1e-10
+    least = min([least] + [abs(np.linalg.det(np.array([P[k][s] for k in t]))) for s in (0, 1) for t in itertools.combinations(range(6), 3)])
+print(f'7. four random rank-four PPT entangled states: six product vectors in each kernel, smallest determinant of three factors {least:.1e}')
+assert least > 1e-9
 print('All checks passed.')

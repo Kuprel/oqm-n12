@@ -52,6 +52,7 @@ run_cmd do
 #print axioms Theory.BellSigns.Perfect.certain_state
 #print axioms Theory.BellSigns.Composition.open_undetected
 #print axioms Theory.BellSigns.Perfect.open_set
+#print axioms Theory.BellSigns.Perfect.wins_of_general_position
 #print axioms Theory.BellSigns.TwoCopy.singlet_bound
 #print axioms Theory.BellSigns.TwoCopy.two_copy_gap
 #print axioms Theory.BellSigns.TwoCopy.two_copy_sharp

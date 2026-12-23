@@ -3,7 +3,7 @@ import math.Separable
 /-!
 # The N12 question as a Lean proposition
 
-This file holds the U9 definitions of `math/UnsolvedTargets.lean` in physics-lean,
+This file holds the U9 definitions of `math/UnsolvedTargets.lean` in Kuprel/quantum,
 copied verbatim (lines 36–37, 39–43 and 65–81 at commit
 ff8df458233ffb72dec33da116b09931d6970bda) under the same namespace and `open` lines.
 The other targets of that file are left out, so the package needs only the modules
