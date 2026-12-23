@@ -1,4 +1,4 @@
-"""Check the entangled composition of Section 9.2 without Lean: all steps are exact except parts 2 and 5."""
+"""Check the entangled composition of Section 9.3 without Lean: all steps are exact except parts 2 and 5."""
 import itertools
 from fractions import Fraction
 import numpy as np
