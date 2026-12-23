@@ -53,6 +53,11 @@ run_cmd do
 #print axioms Theory.BellSigns.Composition.open_undetected
 #print axioms Theory.BellSigns.Perfect.open_set
 #print axioms Theory.BellSigns.Perfect.wins_of_general_position
+#print axioms Theory.BellSigns.RankBound.separable_of_rank_le
+#print axioms Theory.BellSigns.RankBound.separable_of_marg_le_two
+#print axioms Theory.BellSigns.RankBound.separable_of_rank_le_three
+#print axioms Theory.BellSigns.RankBound.conclusion_of_small
+#print axioms Theory.BellSigns.RankBound.two_qubits
 #print axioms Theory.BellSigns.TestGap.power_test
 #print axioms Theory.BellSigns.TestGap.passes_power
 #print axioms Theory.BellSigns.TestGap.manyCopyNonlocality_iff_passes

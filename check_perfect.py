@@ -199,4 +199,33 @@ for m, n in ((2, 5), (3, 3), (4, 3), (6, 2)):
                 room = min(room, d * q - p)
 print(f'9. smallest eigenvalue of m sigma - rho: {least:.1e}; smallest m Pr(sigma wins) - Pr(rho wins) in 480 random tests: {room:.1e}')
 assert least > -1e-12 and room > -1e-12
+
+# 10. states of rank at most a local rank (Proposition 9.12): after normalizing the first marginal, separable states satisfy
+# L_j L_k^* L_l = L_l L_k^* L_j, and generic ones violate the reduction criterion after some filter of the second party
+def blocks(K):
+    val, vec = np.linalg.eigh(np.einsum('iab,icb->ac', K, K.conj())); return np.einsum('ab,jbc->jac', vec / val ** .5 @ vec.conj().T, K)
+sep, gen = 0, 9
+for n, m in ((2, 3), (3, 3), (3, 4), (2, 5)):
+    prod = np.einsum('am,jm,mb->jab', c(m, m), c(n, m), np.linalg.qr(c(m, m))[0])      # m product vectors
+    L = blocks(prod); T = np.einsum('jab,kcb,lcd->jklad', L, L.conj(), L); sep = max(sep, abs(T - T.transpose(2, 1, 0, 3, 4)).max())
+    K = c(n, m, m); top = max(np.linalg.eigvalsh(np.einsum('iba,ibc->ac', L.conj(), L))[-1] for L in (blocks(np.einsum('ij,jab->iab', c(n, n), K)) for _ in range(20)))
+    gen = min(gen, top - 1)
+print(f'10. exchange identity on separable states of low rank within {sep:.1e}; generic states exceed the reduction bound by at least {gen:.2f}')
+assert sep < 1e-9 and gen > .01
+
+# 11. two qubits (Proposition 9.12): in the filter normal form, the singular values of the correlation matrix add up to at most tr = 2c
+# exactly when the state is PPT, which for two qubits means separable
+spins = np.array([[[0, 1], [1, 0]], [[0, -1j], [1j, 0]], [[1, 0], [0, -1]]]); count = [0, 0]
+for i in range(400):
+    g = c(4, 4); r = g @ g.conj().T; r /= np.trace(r).real
+    if i % 2: r = .45 * r + .55 * np.eye(4) / 4
+    ppt = np.linalg.eigvalsh(r.reshape(2, 2, 2, 2).transpose(0, 3, 2, 1).reshape(4, 4))[0]
+    for _ in range(200):
+        for d in (0, 1):
+            M = np.einsum('ikjk->ij' if d == 0 else 'kikj->ij', r.reshape(2, 2, 2, 2)); val, vec = np.linalg.eigh(2 * M)
+            F = vec / val ** .5 @ vec.conj().T; F = np.kron(F, np.eye(2)) if d == 0 else np.kron(np.eye(2), F); r = F @ r @ F; r /= np.trace(r).real
+    t = np.einsum('xy,iyx->i', r, np.array([np.kron(a, b) for a in spins for b in spins])).real.reshape(3, 3)
+    total = np.linalg.svd(t)[1].sum(); assert abs(ppt) < 1e-6 or (total <= 1) == (ppt > 0), (total, ppt); count[int(ppt > 0)] += 1
+print(f'11. two qubits: {count[1]} PPT and {count[0]} other random states, separated correctly by the sum of the singular values')
+assert min(count) > 20
 print('All checks passed.')
