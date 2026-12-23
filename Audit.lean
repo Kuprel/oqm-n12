@@ -47,6 +47,11 @@ run_cmd do
 #print axioms Theory.BellSigns.Entangled.link_not_separable
 #print axioms Theory.BellSigns.Entangled.entangled_composition
 #print axioms Theory.BellSigns.Entangled.undetected_entangled
+#print axioms Theory.BellSigns.Perfect.Wins.near
+#print axioms Theory.BellSigns.Perfect.wins_of_kernel
+#print axioms Theory.BellSigns.Perfect.certain_state
+#print axioms Theory.BellSigns.Composition.open_undetected
+#print axioms Theory.BellSigns.Perfect.open_set
 #print axioms Theory.BellSigns.TwoCopy.singlet_bound
 #print axioms Theory.BellSigns.TwoCopy.two_copy_gap
 #print axioms Theory.BellSigns.TwoCopy.two_copy_sharp

@@ -1,0 +1,125 @@
+"""Check Section 9.4 without Lean. Parts 1, 3 and 4 are exact, parts 2, 5 and 6 use floating point."""
+import itertools
+import numpy as np
+
+p, root = 7001, 1198                                            # a prime and a square root of -1 modulo p
+w = [30, 30, 30, 30, 5, 1]
+quad = list(itertools.combinations_with_replacement(range(3), 2))
+cube = list(itertools.combinations_with_replacement(range(3), 3))
+
+def M(x, i):
+    """The pencil at x, with i the imaginary unit (complex or modulo p)."""
+    x0, u, v = x[0], x[1] + i * x[2], x[1] - i * x[2]
+    return [[u, x0, v, 0, 0], [v, 0, 0, u, x0], [0, u, x0, v, 0], [0, 0, u, x0, v],
+            [6 * x0, v, 0, 0, u], [0, (-4 + 3 * i) * v, 0, 0, 5 * u]]
+def monomials(ms, x):
+    return np.array([np.prod([x[k] for k in m]) for m in ms])
+
+# 1. the pencil: M_i^* W M_j is symmetric in i and j (small integers, exact in floating point)
+pen = np.array([M(e, 1j) for e in np.eye(3)])                   # variable, row, column
+gram = np.einsum('r,irs,jrt->isjt', w, pen.conj(), pen)
+assert np.array_equal(gram, gram.transpose(2, 1, 0, 3)); print('1. M_i^* W M_j = M_j^* W M_i')
+
+# 2. the two operators, their join and the fifteen kernel points, from the definitions
+T = pen * np.sqrt(w)[None, :, None]
+K2 = np.zeros((6, 36, 25), complex); K3 = np.zeros((10, 216, 125), complex)
+for i in itertools.product(range(3), repeat=2):
+    K2[quad.index(tuple(sorted(i)))] += np.einsum('ra,sb->rsab', T[i[0]], T[i[1]]).reshape(36, 25)
+for i in itertools.product(range(3), repeat=3):
+    K3[cube.index(tuple(sorted(i)))] += np.einsum('ra,sb,tc->rstabc', T[i[0]], T[i[1]], T[i[2]]).reshape(216, 125)
+eps = np.zeros((25, 125))
+for q in itertools.permutations(range(5)):
+    sign = (-1) ** sum(q[a] > q[b] for a in range(5) for b in range(a + 1, 5))
+    eps[q[0] * 5 + q[1], q[2] * 25 + q[3] * 5 + q[4]] = sign
+R3 = K3 @ eps.T
+X = np.einsum('are,brf->aebf', K2.conj(), K2, optimize=True); Y = np.einsum('are,brf->aebf', R3.conj(), R3, optimize=True)
+Z = np.einsum('aebf,cedf->acbd', X, Y, optimize=True)
+for name, V in (('X', X), ('Y', Y), ('Z', Z)):
+    n = V.shape[0] * V.shape[1]; top = np.abs(V).max()
+    low = np.linalg.eigvalsh(V.reshape(n, n) / top).min(); turned = V.transpose(2, 1, 0, 3)
+    low2 = np.linalg.eigvalsh(turned.reshape(n, n) / top).min()
+    print(f'2. {name} on {V.shape[0]} x {V.shape[1]}: smallest eigenvalue {low:.1e}, of the partial transpose {low2:.1e} (largest entry 1)')
+    assert low > -1e-9 and low2 > -1e-9
+Z = Z.reshape(60, 60); Z /= np.trace(Z).real
+fifth = lambda n, i: (-5 - i) * n * n + (10 + 3 * i) * n - 3 - i
+point = lambda n, v, i: [2 * v, n + v * v, i * (v * v - n)]
+def null(n, v, i):
+    return np.array([-(3 - i) * n**2 * v**2, 10 * n**2 * v, -n**2 * (10 - (3 - i) * n), -v**4 * (8 - 6 * i - (3 - i) * n), 2 * (4 - 3 * i) * n * v**3])
+roots = [(n.real, fifth(n.real, 1j) ** 0.2 * np.exp(2j * np.pi * k / 5)) for n in np.roots([1, -23, 36, -10]) for k in range(5)]
+points = [point(n, v, 1j) for n, v in roots]; worst = 0
+off = max(np.linalg.norm(np.array(M(x, 1j)) @ null(n, v, 1j)) / np.linalg.norm(M(x, 1j)) / np.linalg.norm(null(n, v, 1j)) for x, (n, v) in zip(points, roots))
+print(f'2. largest |M(x) xi|/(|M(x)||xi|) over the fifteen points: {off:.1e}'); assert off < 1e-12
+for x in points:
+    z = np.kron(monomials(quad, x), monomials(cube, x)); worst = max(worst, np.linalg.norm(Z @ z) / np.linalg.norm(z))
+kernel = 60 - np.linalg.matrix_rank(Z, tol=1e-10)
+print(f'2. largest |Z z|/|z| over the fifteen product vectors: {worst:.1e}; the kernel of Z has dimension {kernel}')
+assert worst < 1e-12
+
+# 3. the fifteen points modulo p
+assert (root * root + 1) % p == 0 and all(p % k for k in range(2, 84))
+seeds = [(n, v) for n in range(p) if (n ** 3 - 23 * n * n + 36 * n - 10) % p == 0
+         for v in range(p) if (v ** 5 - fifth(n, root)) % p == 0]
+print(f'3. residues modulo {p}: n = {sorted({n for n, _ in seeds})}, five values of v for each')
+assert len(seeds) == 15
+
+# 4. any six of them are independent for conics, any ten for cubics
+def cut(rows):
+    for k, r in enumerate(rows):
+        if r[0] % p:
+            return [q[1:] for q in rows[:k]] + [[(r[0] * b - q[0] * a) % p for a, b in zip(r[1:], q[1:])] for q in rows[k + 1:]]
+    raise AssertionError('dependent points')
+def table(ms):
+    out = []
+    for m in ms:
+        row = []
+        for n, v in seeds:
+            x = [c % p for c in point(n, v, root)]; t = 1
+            for k in m: t = t * x[k] % p
+            row.append(t)
+        out.append(row)
+    return out
+def leaves(n, a, b):
+    if not a or not b: return 1
+    assert n, 'a conic and a cubic cover the points'
+    return leaves(n - 1, cut(a), [q[1:] for q in b]) + leaves(n - 1, [q[1:] for q in a], cut(b))
+count = leaves(15, table(quad), table(cube)); print(f'4. every division of the points between a conic and a cubic fails; {count} cases')
+assert count == 8008
+
+# 5. the measurement in the proof of Lemma 9.10, with random frames on qubits in place of the blocks
+rng = np.random.default_rng(12)
+def frame():
+    g = rng.normal(size=(2, 4)) + 1j * rng.normal(size=(2, 4)); h = np.linalg.pinv(g).conj().T
+    size = np.sqrt(np.linalg.norm(h) / np.linalg.norm(g)); g, h = g * size, h / size
+    sq = lambda z: np.einsum('iw,jw->wij', z, z.conj()) / 4
+    return sq(g + h), sq(g - h)
+frames = [frame() for _ in range(3)]
+L = max(2, int(np.ceil(max(np.linalg.norm(a.sum(0), 2) for a, _ in frames)))); assert L <= 4
+frames += [frames[k % 3] for k in range(3, L)]; one = np.eye(2)
+C = [b.sum(0) / (L - 1) for _, b in frames]; D = [(L * one - a.sum(0)) / (L - 1) for a, _ in frames]
+total = np.zeros((2 ** L, 2 ** L), complex); low = 0
+for l in range(L):
+    for word in range(4):
+        E = np.zeros_like(total)
+        for r in range(1, L + 1):
+            for t in itertools.combinations(range(L), r):
+                if t[0] != l: continue
+                f = [C[k] if k in t else D[k] for k in range(L)]
+                f[l] = frames[l][0][word] / L if r == 1 else frames[l][1][word] / (L - 1)
+                m = np.ones((1, 1))
+                for g in f: m = np.kron(m, g)
+                E = E + m
+        low = min(low, np.linalg.eigvalsh(E).min()); total += E
+err = np.abs(total - np.eye(2 ** L)).max()
+print(f'5. L = {L}: the operators add up to 1 within {err:.1e}, smallest eigenvalue {low:.1e}')
+assert err < 1e-12 and low > -1e-12
+
+# 6. every Hermitian D near a multiple of the identity is X' * (1 + Phi) with X' and its partial transpose positive
+G = rng.normal(size=(60, 60)) + 1j * rng.normal(size=(60, 60)); G = G + G.conj().T
+D0 = (np.eye(60) / 60 + 1e-4 * G / np.linalg.norm(G)).reshape(6, 10, 6, 10)
+Phi = np.einsum('ij,kl->ijkl', np.eye(10), np.eye(10)); full = np.einsum('ik,jl->ijkl', np.eye(10), np.eye(10)) + Phi
+Xp = D0 - np.einsum('aece,bd->abcd', D0, np.eye(10)) / 11
+err = np.abs(np.einsum('aecf,bedf->abcd', Xp, full) - D0).max()
+low = min(np.linalg.eigvalsh(V.reshape(60, 60)).min() for V in (Xp, Xp.transpose(2, 1, 0, 3)))
+print(f'6. X\' * (1 + Phi) = D within {err:.1e}; smallest eigenvalue of X\' and its partial transpose {low:.1e}, about 1/660 = {1 / 660:.1e}')
+assert err < 1e-15 and low > 1e-3
+print('All checks passed.')

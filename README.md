@@ -2,7 +2,7 @@
 
 This package accompanies the note [*Many-copy Bell nonlocality from the realignment criterion*](output/pdf/N12.pdf) ([source](N12.tex)) on [Open Quantum Problems N12](https://openquantumproblems.com/p/N12), which asks whether every entangled state becomes Bell nonlocal on finitely many copies.
 
-The note was revised on 22 December 2026. The revision adds Section 9, *What Theorem A cannot reach*, with Lean proofs of everything except Remark 9.3 and Section 9.4. It also cites Petkov's preprint, corrects one misplaced Lean citation in the proof of Proposition 8.2, and says where the Lean proof of Theorem A shows that two outcomes suffice.
+The note was revised on 22 December 2026. The revision adds Section 9, *What Theorem A cannot reach*, with Lean proofs of everything except Remark 9.3 and two paragraphs of remarks. It also cites Petkov's preprint, corrects one misplaced Lean citation in the proof of Proposition 8.2, and says where the Lean proof of Theorem A shows that two outcomes suffice.
 
 - **Theorem A.** If some local filtering of a finite block of copies of $\rho$ gives an operator $\sigma$ with $\lVert\mathcal R(\sigma)\rVert_1>\operatorname{tr}\sigma$ (the realignment, or computable cross norm, criterion), then $\rho$ is many-copy Bell nonlocal. The measurements have two outcomes, and no round is discarded.
 - **Theorem B.** For every $N$ there is a positive definite state on $\mathbb C^4\otimes\mathbb C^3$ with positive definite partial transpose that is local in every finite Bell experiment on up to $N$ copies and nonlocal on more: superactivation of Bell nonlocality with a bound entangled state.
@@ -11,7 +11,7 @@ The note was revised on 22 December 2026. The revision adds Section 9, *What The
 - **Theorem 9.1 (added 22 December 2026).** The Choi matrix of a composition of two PPT maps never satisfies the hypothesis of Theorem A, on any number of copies and after any local filter. Some of these states are entangled, by Theorem 9.7, so Theorem A alone cannot settle N12.
 - **Theorem 9.4 (added 22 December 2026).** A sharp bound for two copies of a Werner state. For $1/d<\alpha\le\tfrac12$ the entangled state proportional to $\mathbb 1-\alpha F$ is missed by the hypothesis of Theorem A on one and on two copies.
 - **Theorem 9.7 (added 22 December 2026).** An explicit pair of PPT maps whose composition has an entangled Choi matrix on $\mathbb C^6\otimes\mathbb C^{10}$. This is a further counterexample to the PPT-squared conjecture, which recent preprints by OpenAI and by Correia and Faisal disproved, and the proof here does not depend on theirs. With Theorem 9.1 it gives an entangled state of full rank, with positive definite partial transpose, that Theorem A does not reach.
-- **Proposition 9.9 (added 22 December 2026, not formalized).** Some of the entangled states that Theorem A misses are many-copy Bell nonlocal. Huff's perfect-play criterion ([hexagon:2612.02235v1](https://hexagonmath.org/abs/2612.02235v1), Corollary 16) applies to OpenAI's composition of two PPT maps on $\mathbb C^{10}\otimes\mathbb C^{10}$, and arbitrarily close to that state there is a nonempty open set of undetected, many-copy nonlocal states of full rank. This rests on Huff's general theorem, which is proved on paper, and on OpenAI's Lean proof, which was not rebuilt here. For the other undetected states, including those of Theorem 9.7, we do not know.
+- **Proposition 9.9 (added 22 December 2026).** Some of the entangled states that Theorem A misses are many-copy Bell nonlocal. An explicit PPT state on $\mathbb C^6\otimes\mathbb C^{10}$, again a composition of two PPT maps, is never detected, but finitely many copies of it win a finite game with certainty that no classical strategy always wins. There is also a nonempty open set of undetected, many-copy nonlocal states of full rank with positive definite partial transpose. The proof formalizes Huff's perfect-play criterion ([hexagon:2612.02235v1](https://hexagonmath.org/abs/2612.02235v1), Corollary 16) as Lemma 9.10. For the other undetected states, including those of Theorem 9.7, we do not know.
 
 For distillable states Theorem A only reproves the results of Zhang, Wang and Chen ([arXiv:2612.26335v2](https://arxiv.org/abs/2612.26335v2)) and of Barizien, Brunner, Donnadieu and Sekatski ([arXiv:2612.24527v1](https://arxiv.org/abs/2612.24527v1)); with the contraction equal to the identity it is Lemma 3 of the latter. The note's introduction says what is new and what remains open.
 
@@ -26,10 +26,11 @@ lake env lean Audit.lean
 python3 -B check_numbers.py
 python3 -B check_composition.py
 python3 -B check_entangled.py
+python3 -B check_perfect.py
 python3 -B check_two_copies.py
 ```
 
-or `./verify.sh`, which runs the same steps. `Audit.lean` walks every declaration of the package, private ones and generated helpers included. It fails if any of them depends on an axiom other than `propext`, `Classical.choice` and `Quot.sound`, then prints the axioms of the cited theorems. The expected output is in [output/verification.txt](output/verification.txt). The four scripts need Python 3.9 or later with numpy, and `check_two_copies.py` also needs scipy. `check_numbers.py` recomputes every number quoted in the note. The other three test the proofs of Section 9. `check_composition.py` also rebuilds OpenAI's entangled example in dimension ten and the twenty kernel vectors used in Proposition 9.9, and `check_entangled.py` repeats the computations behind Theorem 9.7 from the definitions; its finite check and minors are exact. Each takes less than a minute.
+or `./verify.sh`, which runs the same steps. `Audit.lean` walks every declaration of the package, private ones and generated helpers included. It fails if any of them depends on an axiom other than `propext`, `Classical.choice` and `Quot.sound`, then prints the axioms of the cited theorems. The expected output is in [output/verification.txt](output/verification.txt). The five scripts need Python 3.9 or later with numpy, and `check_two_copies.py` also needs scipy. `check_numbers.py` recomputes every number quoted in the note. The other four test the proofs of Section 9. `check_composition.py` also rebuilds OpenAI's entangled example in dimension ten and its twenty kernel vectors. `check_entangled.py` and `check_perfect.py` repeat the computations behind Theorem 9.7 and Proposition 9.9 from the definitions; their finite checks are exact. Each takes less than a minute.
 
 ## Where the theorems are
 
@@ -65,12 +66,17 @@ All declarations are in the namespace `Theory.BellSigns` unless stated otherwise
 | Theorem 9.7 | `Entangled.entangled_composition` | [math/EntangledComposition.lean](math/EntangledComposition.lean#L135) |
 | Theorem 9.7, undetected state | `Entangled.undetected_entangled` | [math/EntangledComposition.lean](math/EntangledComposition.lean#L145) |
 | Lemma 9.8 | `Entangled.core` | [math/EntangledCore.lean](math/EntangledCore.lean#L64) |
+| Proposition 9.9 (1) | `Perfect.certain_state` | [math/PerfectState.lean](math/PerfectState.lean#L138) |
+| Proposition 9.9 (2) | `Perfect.open_set` | [math/PerfectState.lean](math/PerfectState.lean#L150) |
+| Lemma 9.10, Huff's criterion | `Perfect.wins_of_kernel` | [math/PerfectKernel.lean](math/PerfectKernel.lean#L326) |
+| Lemma 9.11 | `Perfect.exists_points` | [math/PerfectPoints.lean](math/PerfectPoints.lean#L92) |
+| States near an undetected one | `Composition.open_undetected` | [math/OpenUndetected.lean](math/OpenUndetected.lean#L175) |
 
-In the Lean files, `Detected R` means that for some $k$ the sign-probe table of $R^{\otimes k}$ has no local model; it is the conclusion of Theorem 4.2 and implies `Conclusion`, and it is not the hypothesis `Gain`.
+In the Lean files, `Perfect.Wins ρ` says that finitely many copies of `ρ` win a finite game with certainty that no classical strategy always wins. `Detected R` means that for some $k$ the sign-probe table of $R^{\otimes k}$ has no local model; it is the conclusion of Theorem 4.2 and implies `Conclusion`, and it is not the hypothesis `Gain`.
 
 These parts of the note are not formalized:
 - the trace-norm duality that turns the Lean form of the criterion, a contraction $T$ with $\lvert\langle T,\mathcal R(\sigma)\rangle\rvert>\operatorname{tr}\sigma$, into $\lVert\mathcal R(\sigma)\rVert_1>\operatorname{tr}\sigma$, and likewise the bounds of Section 9, which Lean states for every contraction $T$;
-- Remark 9.3, the last paragraph of Section 9.3 on where the numbers of the example come from, and Section 9.4 with Proposition 9.9;
+- Remark 9.3, and the last paragraphs of Sections 9.3 and 9.4, on where the numbers of the first example come from and on other compositions;
 - the equivalence of the Schmidt-rank-two condition `Distillable` with distillability by local operations and classical communication;
 - the linear form (2) of the local bound;
 - Remark 7.2, that the local model of Lemma 7.1 serves all POVMs at once;
@@ -78,6 +84,6 @@ These parts of the note are not formalized:
 
 ## Provenance
 
-The ten modules whose names begin with `Bell` were written for the [physics-lean](https://github.com/Kuprel/physics-lean) library but are not yet in its public repository, so this package is their first publication. Seven are unchanged copies. `BellDistillation.lean`, `BellLocalTables.lean` and `BellManyCopies.lean` have declarations removed that no result here uses, and `BellManyCopies.lean` imports `math.ManyCopyTarget` in place of the two modules those declarations needed. `DistillationGain.lean`, `Composition.lean`, `WernerTwoCopies.lean` and the five modules whose names begin with `Entangled` were written for this package. The other two files copy parts of the public library verbatim:
+The ten modules whose names begin with `Bell` were written for the [physics-lean](https://github.com/Kuprel/physics-lean) library but are not yet in its public repository, so this package is their first publication. Seven are unchanged copies. `BellDistillation.lean`, `BellLocalTables.lean` and `BellManyCopies.lean` have declarations removed that no result here uses, and `BellManyCopies.lean` imports `math.ManyCopyTarget` in place of the two modules those declarations needed. `DistillationGain.lean`, `Composition.lean`, `OpenUndetected.lean`, `WernerTwoCopies.lean` and the ten modules whose names begin with `Entangled` or `Perfect` were written for this package. The other two files copy parts of the public library verbatim:
 - `ManyCopyTarget.lean` holds the library's statement of N12, from [lines 36–37, 39–43 and 65–81 of `UnsolvedTargets.lean`](https://github.com/Kuprel/physics-lean/blob/ff8df458233ffb72dec33da116b09931d6970bda/lean/math/UnsolvedTargets.lean#L36-L81);
 - `Separable.lean` holds the definition of separability and the four lemmas about it that the proofs use, from lines [70–97](https://github.com/Kuprel/physics-lean/blob/ff8df458233ffb72dec33da116b09931d6970bda/lean/math/Locc.lean#L70-L97) and [104–111](https://github.com/Kuprel/physics-lean/blob/ff8df458233ffb72dec33da116b09931d6970bda/lean/math/Locc.lean#L104-L111) of `Locc.lean`.

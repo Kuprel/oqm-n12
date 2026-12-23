@@ -5,7 +5,7 @@
 2. The state on C^10 x C^10 of openai/math (Apache-2.0), lean/ComparatorChallenges/DimensionTenPair.lean:
    both maps are PPT, the state is their composition, and it is entangled by the range argument:
    20 product vectors v_k x v_k lie in its kernel, and every 10 of the v_k are linearly independent.
-   So no nonzero product vector is orthogonal to all 20, which is the hypothesis of Huff's Corollary 16 (Proposition 9.9).
+   So no nonzero product vector is orthogonal to all 20, which is the hypothesis of Huff's Corollary 16 (Lemma 9.10).
 3. Random local filters on that state never exceed the realignment bound.
 4. The version for undistillable pairs (Remark 9.3): Werner operators 1 - a F, NPT but one-copy undistillable at a = 1/2,
    satisfy X <= 1 x tr_K X after every random filter; at a = 0.51 (distillable) a qubit filter breaks it.

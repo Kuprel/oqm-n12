@@ -84,19 +84,19 @@ theorem gram_psd {ρ ν : Type} [Fintype ρ] [Fintype ν] (w : ρ → ℕ) (K : 
     (Matrix.posSemidef_vecMulVec_self_star _).smul (by exact_mod_cast Nat.zero_le _)
 
 /-- Expansion of a determinant over all words of column indices. -/
-theorem det_words {n : ℕ} (N : Matrix (Fin n) (Fin n) ℤ) :
-    ∑ s : Fin n → Fin n, (Matrix.of fun t u => if s t = u then (1:ℤ) else 0).det * ∏ t, N t (s t) =
+theorem det_words {R : Type} [CommRing R] {n : ℕ} (N : Matrix (Fin n) (Fin n) R) :
+    ∑ s : Fin n → Fin n, (Matrix.of fun t u => if s t = u then (1:R) else 0).det * ∏ t, N t (s t) =
       N.det := by
-  let D := (Matrix.detRowAlternating (R := ℤ) (n := Fin n)).toMultilinearMap
-  have e : (fun t => ∑ u, N t u • (fun v => if u = v then (1:ℤ) else 0)) = N := by
+  let D := (Matrix.detRowAlternating (R := R) (n := Fin n)).toMultilinearMap
+  have e : (fun t => ∑ u, N t u • (fun v => if u = v then (1:R) else 0)) = N := by
     funext t v
     rw [Finset.sum_apply,sum_eq_single v]
     · simp
     · intro u _ h; simp [h]
     · simp
   have h : N.det = ∑ s : Fin n → Fin n,
-      D (fun t => N t (s t) • fun v => if s t = v then (1:ℤ) else 0) := by
-    rw [← D.map_sum (fun t u => N t u • fun v => if u = v then (1:ℤ) else 0)]
+      D (fun t => N t (s t) • fun v => if s t = v then (1:R) else 0) := by
+    rw [← D.map_sum (fun t u => N t u • fun v => if u = v then (1:R) else 0)]
     exact congrArg D e.symm
   rw [h]
   refine sum_congr rfl fun s _ => ?_

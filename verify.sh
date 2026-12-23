@@ -11,4 +11,5 @@ printf '%s\n' "$audit" | grep -q '^Checked [0-9]* declarations' || { echo "Audit
 python3 -B check_numbers.py
 python3 -B check_composition.py
 python3 -B check_entangled.py
+python3 -B check_perfect.py
 python3 -B check_two_copies.py

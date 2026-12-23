@@ -2,11 +2,11 @@ N12 package: build and axiom audit
 Date: 22 December 2026
 Lean 4.33.0 (lean-4.33.0-linux), Mathlib db584cd6d46c92f209a44c0f1c829460d327499d (tag v4.33.0)
 Each module below was compiled with 'lean -o' in import order on Linux x86-64, in a clean build directory.
-All 21 modules (20 in math/ and the root N12) compiled with no errors and no warnings.
+All 27 modules (26 in math/ and the root N12) compiled with no errors and no warnings.
 Audit.lean was then run. Its count includes declarations that Lean generates automatically
 (equation lemmas, instances, auxiliary definitions), not only those written in the source.
 
-Checked 905 declarations, including 709 theorems.
+Checked 1100 declarations, including 871 theorems.
 'Theory.BellSigns.manyCopyNonlocality_of_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.manyCopyNonlocality_of_score' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.manyCopyNonlocality_ppt_qutrit' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -32,6 +32,11 @@ Checked 905 declarations, including 709 theorems.
 'Theory.BellSigns.Entangled.link_not_separable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.Entangled.entangled_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.Entangled.undetected_entangled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.BellSigns.Perfect.Wins.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.BellSigns.Perfect.wins_of_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.BellSigns.Perfect.certain_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.BellSigns.Composition.open_undetected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.BellSigns.Perfect.open_set' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.TwoCopy.singlet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.TwoCopy.two_copy_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.TwoCopy.two_copy_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -59,13 +64,19 @@ Compiled modules:
   math.EntangledCore
   math.EntangledNumbers
   math.ManyCopyTarget
+  math.OpenUndetected
+  math.PerfectGame
+  math.PerfectKernel
+  math.PerfectPencil
+  math.PerfectPoints
+  math.PerfectState
   math.Separable
   math.WernerTwoCopies
   N12
 
 SHA-256 of the Lean sources:
-  8d7a308eb63b1f799a864a5f2be45e2247ea7b10164edf3de64933fd86c55126  N12.lean
-  eeb535d34a5d27a88ee8fd760ccfb482ebdbbd9d7d97a77dd5b32c7426c85e1f  Audit.lean
+  768da22dfd5747b523fa269d9b7290dac26cd95d0fe409977d97537adec4cc71  N12.lean
+  39dcc81186861107876f02bf2980d5380800b500be13d3b42e4f243f8f076a26  Audit.lean
   9273345c1325ca100504e77f60da903350ae7c78bea45e5dceafe24d05ad0b14  math/BellActivation.lean
   87a18d4cd350f08b551080f683d3b73753f0c7c659968054f2ecb57e10e5d34c  math/BellCompression.lean
   9a266fd902180792fbdb2fc08060d94e30e36598c5d2dc141139bc3dfb6e9a2b  math/BellDistillation.lean
@@ -78,20 +89,26 @@ SHA-256 of the Lean sources:
   37e56d083013483c25a12f886c0b2cfc832f98d4c0f44dea103ed2104b368527  math/BellStateGeometry.lean
   582454625e6fdaafd3260714ade442911bc6549eb5553bb233f6e036320319d1  math/Composition.lean
   421df2b1ce193fec9daecf2674f94d5be725a3d20cff6f92b0983c3b85428788  math/DistillationGain.lean
-  08300e7c69bc509cc66c11314bfa473ae59db36bdb97e6fdd6645fb3fe049631  math/EntangledAlgebra.lean
+  51d574bb737b2ba48f1fe7aef86a4a039a675fe18ab328acd5095f8593d046b0  math/EntangledAlgebra.lean
   11d899d18b2c89381f8df2f7d27afbd457bbfbded66b36e24397065be319788f  math/EntangledCheck.lean
   bed095e8a2aa8904ad0a869b0645f3575fe145f397819dcfe5fbd97676848126  math/EntangledComposition.lean
   6dcc9b51e375897ac0f2f585f9423d2dd0082260a54497ab51c7194eff527801  math/EntangledCore.lean
   cdd49ae0592841cef35fbbdeaf922038c7ecca6e0d429ce26a38080d474f18f7  math/EntangledNumbers.lean
   4ec388183b7a5a7c871158f23ead3d90d1793df970c767f1aeec2a6c1f91c7c6  math/ManyCopyTarget.lean
+  f3da396354dc87801996d8615245295b919cb24b405c23d077e37191c9ff63f9  math/OpenUndetected.lean
+  6d03b9a3c0b690b31e0bf2c49ac598647ddaecdbc41d254d32c9428277d59874  math/PerfectGame.lean
+  31e19b9836d479ab01ca6cea9b95dacd6657a8b52595c29196c104161dc1f498  math/PerfectKernel.lean
+  9a0aef029ca5aa20a75c0bac93b389802b9fc340cdc4a096ec4ca6d7b3266dbf  math/PerfectPencil.lean
+  de57cc8f47accca2c20c628273c54c7616eb7714fd790a72a1b7373b625bb572  math/PerfectPoints.lean
+  c7024941f599be952d8d2d3e1c77860d908ef0bd0e4e3411df8fb4724ae37338  math/PerfectState.lean
   ae7709f785a3cd8f14b187fa14566a056fb2ee5b351d838e4c3b653a63fa5754  math/Separable.lean
   92246082988587f842056f9fb605d95a89590c3535362c1902d57999fc53a048  math/WernerTwoCopies.lean
 
 Numerical checks, 22 December 2026 (Python 3 with numpy and scipy): check_numbers.py, check_composition.py,
-check_entangled.py and check_two_copies.py each ended with 'All checks passed.'
+check_entangled.py, check_perfect.py and check_two_copies.py each ended with 'All checks passed.'
 
 Lake check, 21 December 2026 (Lake 5.0.0, Lean 4.33.0), run on the first version of this package,
-before Composition.lean, WernerTwoCopies.lean and the five Entangled modules were added; lakefile.toml, lake-manifest.json and lean-toolchain have not changed since. In a fresh copy of the package, lake read
+before Composition.lean, WernerTwoCopies.lean the five Entangled modules, OpenUndetected.lean and the five Perfect modules were added; lakefile.toml, lake-manifest.json and lean-toolchain have not changed since. In a fresh copy of the package, lake read
 lakefile.toml and lake-manifest.json and cloned all nine dependencies at their pinned revisions
 (mathlib db584cd6, plausible b7eb3304, LeanSearchClient 5f4d51b8, importGraph 16f02aa7,
 proofwidgets 4be2e3d5, aesop 3448c0bc, Qq 92c15be1, batteries 4488d40d, Cli 6130a478).
