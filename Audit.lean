@@ -70,3 +70,7 @@ run_cmd do
 #print axioms Theory.BellSigns.TwoCopy.werner_gainAt_one_iff
 #print axioms Theory.BellSigns.TwoCopy.werner_not_distillableAt
 #print axioms Theory.BellSigns.TwoCopy.entangled_without_gain
+#print axioms Theory.Tiles.noisyTiles_threshold
+#print axioms Theory.Tiles.noisyTiles_separable_iff
+#print axioms Theory.Tiles.noisyTiles_manyCopy
+#print axioms Theory.BellSigns.not_separable_of_gain

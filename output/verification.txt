@@ -1,12 +1,12 @@
 N12 package: build and axiom audit
-Date: 22 December 2026
+Date: 23 December 2026
 Lean 4.33.0 (lean-4.33.0-linux), Mathlib db584cd6d46c92f209a44c0f1c829460d327499d (tag v4.33.0)
 Each module below was compiled with 'lean -o' in import order on Linux x86-64, in a clean build directory.
-All 32 modules (31 in math/ and the root N12) compiled with no errors and no warnings.
+All 46 modules (45 in math/ and the root N12) compiled with no errors and no warnings.
 Audit.lean was then run. Its count includes declarations that Lean generates automatically
 (equation lemmas, instances, auxiliary definitions), not only those written in the source.
 
-Checked 1291 declarations, including 1043 theorems.
+Checked 2054 declarations, including 1492 theorems.
 'Theory.BellSigns.manyCopyNonlocality_of_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.manyCopyNonlocality_of_score' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.manyCopyNonlocality_ppt_qutrit' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -55,6 +55,10 @@ Checked 1291 declarations, including 1043 theorems.
 'Theory.BellSigns.TwoCopy.werner_gainAt_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.TwoCopy.werner_not_distillableAt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.TwoCopy.entangled_without_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.Tiles.noisyTiles_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.Tiles.noisyTiles_separable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.Tiles.noisyTiles_manyCopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.BellSigns.not_separable_of_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 Compiled modules:
   math.BellActivation
@@ -69,11 +73,15 @@ Compiled modules:
   math.BellStateGeometry
   math.Composition
   math.DistillationGain
+  math.DyadicInterval
   math.EntangledAlgebra
   math.EntangledCheck
   math.EntangledComposition
   math.EntangledCore
   math.EntangledNumbers
+  math.GainEntangled
+  math.GramContraction
+  math.KrawCheck
   math.LowRank
   math.ManyCopyTarget
   math.OpenUndetected
@@ -84,15 +92,25 @@ Compiled modules:
   math.PerfectState
   math.RankBound
   math.Separable
+  math.SlopeArith
+  math.SlopeFixedPoint
   math.TestGap
   math.TestSize
+  math.TilesCheck
+  math.TilesData
+  math.TilesDecomp
+  math.TilesGain
+  math.TilesIsometry
+  math.TilesMain
+  math.TilesState
+  math.TilesSystem
   math.TwoQubits
   math.WernerTwoCopies
   N12
 
 SHA-256 of the Lean sources:
-  ead107ada1edfa658a052a78606621239eb84dd76531e471b594001539ae7541  N12.lean
-  18b33ff6e5a196fb654b922eea957bc67bbd1aeee7e544449530bb4e1fa33490  Audit.lean
+  dfc84c95b384a31c02e9e47236f8c8a412f5b8ba51916108a4226bbd14f85ca6  N12.lean
+  0d83869ae867138e240d745787601f858793063410107a375403000319ea464b  Audit.lean
   9273345c1325ca100504e77f60da903350ae7c78bea45e5dceafe24d05ad0b14  math/BellActivation.lean
   87a18d4cd350f08b551080f683d3b73753f0c7c659968054f2ecb57e10e5d34c  math/BellCompression.lean
   9a266fd902180792fbdb2fc08060d94e30e36598c5d2dc141139bc3dfb6e9a2b  math/BellDistillation.lean
@@ -105,11 +123,15 @@ SHA-256 of the Lean sources:
   37e56d083013483c25a12f886c0b2cfc832f98d4c0f44dea103ed2104b368527  math/BellStateGeometry.lean
   582454625e6fdaafd3260714ade442911bc6549eb5553bb233f6e036320319d1  math/Composition.lean
   421df2b1ce193fec9daecf2674f94d5be725a3d20cff6f92b0983c3b85428788  math/DistillationGain.lean
+  c2fb417f55e82b07c8896f9fef672a7df258edc0a40a21068a1bbd31bf57b58a  math/DyadicInterval.lean
   51d574bb737b2ba48f1fe7aef86a4a039a675fe18ab328acd5095f8593d046b0  math/EntangledAlgebra.lean
   11d899d18b2c89381f8df2f7d27afbd457bbfbded66b36e24397065be319788f  math/EntangledCheck.lean
   bed095e8a2aa8904ad0a869b0645f3575fe145f397819dcfe5fbd97676848126  math/EntangledComposition.lean
   6dcc9b51e375897ac0f2f585f9423d2dd0082260a54497ab51c7194eff527801  math/EntangledCore.lean
   cdd49ae0592841cef35fbbdeaf922038c7ecca6e0d429ce26a38080d474f18f7  math/EntangledNumbers.lean
+  abdbf8b05bf09af66cb78be3f8177a807d556ac07fa76b6788b2e469cea27d92  math/GainEntangled.lean
+  4d9005048f56157aef67751ceb58fd977bfb8e2445e4eb892ad01161253ed795  math/GramContraction.lean
+  e0a41f863b10b5253687bad0956043972aa0f883221cc0f0ee69be2cf0b65f9f  math/KrawCheck.lean
   776adcda9ee9f9899a8f014ae67e51ea1f7f86c0e94d2017822759fd0c78cff5  math/LowRank.lean
   c2de68b8ebecab867afef1bc336c56747c4b9f1591c17e93e77f6d1c2cac10fe  math/ManyCopyTarget.lean
   f3da396354dc87801996d8615245295b919cb24b405c23d077e37191c9ff63f9  math/OpenUndetected.lean
@@ -120,16 +142,26 @@ SHA-256 of the Lean sources:
   c7024941f599be952d8d2d3e1c77860d908ef0bd0e4e3411df8fb4724ae37338  math/PerfectState.lean
   4698a56635cab5d6c4f926f8f789111c58c78ae8089de77b5638b4a7b83ce62d  math/RankBound.lean
   76c077f5a93a6fac54f4ecad6a4b30857966ecd625aa442abb336119d756d7cc  math/Separable.lean
+  9975919f5bcd613fc67d9e2c90859a4ed4962020433fde5a98508be8eea7caaf  math/SlopeArith.lean
+  f2e4084e64d75c33628d63f799a26d85671b4c6d03f54d5ace6b6fef86b555de  math/SlopeFixedPoint.lean
   c29ec2faf73a2ec279ea40097bb3f68435fa037e55f33229ac82de1d071e83e2  math/TestGap.lean
   9f98be1d5f9bd6a6de12be54e728b805be703958cdba5cd48ae28cf92ab5865e  math/TestSize.lean
+  da5740168a2eb4ca22aa212ebfae57805ab5c676e49e91459684973f62b3a0ef  math/TilesCheck.lean
+  09e425f74b2344ad81f25548a47478eb39b086dd92ef8d7e80feee90caebe053  math/TilesData.lean
+  70333200ed9518f3bf861ba36672b1a6e319b336a439a75262e39b01fb6196a4  math/TilesDecomp.lean
+  027df9b8f32fb0420cc2e0a413834b1098076858513a19f8120f6da56f40cc5d  math/TilesGain.lean
+  0b457312b75338f01a935e2735860763d37382aaa52b25d7d810695dd4afba66  math/TilesIsometry.lean
+  41ce833fcc780371f460ac8629bea2fd9e81117c27b814844a2336837b66b9e9  math/TilesMain.lean
+  1b7f0ede2c0e146d5c4538fd22dc09f6c1f3fcd50f3d69d26c41c273005d43c6  math/TilesState.lean
+  b5ad64dfa78af66903cc425ba5d505f7e7cfe4674f39f40d9f032ac63a161a8c  math/TilesSystem.lean
   230e2081bfb2b40ca066811850199af897bd2d88ff724f640925e0e6dc0c882a  math/TwoQubits.lean
   92246082988587f842056f9fb605d95a89590c3535362c1902d57999fc53a048  math/WernerTwoCopies.lean
 
-Numerical checks, 22 December 2026 (Python 3 with numpy and scipy): check_numbers.py, check_composition.py,
-check_entangled.py, check_perfect.py and check_two_copies.py each ended with 'All checks passed.'
+Numerical checks, 23 December 2026 (Python 3 with numpy and scipy): check_numbers.py, check_composition.py,
+check_entangled.py, check_perfect.py, check_two_copies.py and check_tiles.py each ended with 'All checks passed.'
 
 Lake check, 21 December 2026 (Lake 5.0.0, Lean 4.33.0), run on the first version of this package,
-before Composition.lean, WernerTwoCopies.lean, the five Entangled modules, OpenUndetected.lean, LowRank.lean, RankBound.lean, TwoQubits.lean, TestGap.lean, TestSize.lean and the five Perfect modules were added; lakefile.toml, lake-manifest.json and lean-toolchain have not changed since. In a fresh copy of the package, lake read
+before Composition.lean, WernerTwoCopies.lean, the five Entangled modules, OpenUndetected.lean, LowRank.lean, RankBound.lean, TwoQubits.lean, TestGap.lean, TestSize.lean, the five Perfect modules and the fourteen modules of Section 9.7 were added; lakefile.toml, lake-manifest.json and lean-toolchain have not changed since. In a fresh copy of the package, lake read
 lakefile.toml and lake-manifest.json and cloned all nine dependencies at their pinned revisions
 (mathlib db584cd6, plausible b7eb3304, LeanSearchClient 5f4d51b8, importGraph 16f02aa7,
 proofwidgets 4be2e3d5, aesop 3448c0bc, Qq 92c15be1, batteries 4488d40d, Cli 6130a478).
