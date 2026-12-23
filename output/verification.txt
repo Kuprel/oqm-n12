@@ -108,7 +108,7 @@ Numerical checks, 22 December 2026 (Python 3 with numpy and scipy): check_number
 check_entangled.py, check_perfect.py and check_two_copies.py each ended with 'All checks passed.'
 
 Lake check, 21 December 2026 (Lake 5.0.0, Lean 4.33.0), run on the first version of this package,
-before Composition.lean, WernerTwoCopies.lean the five Entangled modules, OpenUndetected.lean and the five Perfect modules were added; lakefile.toml, lake-manifest.json and lean-toolchain have not changed since. In a fresh copy of the package, lake read
+before Composition.lean, WernerTwoCopies.lean, the five Entangled modules, OpenUndetected.lean and the five Perfect modules were added; lakefile.toml, lake-manifest.json and lean-toolchain have not changed since. In a fresh copy of the package, lake read
 lakefile.toml and lake-manifest.json and cloned all nine dependencies at their pinned revisions
 (mathlib db584cd6, plausible b7eb3304, LeanSearchClient 5f4d51b8, importGraph 16f02aa7,
 proofwidgets 4be2e3d5, aesop 3448c0bc, Qq 92c15be1, batteries 4488d40d, Cli 6130a478).
