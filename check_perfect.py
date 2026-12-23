@@ -180,4 +180,23 @@ for s, k in ((.01, 5000), (.03, 30000)):
     noisy = (1 - s) * rho + s * np.eye(9) / 9; p = sum(np.trace(noisy @ np.kron(x, y)) for x, y in zip(E, F))
     t = int(k * np.log((1 - p) / (1 - mu)) / np.log(mu * (1 - p) / p / (1 - mu))); lose, sep = more(k, p, t), more(k, mu, t)
     print(f'8. noise {s}: {k} copies lose with probability {lose:.1e}, product states with at least {sep:.4f}'); assert lose < .01 and sep > .99
+
+# 9. no test separates a state with error below 1/(min(m, n) + 1) (Proposition 9.14): the pinching inequality and its consequence for tests
+def povm(d, n):
+    v = c(n, d, d); g = v @ v.conj().transpose(0, 2, 1); val, vec = np.linalg.eigh(g.sum(0)); s = vec / val ** .5 @ vec.conj().T
+    return s @ g @ s
+least, room = 1, 1
+for m, n in ((2, 5), (3, 3), (4, 3), (6, 2)):
+    phi = np.zeros((m, n), complex); phi[range(min(m, n)), range(min(m, n))] = min(m, n) ** -.5
+    for g in (phi.reshape(-1, 1), c(m * n, 1), c(m * n, 3)):
+        r = g @ g.conj().T; r /= np.trace(r).real; r4 = r.reshape(m, n, m, n)
+        for d, mask in ((m, np.eye(m)[:, None, :, None]), (n, np.eye(n)[None, :, None, :])):
+            s = (r4 * mask).reshape(m * n, m * n); assert abs(np.trace(s) - 1) < 1e-12
+            least = min(least, np.linalg.eigvalsh(d * s - r)[0])
+            for _ in range(20):
+                A, B = povm(m, 4), povm(n, 4); win = rng.random((4, 4)) < .4
+                p, q = (np.einsum('ijkl,aki,blj->ab', x.reshape(m, n, m, n), A, B).real[win].sum() for x in (r, s))
+                room = min(room, d * q - p)
+print(f'9. smallest eigenvalue of m sigma - rho: {least:.1e}; smallest m Pr(sigma wins) - Pr(rho wins) in 480 random tests: {room:.1e}')
+assert least > -1e-12 and room > -1e-12
 print('All checks passed.')

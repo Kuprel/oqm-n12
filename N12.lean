@@ -5,4 +5,5 @@ import math.EntangledComposition
 import math.PerfectState
 import math.LowRank
 import math.TestGap
+import math.TestSize
 import math.WernerTwoCopies

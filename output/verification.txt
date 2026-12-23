@@ -2,11 +2,11 @@ N12 package: build and axiom audit
 Date: 22 December 2026
 Lean 4.33.0 (lean-4.33.0-linux), Mathlib db584cd6d46c92f209a44c0f1c829460d327499d (tag v4.33.0)
 Each module below was compiled with 'lean -o' in import order on Linux x86-64, in a clean build directory.
-All 29 modules (28 in math/ and the root N12) compiled with no errors and no warnings.
+All 30 modules (29 in math/ and the root N12) compiled with no errors and no warnings.
 Audit.lean was then run. Its count includes declarations that Lean generates automatically
 (equation lemmas, instances, auxiliary definitions), not only those written in the source.
 
-Checked 1176 declarations, including 937 theorems.
+Checked 1194 declarations, including 955 theorems.
 'Theory.BellSigns.manyCopyNonlocality_of_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.manyCopyNonlocality_of_score' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.manyCopyNonlocality_ppt_qutrit' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -41,6 +41,8 @@ Checked 1176 declarations, including 937 theorems.
 'Theory.BellSigns.TestGap.power_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.TestGap.passes_power' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.TestGap.manyCopyNonlocality_iff_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.BellSigns.TestGap.passes_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.BellSigns.TestGap.manyCopyNonlocality_iff_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.TwoCopy.singlet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.TwoCopy.two_copy_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.TwoCopy.two_copy_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -77,12 +79,13 @@ Compiled modules:
   math.PerfectState
   math.Separable
   math.TestGap
+  math.TestSize
   math.WernerTwoCopies
   N12
 
 SHA-256 of the Lean sources:
-  fef44951b179e0a411a302d402bb3ed4762ca825717a4c854bb3cc493560d0aa  N12.lean
-  8972324b286c5b1eda2dfcd757378717b0c983b969941c409f8a70f450397419  Audit.lean
+  cf1cea7c181260282dc3823aebc521019f3e1d2daab557f23cda25e3db36dd7a  N12.lean
+  ec1037991f3bf062f1949a9fa54793f8e768fa49255f48ad629a2624330dbe48  Audit.lean
   9273345c1325ca100504e77f60da903350ae7c78bea45e5dceafe24d05ad0b14  math/BellActivation.lean
   87a18d4cd350f08b551080f683d3b73753f0c7c659968054f2ecb57e10e5d34c  math/BellCompression.lean
   9a266fd902180792fbdb2fc08060d94e30e36598c5d2dc141139bc3dfb6e9a2b  math/BellDistillation.lean
@@ -110,13 +113,14 @@ SHA-256 of the Lean sources:
   c7024941f599be952d8d2d3e1c77860d908ef0bd0e4e3411df8fb4724ae37338  math/PerfectState.lean
   76c077f5a93a6fac54f4ecad6a4b30857966ecd625aa442abb336119d756d7cc  math/Separable.lean
   c29ec2faf73a2ec279ea40097bb3f68435fa037e55f33229ac82de1d071e83e2  math/TestGap.lean
+  9f98be1d5f9bd6a6de12be54e728b805be703958cdba5cd48ae28cf92ab5865e  math/TestSize.lean
   92246082988587f842056f9fb605d95a89590c3535362c1902d57999fc53a048  math/WernerTwoCopies.lean
 
 Numerical checks, 22 December 2026 (Python 3 with numpy and scipy): check_numbers.py, check_composition.py,
 check_entangled.py, check_perfect.py and check_two_copies.py each ended with 'All checks passed.'
 
 Lake check, 21 December 2026 (Lake 5.0.0, Lean 4.33.0), run on the first version of this package,
-before Composition.lean, WernerTwoCopies.lean, the five Entangled modules, OpenUndetected.lean, LowRank.lean, TestGap.lean and the five Perfect modules were added; lakefile.toml, lake-manifest.json and lean-toolchain have not changed since. In a fresh copy of the package, lake read
+before Composition.lean, WernerTwoCopies.lean, the five Entangled modules, OpenUndetected.lean, LowRank.lean, TestGap.lean, TestSize.lean and the five Perfect modules were added; lakefile.toml, lake-manifest.json and lean-toolchain have not changed since. In a fresh copy of the package, lake read
 lakefile.toml and lake-manifest.json and cloned all nine dependencies at their pinned revisions
 (mathlib db584cd6, plausible b7eb3304, LeanSearchClient 5f4d51b8, importGraph 16f02aa7,
 proofwidgets 4be2e3d5, aesop 3448c0bc, Qq 92c15be1, batteries 4488d40d, Cli 6130a478).

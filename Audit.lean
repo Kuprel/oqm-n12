@@ -56,6 +56,8 @@ run_cmd do
 #print axioms Theory.BellSigns.TestGap.power_test
 #print axioms Theory.BellSigns.TestGap.passes_power
 #print axioms Theory.BellSigns.TestGap.manyCopyNonlocality_iff_passes
+#print axioms Theory.BellSigns.TestGap.passes_size
+#print axioms Theory.BellSigns.TestGap.manyCopyNonlocality_iff_slow
 #print axioms Theory.BellSigns.TwoCopy.singlet_bound
 #print axioms Theory.BellSigns.TwoCopy.two_copy_gap
 #print axioms Theory.BellSigns.TwoCopy.two_copy_sharp
