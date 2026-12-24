@@ -1,6 +1,6 @@
 #!/bin/sh
-# Build the N12 package, audit its axioms, recompute the numbers quoted in the note
-# and run the numerical checks of Section 9.
+# After `lake exe cache get`: build the N12 package, audit its axioms, recompute the numbers
+# quoted in the note and run the numerical checks of Section 9.
 set -eu
 cd "$(dirname "$0")"
 lake env lean --version

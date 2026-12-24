@@ -10,8 +10,8 @@ import math.BellManyCopies
 
 `noisyTiles e = (1 - e) ρ_Tiles + e 1/9` mixes the Tiles bound entangled state with white noise.
 There is a number `e₀ = 0.13518800904732473041772635031…` such that, for `0 ≤ e ≤ 1`:
-* for `e < e₀` a filter on one copy and a contraction give a strict realignment gain, so the
-  state is entangled and, by `manyCopyNonlocality_of_gain`, many-copy Bell nonlocal;
+* for `e < e₀` the state has a strict realignment gain (`Gain`; the proof filters one copy), so
+  it is entangled and, by `manyCopyNonlocality_of_gain`, many-copy Bell nonlocal;
 * for `e ≥ e₀` the state is separable.
 So the separability threshold of the family equals its filtered realignment threshold, and every
 entangled member of the family is many-copy Bell nonlocal.
@@ -114,7 +114,7 @@ theorem noisyTiles_threshold :
     exact separable_above (separable_of_decomp x hdec) (by linarith) he he'
 
 /-- For `0 ≤ e ≤ 1`, the noisy Tiles state is separable exactly when `e ≥ e₀`; below `e₀` it has a
-strict realignment gain on one filtered copy. -/
+strict realignment gain (`Gain`; the proof filters one copy). -/
 theorem noisyTiles_separable_iff :
     ∃ e₀ : ℝ, 13518800904732473041772635030 / 10 ^ 29 ≤ e₀ ∧
       e₀ ≤ 13518800904732473041772635032 / 10 ^ 29 ∧

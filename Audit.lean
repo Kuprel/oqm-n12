@@ -25,6 +25,7 @@ run_cmd do
 #print axioms Theory.BellSigns.manyCopyNonlocality_of_gain
 #print axioms Theory.BellSigns.manyCopyNonlocality_of_score
 #print axioms Theory.BellSigns.manyCopyNonlocality_ppt_qutrit
+#print axioms Theory.BellSigns.small_padded
 #print axioms Theory.BellSigns.delayed_nonlocality
 #print axioms Theory.BellSigns.ppt_no_uniform_copy_bound
 #print axioms Theory.BellSigns.manyCopyNonlocality_iff_full_rank
@@ -49,6 +50,7 @@ run_cmd do
 #print axioms Theory.BellSigns.Entangled.undetected_entangled
 #print axioms Theory.BellSigns.Perfect.Wins.near
 #print axioms Theory.BellSigns.Perfect.wins_of_kernel
+#print axioms Theory.BellSigns.Perfect.exists_points
 #print axioms Theory.BellSigns.Perfect.certain_state
 #print axioms Theory.BellSigns.Composition.open_undetected
 #print axioms Theory.BellSigns.Perfect.open_set
