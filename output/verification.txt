@@ -1,12 +1,12 @@
 N12 package: build and axiom audit
-Date: 23 December 2026
+Date: 25 December 2026
 Lean 4.33.0 (lean-4.33.0-linux), Mathlib db584cd6d46c92f209a44c0f1c829460d327499d (tag v4.33.0)
 Each module below was compiled with 'lean -o' in import order on Linux x86-64, in a clean build directory.
-All 46 modules (45 in math/ and the root N12) compiled with no errors and no warnings.
+All 47 modules (46 in math/ and the root N12) compiled with no errors and no warnings.
 Audit.lean was then run. Its count includes declarations that Lean generates automatically
 (equation lemmas, instances, auxiliary definitions), not only those written in the source.
 
-Checked 2054 declarations, including 1492 theorems.
+Checked 2056 declarations, including 1494 theorems.
 'Theory.BellSigns.manyCopyNonlocality_of_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.manyCopyNonlocality_of_score' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.manyCopyNonlocality_ppt_qutrit' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -58,6 +58,7 @@ Checked 2054 declarations, including 1492 theorems.
 'Theory.BellSigns.TwoCopy.werner_not_distillableAt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.TwoCopy.entangled_without_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.Tiles.noisyTiles_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theory.Tiles.noisyTiles_threshold_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.Tiles.noisyTiles_separable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.Tiles.noisyTiles_manyCopy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Theory.BellSigns.not_separable_of_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -104,6 +105,7 @@ Compiled modules:
   math.TilesGain
   math.TilesIsometry
   math.TilesMain
+  math.TilesOneCopy
   math.TilesState
   math.TilesSystem
   math.TwoQubits
@@ -111,8 +113,8 @@ Compiled modules:
   N12
 
 SHA-256 of the Lean sources:
-  dfc84c95b384a31c02e9e47236f8c8a412f5b8ba51916108a4226bbd14f85ca6  N12.lean
-  0d83869ae867138e240d745787601f858793063410107a375403000319ea464b  Audit.lean
+  6d871d8863dae5a8b1a0c49f7244684dd6fedd104f8c8f280cda4d255b65bcf2  N12.lean
+  3c9db0451b94e8cb3d4d576c70f4bd2ab593a7ae09799b594f63e1c3d0c9e712  Audit.lean
   9273345c1325ca100504e77f60da903350ae7c78bea45e5dceafe24d05ad0b14  math/BellActivation.lean
   87a18d4cd350f08b551080f683d3b73753f0c7c659968054f2ecb57e10e5d34c  math/BellCompression.lean
   9a266fd902180792fbdb2fc08060d94e30e36598c5d2dc141139bc3dfb6e9a2b  math/BellDistillation.lean
@@ -153,7 +155,8 @@ SHA-256 of the Lean sources:
   70333200ed9518f3bf861ba36672b1a6e319b336a439a75262e39b01fb6196a4  math/TilesDecomp.lean
   027df9b8f32fb0420cc2e0a413834b1098076858513a19f8120f6da56f40cc5d  math/TilesGain.lean
   0b457312b75338f01a935e2735860763d37382aaa52b25d7d810695dd4afba66  math/TilesIsometry.lean
-  41ce833fcc780371f460ac8629bea2fd9e81117c27b814844a2336837b66b9e9  math/TilesMain.lean
+  911fd3b511ec1d67f8f10dae9338251f52a67a31149a643a6d952ee26ed1b337  math/TilesMain.lean
+  97ad4d3157a0af2a7866a5ae3341d9cc760e9cc608d2feb2047e493f3089603b  math/TilesOneCopy.lean
   1b7f0ede2c0e146d5c4538fd22dc09f6c1f3fcd50f3d69d26c41c273005d43c6  math/TilesState.lean
   b5ad64dfa78af66903cc425ba5d505f7e7cfe4674f39f40d9f032ac63a161a8c  math/TilesSystem.lean
   230e2081bfb2b40ca066811850199af897bd2d88ff724f640925e0e6dc0c882a  math/TwoQubits.lean
@@ -163,7 +166,7 @@ Numerical checks, 23 December 2026 (Python 3 with numpy and scipy): check_number
 check_entangled.py, check_perfect.py, check_two_copies.py and check_tiles.py each ended with 'All checks passed.'
 
 Lake check, 21 December 2026 (Lake 5.0.0, Lean 4.33.0), run on the first version of this package,
-before Composition.lean, WernerTwoCopies.lean, the five Entangled modules, OpenUndetected.lean, LowRank.lean, RankBound.lean, TwoQubits.lean, TestGap.lean, TestSize.lean, the five Perfect modules and the fourteen modules of Section 9.7 were added; lakefile.toml, lake-manifest.json and lean-toolchain have not changed since. In a fresh copy of the package, lake read
+before Composition.lean, WernerTwoCopies.lean, the five Entangled modules, OpenUndetected.lean, LowRank.lean, RankBound.lean, TwoQubits.lean, TestGap.lean, TestSize.lean, the five Perfect modules and the fifteen modules of Section 9.7 were added; lakefile.toml, lake-manifest.json and lean-toolchain have not changed since. In a fresh copy of the package, lake read
 lakefile.toml and lake-manifest.json and cloned all nine dependencies at their pinned revisions
 (mathlib db584cd6, plausible b7eb3304, LeanSearchClient 5f4d51b8, importGraph 16f02aa7,
 proofwidgets 4be2e3d5, aesop 3448c0bc, Qq 92c15be1, batteries 4488d40d, Cli 6130a478).
